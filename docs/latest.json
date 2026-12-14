@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T08:12:46.217165+00:00",
+  "generated_at": "2026-12-14T08:17:13.938994+00:00",
   "as_of": "2026-12-14",
   "disclaimer": "A watch index for UK type shortages and fuel stress. Individual scores come first. The overall is a blend and does not cancel a bad harvest. It does not see supermarket shelves, and it is not a prediction that a shop will be empty.",
   "food": {
@@ -47,7 +47,7 @@
   "fuel": {
     "score": 60,
     "band": "Elevated",
-    "why": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $84, -13% in 30 days. Dutch gas is 75, -14% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
+    "why": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $83, -13% in 30 days. Dutch gas is 75, -14% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
   },
   "spare": {
     "score": 42,
@@ -595,12 +595,12 @@
       "name": "Brent Crude Oil Last Day Financ",
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 83.54,
+      "price": 83.42,
       "as_of": "2026-12-14",
-      "change_30d_pct": -12.8,
+      "change_30d_pct": -13.0,
       "percentile_2y": 65.3,
-      "curve_pct": -1.3,
-      "curve_label": "front 1.3% dearer",
+      "curve_pct": -1.2,
+      "curve_label": "front 1.2% dearer",
       "curve_as_of": "2026-12-14",
       "series": [
         {
@@ -1081,7 +1081,7 @@
         },
         {
           "date": "2026-12-14",
-          "close": 83.54
+          "close": 83.42
         }
       ]
     },
@@ -1583,7 +1583,7 @@
       "name": "Chicago SRW Wheat Futures,Mar-2",
       "symbol": "ZW=F",
       "currency": "USX",
-      "price": 557.75,
+      "price": 557.5,
       "as_of": "2026-12-14",
       "change_30d_pct": -6.0,
       "percentile_2y": 54.7,
@@ -2069,7 +2069,7 @@
         },
         {
           "date": "2026-12-14",
-          "close": 557.75
+          "close": 557.5
         }
       ]
     }
@@ -2169,13 +2169,13 @@
       "name": "Pump prices",
       "score": 68,
       "band": "Stress",
-      "detail": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $84, -13% in 30 days. Dutch gas is 75, -14% in 30 days."
+      "detail": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $83, -13% in 30 days. Dutch gas is 75, -14% in 30 days."
     },
     {
       "name": "Oil and gas prices",
       "score": 52,
       "band": "Elevated",
-      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 1.3% dearer, settle 2026-12-14. Nearby tightness is not folded into the price score."
+      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 1.2% dearer, settle 2026-12-14. Nearby tightness is not folded into the price score."
     },
     {
       "name": "Emergency oil stocks",
@@ -2319,8 +2319,8 @@
       "flows": [
         {
           "flow": "Today's Forecast Flows into the NTS",
-          "value": "239 mscm",
-          "dateTime": "14/12/2026 07:10"
+          "value": "240 mscm",
+          "dateTime": "14/12/2026 08:10"
         },
         {
           "flow": "Today's Physical Flows into the NTS",
@@ -2339,7 +2339,7 @@
         {
           "date": "2026-12-16",
           "demand_mw": 41390,
-          "spare_mw": 12911,
+          "spare_mw": 12900,
           "use_pct": 76.2,
           "level": "Below watch",
           "score": 15
@@ -2347,7 +2347,7 @@
         {
           "date": "2026-12-17",
           "demand_mw": 41610,
-          "spare_mw": 17115,
+          "spare_mw": 17097,
           "use_pct": 70.9,
           "level": "Below watch",
           "score": 15
@@ -2355,15 +2355,15 @@
         {
           "date": "2026-12-18",
           "demand_mw": 41790,
-          "spare_mw": 16885,
-          "use_pct": 71.2,
+          "spare_mw": 16860,
+          "use_pct": 71.3,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-19",
           "demand_mw": 39360,
-          "spare_mw": 16950,
+          "spare_mw": 16939,
           "use_pct": 69.9,
           "level": "Below watch",
           "score": 15
@@ -2371,7 +2371,7 @@
         {
           "date": "2026-12-20",
           "demand_mw": 40750,
-          "spare_mw": 15998,
+          "spare_mw": 15988,
           "use_pct": 71.8,
           "level": "Below watch",
           "score": 15
@@ -2379,7 +2379,7 @@
         {
           "date": "2026-12-21",
           "demand_mw": 43460,
-          "spare_mw": 10678,
+          "spare_mw": 10677,
           "use_pct": 80.3,
           "level": "Below watch",
           "score": 15
@@ -2387,23 +2387,23 @@
         {
           "date": "2026-12-22",
           "demand_mw": 40480,
-          "spare_mw": 14950,
-          "use_pct": 73.0,
+          "spare_mw": 14934,
+          "use_pct": 73.1,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-23",
           "demand_mw": 39750,
-          "spare_mw": 16277,
-          "use_pct": 70.9,
+          "spare_mw": 16261,
+          "use_pct": 71.0,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-24",
           "demand_mw": 35480,
-          "spare_mw": 20087,
+          "spare_mw": 20074,
           "use_pct": 63.9,
           "level": "Below watch",
           "score": 15
@@ -2411,7 +2411,7 @@
         {
           "date": "2026-12-25",
           "demand_mw": 28950,
-          "spare_mw": 25473,
+          "spare_mw": 25455,
           "use_pct": 53.2,
           "level": "Below watch",
           "score": 15
@@ -2433,348 +2433,11 @@
           "score": 15
         }
       ],
-      "slots": [
-        {
-          "date": "2026-12-14T08:00:00Z",
-          "demand_mw": 34556,
-          "spare_mw": 28778,
-          "use_pct": 54.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T08:30:00Z",
-          "demand_mw": 34873,
-          "spare_mw": 28464,
-          "use_pct": 55.1,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T09:00:00Z",
-          "demand_mw": 35700,
-          "spare_mw": 28213,
-          "use_pct": 55.9,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T09:30:00Z",
-          "demand_mw": 35390,
-          "spare_mw": 28458,
-          "use_pct": 55.4,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T10:00:00Z",
-          "demand_mw": 35169,
-          "spare_mw": 28629,
-          "use_pct": 55.1,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T10:30:00Z",
-          "demand_mw": 34805,
-          "spare_mw": 28900,
-          "use_pct": 54.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T11:00:00Z",
-          "demand_mw": 34632,
-          "spare_mw": 27690,
-          "use_pct": 55.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T11:30:00Z",
-          "demand_mw": 34217,
-          "spare_mw": 27972,
-          "use_pct": 55.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T12:00:00Z",
-          "demand_mw": 34500,
-          "spare_mw": 27463,
-          "use_pct": 55.7,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T12:30:00Z",
-          "demand_mw": 34481,
-          "spare_mw": 27837,
-          "use_pct": 55.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T13:00:00Z",
-          "demand_mw": 34400,
-          "spare_mw": 27822,
-          "use_pct": 55.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T13:30:00Z",
-          "demand_mw": 34544,
-          "spare_mw": 27532,
-          "use_pct": 55.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T14:00:00Z",
-          "demand_mw": 34719,
-          "spare_mw": 27287,
-          "use_pct": 56.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T14:30:00Z",
-          "demand_mw": 35134,
-          "spare_mw": 26744,
-          "use_pct": 56.8,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T15:00:00Z",
-          "demand_mw": 35722,
-          "spare_mw": 26987,
-          "use_pct": 57.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T15:30:00Z",
-          "demand_mw": 37082,
-          "spare_mw": 25326,
-          "use_pct": 59.4,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T16:00:00Z",
-          "demand_mw": 38235,
-          "spare_mw": 24665,
-          "use_pct": 60.8,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T16:30:00Z",
-          "demand_mw": 39136,
-          "spare_mw": 23656,
-          "use_pct": 62.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T17:00:00Z",
-          "demand_mw": 39755,
-          "spare_mw": 24156,
-          "use_pct": 62.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T17:30:00Z",
-          "demand_mw": 40000,
-          "spare_mw": 23923,
-          "use_pct": 62.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T18:00:00Z",
-          "demand_mw": 39311,
-          "spare_mw": 25142,
-          "use_pct": 61.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T18:30:00Z",
-          "demand_mw": 38641,
-          "spare_mw": 25824,
-          "use_pct": 59.9,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T19:00:00Z",
-          "demand_mw": 37794,
-          "spare_mw": 27696,
-          "use_pct": 57.7,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T19:30:00Z",
-          "demand_mw": 36772,
-          "spare_mw": 28723,
-          "use_pct": 56.1,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T20:00:00Z",
-          "demand_mw": 35422,
-          "spare_mw": 29878,
-          "use_pct": 54.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T20:30:00Z",
-          "demand_mw": 34000,
-          "spare_mw": 31146,
-          "use_pct": 52.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T21:00:00Z",
-          "demand_mw": 32088,
-          "spare_mw": 34025,
-          "use_pct": 48.5,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T21:30:00Z",
-          "demand_mw": 30702,
-          "spare_mw": 35580,
-          "use_pct": 46.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T22:00:00Z",
-          "demand_mw": 28946,
-          "spare_mw": 38402,
-          "use_pct": 43.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T22:30:00Z",
-          "demand_mw": 27460,
-          "spare_mw": 39980,
-          "use_pct": 40.7,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T23:00:00Z",
-          "demand_mw": 26090,
-          "spare_mw": 44848,
-          "use_pct": 36.8,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T23:30:00Z",
-          "demand_mw": 25190,
-          "spare_mw": 45741,
-          "use_pct": 35.5,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T00:00:00Z",
-          "demand_mw": 26030,
-          "spare_mw": 44036,
-          "use_pct": 37.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T00:30:00Z",
-          "demand_mw": 26700,
-          "spare_mw": 43342,
-          "use_pct": 38.1,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T01:00:00Z",
-          "demand_mw": 25733,
-          "spare_mw": 44311,
-          "use_pct": 36.7,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T01:30:00Z",
-          "demand_mw": 25106,
-          "spare_mw": 44935,
-          "use_pct": 35.8,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T02:00:00Z",
-          "demand_mw": 24519,
-          "spare_mw": 45462,
-          "use_pct": 35.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T02:30:00Z",
-          "demand_mw": 24232,
-          "spare_mw": 45732,
-          "use_pct": 34.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T03:00:00Z",
-          "demand_mw": 23815,
-          "spare_mw": 46140,
-          "use_pct": 34.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T03:30:00Z",
-          "demand_mw": 23191,
-          "spare_mw": 46763,
-          "use_pct": 33.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T04:00:00Z",
-          "demand_mw": 22630,
-          "spare_mw": 47324,
-          "use_pct": 32.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-15T04:30:00Z",
-          "demand_mw": 22780,
-          "spare_mw": 47182,
-          "use_pct": 32.6,
-          "level": "Below watch",
-          "score": 15
-        }
-      ],
+      "slots": [],
       "peak": {
         "date": "2026-12-21",
         "demand_mw": 43460,
-        "spare_mw": 10678,
+        "spare_mw": 10677,
         "use_pct": 80.3,
         "level": "Below watch",
         "score": 15
@@ -2782,7 +2445,7 @@
       "highest": {
         "date": "2026-12-21",
         "demand_mw": 43460,
-        "spare_mw": 10678,
+        "spare_mw": 10677,
         "use_pct": 80.3,
         "level": "Below watch",
         "score": 15
@@ -2790,15 +2453,15 @@
       "tight": {
         "date": "2026-12-21",
         "demand_mw": 43460,
-        "spare_mw": 10678,
+        "spare_mw": 10677,
         "use_pct": 80.3,
         "level": "Below watch",
         "score": 15
       },
       "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21.",
-      "updated_at": "2026-12-14T08:12:52.622125+00:00",
-      "latest_demand_mw": 39840,
-      "latest_time": "2026-12-14T08:05:00Z",
+      "updated_at": "2026-12-14T08:17:18.875294+00:00",
+      "latest_demand_mw": 39878,
+      "latest_time": "2026-12-14T08:10:00Z",
       "issues": []
     },
     "score": 42,
@@ -3023,6 +2686,6 @@
   "electricity": {
     "score": 15,
     "band": "Calm",
-    "updated_at": "2026-12-14T08:12:52.622125+00:00"
+    "updated_at": "2026-12-14T08:17:18.875294+00:00"
   }
 }
