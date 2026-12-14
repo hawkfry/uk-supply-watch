@@ -282,6 +282,26 @@ def mean(vals: list[float | None]) -> float | None:
     return round(sum(clean) / len(clean))
 
 
+def apply_power(payload, power):
+    power = power or {'score': None, 'band': None, 'detail': 'Power forecast unavailable.'}
+    if not payload.get('spare_detail'):
+        payload['spare_detail'] = {}
+    payload['spare_detail']['power'] = power
+    payload['electricity'] = {k: power.get(k) for k in ('score', 'band', 'updated_at')}
+    part = next(row for row in payload['parts'] if row['name'] == 'Power spare')
+    part.update({k: power.get(k) for k in ('score', 'band', 'detail')})
+
+
+def refresh_electricity():
+    from energy_security import power
+    board = json.loads((ROOT / 'docs' / 'latest.json').read_text())
+    if 'electricity' not in board:
+        raise RuntimeError('Run a full publish before electricity-only refreshes')
+    apply_power(board, power())
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps(board, indent=2))
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     today = now.date()
@@ -443,12 +463,9 @@ def main() -> None:
         if not spare or spare.get("score") is None:
             return "Stock and capacity feeds did not return a reading."
         oil = spare.get("oil") or {}
-        power = (spare.get("power") or {}).get("tight") or {}
         bits = []
         if oil.get("diesel_days") is not None:
             bits.append(f"white diesel in the depot covers about {oil['diesel_days']:.0f} days of the latest month's deliveries")
-        if power.get("spare_mw") is not None:
-            bits.append(f"the tightest power day still has {power['spare_mw']/1000:.1f} GW spare")
         bits.append("these scores are not the pump price, and a calm spare reading does not make diesel cheap")
         return ". ".join(bits) + "."
 
@@ -636,9 +653,10 @@ def main() -> None:
             "Emergency oil stocks are DESNZ Energy Trends table 3.11. The score stays in Watch while the last quarterly note says the IEA 90-day test is met, even if the tonne total is low for the decade.",
             "Fuel in the depot is table 3.11 stocks divided by table 3.13 deliveries in the same month. It is not the emergency reserve.",
             "Gas in store and the gas-day balance come from National Gas. Medium-range fill is the storage score. Long-range is shown and not treated as a buffer when it is published at zero.",
-            "Power spare is the smallest NESO surplus over the next fortnight, set against that day's demand forecast from Elexon. It is spare generation, not a map of weak points.",
+            "GB electricity is separate from stocks. Daily peak demand / (demand + surplus after reserves); half-hours use indicated margin instead of surplus. These are watch indicators, not local network loads or blackout probabilities.",
         ],
     }
+    apply_power(payload, (spare or {}).get("power"))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2))
     print(f"wrote {OUT}")
@@ -651,4 +669,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ['--electricity']:
+        refresh_electricity()
+    else:
+        main()

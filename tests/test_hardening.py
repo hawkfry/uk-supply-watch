@@ -241,6 +241,14 @@ class PublishTests(unittest.TestCase):
         names = git(self.repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").stdout.splitlines()
         self.assertTrue(set(names) <= {"docs/.nojekyll", "docs/index.html", "docs/latest.json"})
 
+    def test_scheduled_publish_refuses_unpushed_source(self):
+        from publish import PublishError, publish
+        (self.repo / 'private.txt').write_text('local only')
+        git(self.repo, 'add', 'private.txt')
+        git(self.repo, 'commit', '-m', 'unpublished change')
+        with self.assertRaises(PublishError):
+            publish(self.repo, refresh_argv=['python3', str(self.stub)], push=True)
+
     def test_prestaged_private_file_is_refused(self):
         from publish import PublishError, publish
 

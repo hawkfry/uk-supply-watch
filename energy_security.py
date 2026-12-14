@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+import math
 
-from http_fetch import fetch_bytes
+from http_fetch import FetchError, fetch_bytes
 from safe_zip import open_xlsx, parse_xml, read_member
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
@@ -266,49 +268,108 @@ def _ng_status(request: str) -> dict:
     return json.loads(raw.decode()).get("data") or {}
 
 
-def power() -> dict:
-    today = date.today().isoformat()
-    end = (date.today() + timedelta(days=16)).isoformat()
-    dem = json.loads(fetch(
-        f"https://data.elexon.co.uk/bmrs/api/v1/forecast/demand/daily?from={today}&to={end}&format=json"
-    ).decode())
-    sur = json.loads(fetch(
-        "https://data.elexon.co.uk/bmrs/api/v1/forecast/surplus/daily?publishTime=latest&format=json"
-    ).decode())
-    roll = json.loads(fetch(
-        "https://data.elexon.co.uk/bmrs/api/v1/demand/rollingSystemDemand"
-    ).decode())
-    demand = {row["forecastDate"]: row for row in dem["data"]}
-    latest = roll["data"][-1]
-    joined = []
-    for row in sur["data"]:
-        d = demand.get(row["forecastDate"])
-        if not d:
+def power_row(when, demand, spare):
+    if not all(type(v) in (float, int) and math.isfinite(v) for v in (demand, spare)):
+        return None
+    if demand <= 0 or demand + spare <= 0:
+        return None
+    pct = round(100 * demand / (demand + spare), 1)
+    level = ('No surplus' if spare <= 0 else 'Tight' if pct >= 95 or spare < 3000
+             else 'Watch' if pct >= 90 else 'Below watch')
+    score = max(spare_gw_score(spare / 1000), 100 if spare <= 0 else
+                85 if pct >= 95 else 65 if spare < 3000 else 45 if pct >= 90 else 0)
+    return dict(date=when, demand_mw=demand, spare_mw=spare, use_pct=pct,
+                level=level, score=score)
+
+
+def half_hours(demand, margin, start):
+    def national(rows):
+        return {r['startTime']: r for r in sorted(rows, key=lambda r: r['publishTime'])
+                if r.get('boundary') == 'N' and r['startTime'] >= start}
+    d, m = national(demand), national(margin)
+    rows = []
+    for t in sorted(d.keys() & m.keys()):
+        if d[t]['publishTime'] != m[t]['publishTime']:
             continue
-        spare = row["surplus"]
-        national = d["nationalDemand"]
-        joined.append({
-            "date": row["forecastDate"],
-            "demand_mw": national,
-            "spare_mw": spare,
-            "use_pct": round(100 * national / (national + spare), 1),
-        })
-    tight = min(joined, key=lambda r: r["spare_mw"])
-    score = spare_gw_score(tight["spare_mw"] / 1000)
-    detail = (
-        f"Tightest day in the next fortnight is {tight['date']}: "
-        f"forecast national demand {tight['demand_mw']/1000:.1f} GW, "
-        f"spare generation {tight['spare_mw']/1000:.1f} GW, so the peak uses {tight['use_pct']:.0f}% of what NESO is counting as available. "
-        f"Live demand at {latest['startTime']} was {latest['demand']/1000:.1f} GW. Night demand is not the tight moment."
-    )
-    return {
-        "latest_demand_mw": latest["demand"],
-        "latest_time": latest["startTime"],
-        "tight": tight,
-        "days": joined,
-        "score": score,
-        "detail": detail,
-    }
+        row = power_row(t, d[t].get('nationalDemand'), m[t].get('indicatedMargin'))
+        if row:
+            rows.append(row)
+    return rows
+
+
+def power_summary(days, slots, today):
+    days = sorted((r for r in days if r and today <= date.fromisoformat(r['date']) <= today + timedelta(days=14)),
+                  key=lambda r: r['date'])
+    peak = max(days, key=lambda r: r['demand_mw'], default=None)
+    tight = min(days, key=lambda r: r['spare_mw'], default=None)
+    highest = max(days, key=lambda r: r['demand_mw'] / (r['demand_mw'] + r['spare_mw']), default=None)
+    score = max((r['score'] for r in days + slots), default=None)
+    detail = 'Daily surplus forecast unavailable.'
+    if highest and tight:
+        detail = (f"Highest daily use: {highest['use_pct']:.1f}% on {highest['date']}. "
+                  f"Smallest surplus after reserves: {tight['spare_mw']/1000:.2f} GW on {tight['date']}.")
+    return dict(score=score, band=band(score), days=days, slots=slots, peak=peak,
+                highest=highest, tight=tight, detail=detail)
+
+
+def power() -> dict:
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(ZoneInfo('Europe/London')).date()
+    root = 'https://data.elexon.co.uk/bmrs/api/v1/'
+    def rows(path):
+        return json.loads(fetch(root + path))['data']
+    days, slots, latest, issues = [], [], {}, []
+    try:
+        dem = rows(f'forecast/demand/daily?from={today}&to={today + timedelta(days=16)}&format=json')
+        sur = rows('forecast/surplus/daily?publishTime=latest&format=json')
+        def daily(records):
+            return {r['forecastDate']: r for r in sorted(records, key=lambda r: r['publishTime'])
+                    if r['publishTime'][:10] >= (today - timedelta(days=2)).isoformat()}
+        d, s = daily(dem), daily(sur)
+        days = [power_row(t, d[t].get('nationalDemand'), s[t].get('surplus')) for t in d.keys() & s.keys()]
+    except (FetchError, ValueError, KeyError, TypeError, OSError, RuntimeError):
+        issues.append('Daily forecasts unavailable')
+    try:
+        start = (now - timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        slots = half_hours(rows('forecast/demand/day-ahead?format=json'),
+                           rows('forecast/indicated/day-ahead?format=json'), start)
+    except (FetchError, ValueError, KeyError, TypeError, OSError, RuntimeError):
+        issues.append('Half-hour forecasts unavailable')
+    try:
+        latest = rows('demand/rollingSystemDemand')[-1]
+    except (FetchError, ValueError, KeyError, TypeError, OSError, RuntimeError, IndexError):
+        issues.append('Recent demand unavailable')
+    result = power_summary(days, slots, today)
+    result.update(updated_at=now.isoformat(), latest_demand_mw=latest.get('demand'),
+                  latest_time=latest.get('startTime'), issues=issues)
+    return result
+
+
+def power_note(p):
+    if not p or p.get('score') is None:
+        return 'GB electricity: forecast unavailable.'
+    def label(r):
+        stamp = datetime.fromisoformat(r['date'].replace('Z', '+00:00'))
+        if stamp.tzinfo:
+            return stamp.astimezone(ZoneInfo('Europe/London')).strftime('%a %d %b %H:%M')
+        return stamp.strftime('%a %d %b')
+    note = f"GB electricity risk {p['score']}/100."
+    h = p.get('highest')
+    if h:
+        note += (f" {label(h)}: {h['use_pct']:.1f}% after reserves, "
+                 f"{h['spare_mw']/1000:.2f} GW surplus. {h['level']}.")
+        t = p['tight']
+        if t != h:
+            note += f" Least spare: {t['spare_mw']/1000:.2f} GW, {label(t)}."
+    else:
+        note += ' Daily forecast missing.'
+    if p.get('slots'):
+        r = max(p['slots'], key=lambda x: x['use_pct'])
+        note += f" Half-hour high: {label(r)} UK, {r['use_pct']:.1f}% indicated."
+        low = min(p['slots'], key=lambda x: x['spare_mw'])
+        if low['spare_mw'] < 3000:
+            note += f" Tightest: {label(low)} UK, {low['spare_mw']/1000:.2f} GW margin."
+    return note
 
 
 def read() -> dict:
@@ -327,8 +388,6 @@ def read() -> dict:
     except Exception as exc:
         notes.append(f"power: {exc}")
     weights = []
-    if power_reading and power_reading.get("score") is not None:
-        weights.append((power_reading["score"], 0.30))
     if gas_reading and gas_reading.get("storage_score") is not None:
         weights.append((gas_reading["storage_score"], 0.25))
     if oil and oil.get("product_score") is not None:
@@ -348,7 +407,7 @@ def read() -> dict:
         "score": score,
         "band": band(score),
         "notes": notes,
-        "why": "Stocks and spare capacity, kept apart from the pump price. A high price does not mean the tanks are empty, and a full tank does not make diesel cheap.",
+        "why": "Oil and gas stocks, kept apart from electricity and the pump price. A high price does not mean the tanks are empty, and a full tank does not make diesel cheap.",
     }
 
 

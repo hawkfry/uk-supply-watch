@@ -49,6 +49,14 @@ def publish(root: Path | None = None, refresh_argv: list[str] | None = None, pus
     if dirty_entries(root):
         raise PublishError("refusing to publish while the repository has other changes")
 
+    if push:
+        if git(root, ['branch', '--show-current']).stdout.strip() != 'main':
+            raise PublishError('scheduled publishing requires main')
+        head = git(root, ['rev-parse', 'HEAD']).stdout.strip()
+        remote = git(root, ['ls-remote', 'origin', 'refs/heads/main']).stdout.split()
+        if not remote or remote[0] != head:
+            raise PublishError('local and published source differ; review before publishing')
+
     refresh = subprocess.run(
         refresh_argv or [sys.executable, str(root / "refresh.py")],
         cwd=root,
@@ -61,6 +69,14 @@ def publish(root: Path | None = None, refresh_argv: list[str] | None = None, pus
     if not (root / "data" / "latest.json").exists():
         raise PublishError("refresh did not write data/latest.json")
 
+    if root == ROOT:
+        import json
+        raw = LATEST.read_text()
+        board = json.loads(raw)
+        if any(flag in raw.lower() for flag in ('/users/', '.hermes/', 'authorization:', 'password=', 'token=', 'bearer ')):
+            raise PublishError('private data marker detected; inspect locally')
+        if not board.get('generated_at') or 'electricity' not in board:
+            raise PublishError('invalid dashboard snapshot')
     docs = root / "docs"
     docs.mkdir(exist_ok=True)
     shutil.copy(root / "web" / "index.html", docs / "index.html")
@@ -76,13 +92,17 @@ def publish(root: Path | None = None, refresh_argv: list[str] | None = None, pus
         return 0
     git(root, ["commit", "-m", "Publish the latest board"])
     if push:
-        git(root, ["push"])
+        git(root, ['push', 'origin', 'HEAD:refs/heads/main'])
+        if git(root, ['ls-remote', 'origin', 'refs/heads/main']).stdout.split()[0] != git(root, ['rev-parse','HEAD']).stdout.strip():
+            raise PublishError('remote did not confirm the new snapshot')
         print("Published. https://hawkfry.github.io/uk-supply-watch/")
     return 0
 
 
 def main() -> int:
     try:
+        if sys.argv[1:] == ['--electricity']:
+            return publish(refresh_argv=[sys.executable, str(ROOT / 'refresh.py'), '--electricity'])
         return publish()
     except PublishError as exc:
         print(exc)

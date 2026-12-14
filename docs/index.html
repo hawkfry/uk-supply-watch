@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YtaKl8RPFTeebtCyk+PIIy0OBv+YO8+ELwHzdqIXBoI='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FSfe92W2Tgb9yljQ72Hlx0PpxVnlCzH6RIsDPZYZXQw='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
 <title>UK supply watch</title>
 <style>
   :root {
@@ -377,6 +377,43 @@
   .card .what { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .card .sc { font-family: var(--serif); font-size: 30px; line-height: 1; }
   .card .mv { color: #ddd6cb; font-size: 13px; margin-top: 8px; }
+  .dials {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .dial svg {width:min(84px,100%);height:auto}
+  .dial .k {letter-spacing:.07em}
+  #electricity {max-width:820px;margin:32px auto 40px;scroll-margin-top:12px;padding:clamp(13px,3vw,26px);border:1px solid #493f34;background:#1c1915;border-radius:14px;font-variant-numeric:tabular-nums}
+  #electricity h2 {font:500 clamp(24px,5vw,34px)/1.1 var(--serif);margin:4px 0 0}
+  .phead,.pread,.ptabs,.pstats {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pkicker {font:600 11px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:#c8bfb2}
+  .prisk {font-weight:600;font-size:13px;text-align:right;white-space:nowrap}
+  .ptabs {margin:18px 0 14px;background:#100f0d;padding:4px;border-radius:9px;gap:3px}
+  #electricity button {background:transparent;color:#d4ccc2;border:none;cursor:pointer;font:inherit;padding:0}
+  #electricity .ptabs button {flex:1;font-size:14px;min-height:42px;border-radius:6px}
+  #electricity .ptabs button[aria-pressed=true] {background:#393128;color:var(--ink);font-weight:600}
+  #electricity button:focus-visible {outline:2px solid #ffe2a8;outline-offset:-2px}
+  .pread {align-items:flex-end;flex-wrap:wrap}
+  .pread strong {font:500 clamp(45px,8vw,62px)/1 var(--serif);letter-spacing:-.04em}
+  .pread b {font-size:16px;display:block}
+  .ptext,.pfoot,.pdate {font-size:13px;color:#c9bfb0;line-height:1.5}
+  .pfoot {margin-top:14px;font-size:12px}
+  .pfoot a,#jump-power {color:#dfbc80;text-underline-offset:3px}
+  .pstats {padding:12px 0;margin:12px 0;border-block:1px solid #413a31;align-items:start;flex-wrap:wrap}
+  .pstats b {display:block;font-size:17px;color:var(--ink)}
+  .pframe {position:relative;margin:22px 0 8px;padding-left:38px}
+  .pplot {display:flex;position:relative;height:196px;align-items:stretch;gap:0}
+  .pbar {position:relative;flex:1;min-width:0;border-radius:3px}
+  .pbar i {position:absolute;bottom:26px;left:12%;right:12%;background:var(--bar);border-radius:3px 3px 0 0;opacity:.64}
+  .pbar[aria-pressed=true] i,.pbar:hover i {opacity:1;outline:1px solid #fff7e2;outline-offset:1px}
+  .pbar span {font-size:11px;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);white-space:nowrap}
+  .pbar[aria-pressed=true] span {color:#fff;font-weight:bold}
+  .plimit {position:absolute;pointer-events:none;right:0;left:38px;border-top:1px dashed currentColor;font-size:11px;color:#e1a959;z-index:2}
+  .plimit span {position:absolute;right:calc(100% + 6px);transform:translateY(-52%)}
+  .ptag {margin:10px 0;font-size:13px;line-height:1.55}
+  .ptag strong {color:#ffba74}
+  .pfoot summary {cursor:pointer;padding:7px 0}
+  #electricity .pstep {width:44px;min-height:44px;font-size:21px;border:1px solid #605342;border-radius:7px}
+  #electricity .pstep:disabled {opacity:.35}
+  .pselect {display:flex;align-items:center;justify-content:space-between;text-align:center;gap:6px}
+  @media(max-width:400px){.pstats b{font-size:15px}.pstats .ptext{font-size:12px}.prisk{font-size:12px}.pbar span{font-size:10px}}
 </style>
 </head>
 <body>
@@ -384,7 +421,7 @@
   <div class="mark">UK supply watch</div>
   <div class="when" id="when">Loading</div>
 </header>
-<p class="legend">Worst in the middle. Tap a slice.</p>
+<p class="legend">Worst in the middle. Tap a slice. · <a id="jump-power" href="#electricity">Electricity peaks ↓</a></p>
 <div id="err"></div>
 <section aria-label="Risk ring">
   <div class="ring-wrap" id="ring-wrap">
@@ -396,10 +433,11 @@
     <span style="--c:var(--elevated)">Elevated</span><span style="--c:var(--stress)">Stress</span><span style="--c:var(--severe)">Severe</span>
   </div>
   <div class="dials" id="dials"></div>
-  <p class="hint">Tap Food, Prices or Stocks to light up its slices.</p>
+  <p class="hint">Tap a dial to explore it. Power opens the peak chart.</p>
   <div class="detail" id="detail"></div>
   <div class="grain" id="grain"></div>
 </section>
+<section id="electricity" aria-label="GB electricity peaks"></section>
 <h2>Where it comes from</h2>
 <p class="sub">Each line runs to London. The colour is how stressed that source is today. Tap a dot or a card.</p>
 <div class="map-wrap" id="map-wrap">
@@ -530,7 +568,7 @@ function trendFor(name, d) {
   const harvest = d.harvest || {};
   const oil = (d.spare_detail && d.spare_detail.oil) || {};
   const gas = (d.spare_detail && d.spare_detail.gas) || {};
-  const power = (d.spare_detail && d.spare_detail.power) || {};
+  const power = d.spare_detail?.power || {};
   const regions = d.regions || [];
   if (name === "Pump prices") {
     const ch = pumps.diesel_4w_pct;
@@ -615,6 +653,76 @@ function trendFor(name, d) {
   return { move: move("flat", ""), series: [] };
 }
 
+function renderPower(d) {
+  const box = document.getElementById('electricity');
+  const p = d.spare_detail?.power || {};
+  const age = Date.now() - Date.parse(p.updated_at);
+  const stale = !Number.isFinite(age) || age > 6 * 3600000;
+  const valid = r => finite(r?.use_pct) != null && finite(r.demand_mw) > 0 && finite(r.spare_mw) != null && Number.isFinite(Date.parse(r.date));
+  const day = t => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',weekday:'short',timeZone:'Europe/London'}).format(new Date(t));
+  const clock = t => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(new Date(t));
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London'}).format(new Date());
+  const days = (p.days || []).filter(r => valid(r) && r.date >= today);
+  const slots = (p.slots || []).filter(r => valid(r) && Date.parse(r.date)+1800000 > Date.now());
+  const gw = mw => (mw/1000).toFixed(Math.abs(mw)<1000 ? 2 : 1)+' GW';
+  const pct = r => r.use_pct.toFixed(1)+'%';
+  const tone = r => r.level === 'Below watch' ? '#adca9c' : r.level === 'Watch' ? '#f3bc61' : '#ff8973';
+  const maxAt = (rows, key) => rows.reduce((a,r,i)=>key(r)>key(rows[a])?i:a,0);
+  const updated = p.updated_at ? fmtDate(p.updated_at) : 'unavailable';
+  const timed = r => r.date.includes('T') ? fmtDate(r.date) : day(r.date);
+  const warnings = [...slots,...days].filter(r=>r.level && r.level!=='Below watch');
+  const next = warnings[0];
+  box.innerHTML = `<div class="phead"><div><div class="pkicker">Great Britain · Electricity</div><h2>Peak pressure</h2></div>
+    <div class="prisk" style="color:${p.score>=65?'#ff8973':colourOf(p.score)}">Risk ${esc(showNum(p.score))}/100<br>${esc(p.band)}</div></div>
+    <div class="pfoot">Updated ${esc(updated)} UK${stale?' · <strong>Stale — check the dates</strong>':''}</div>
+    ${next ? `<div class="ptag"><strong>${esc(next.level)} · ${esc(timed(next))}</strong> · ${pct(next)} · ${gw(next.spare_mw)} ${next.date.includes('T')?'indicated margin':'surplus'}</div>`:''}
+    ${!days.length || !slots.length ? `<div class="ptag">${!days.length?'Daily peaks unavailable. ':''}${!slots.length?'Half-hour view unavailable.':''}</div>`:''}
+    <div class="ptabs"><button type="button">Daily peaks</button><button type="button">Half-hourly</button></div>
+    <div id="pchart"></div>
+    ${p.latest_time && finite(p.latest_demand_mw)!=null?`<div class="pfoot">Measured system demand: ${gw(p.latest_demand_mw)} · ${esc(fmtDate(p.latest_time))} UK</div>`:''}
+    <div class="pfoot">Watch at 90% · Tight at 95% or under 3 GW · 100% means no margin on this measure.</div>
+    <details class="pfoot"><summary>What does “full” mean?</summary>
+    Forecast national demand divided by demand plus the reported margin. Daily peaks use surplus after operating reserves. Half-hours use indicated margin before that adjustment, so the percentages aren’t directly comparable. A negative surplus means reserves may be squeezed, not necessarily a power cut. Not a measure of local cables, or Northern Ireland.<br><br>
+    The risk score uses the most stressed forecast, with greater weight on small margins. The thresholds are ours, not official warnings. Only periods with both feeds are shown. Times are UK local.<br>
+    <a href="https://bmrs.elexon.co.uk/demand-forecast">Demand</a> · <a href="https://bmrs.elexon.co.uk/surplus-forecast-and-margin">Surplus</a> · <a href="https://bmrs.elexon.co.uk/indicated-forecasts">Indicated margin</a></details>`;
+  const tabs = [...box.querySelectorAll('.ptabs button')];
+  const chart = box.querySelector('#pchart');
+  function display(index) {
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+    const rows = index ? slots : days;
+    const label = index ? 'Indicated margin' : 'After reserves';
+    if (!rows.length) { chart.innerHTML = '<p>No current '+(index?'half-hour':'daily')+' forecast. No margin assumed.</p>'; return; }
+    const high = maxAt(rows,r=>r.demand_mw/(r.demand_mw+r.spare_mw));
+    const small = rows[maxAt(rows,r=>-r.spare_mw)], peak = rows[maxAt(rows,r=>r.demand_mw)];
+    const top = Math.max(100, Math.ceil(rows[high].use_pct/10)*10);
+    const y = n => 170 * n / top;
+    const lines = [100,90,50,0].map(n=>`<div class="plimit" style="bottom:${26+y(n)}px;color:${n===100?'#ff8973':n===90?'#ebc079':'#a3998b'}"><span>${n}%</span></div>`).join('');
+    const bars = rows.map((r,i)=>`<button type="button" class="pbar" aria-label="${esc(timed(r))}, ${pct(r)}, ${gw(r.spare_mw)} ${label}" title="${esc(timed(r))} · ${pct(r)}"><i style="height:${y(r.use_pct)}px;--bar:${tone(r)}"></i><span>${index ? (i%Math.max(4,Math.ceil(rows.length/5))===0 && i<rows.length-2 ? clock(r.date):'') : r.date.slice(8,10)}</span></button>`).join('');
+    chart.innerHTML=`<div class="ptext">${esc(timed(rows[0]))} – ${esc(timed(rows[rows.length-1]))}${index?' UK':''}</div>
+      <div class="pframe">${lines}<div class="pplot">${bars}</div></div>
+      <div class="pselect"><button type="button" class="pstep" aria-label="Previous period">‹</button><div class="ptext" id="pperiod"></div><button type="button" class="pstep" aria-label="Next period">›</button></div>
+      <div id="pvalues" aria-live="polite"></div>
+      <div class="ptag">Highest demand · <b>${gw(peak.demand_mw)}</b> · ${esc(timed(peak))}<br>Least ${index?'margin':'surplus'} · <b>${gw(small.spare_mw)}</b> · ${esc(timed(small))}</div>
+      <div class="ptext">${index?'Half-hour starts · indicated margin':'Daily peaks · surplus after reserves'}. Tap a bar for details.</div>`;
+    const buttons = [...chart.querySelectorAll('.pbar')];
+    const [prev, after] = chart.querySelectorAll('.pstep');
+    function select(i) {
+      const r=rows[i]; if (!r) return;
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      prev.disabled=i===0; after.disabled=i===rows.length-1;
+      prev.onclick=()=>select(i-1); after.onclick=()=>select(i+1);
+      chart.querySelector('#pperiod').textContent=timed(r)+(index?' UK':'');
+      chart.querySelector('#pvalues').innerHTML=`<div class="pread"><strong style="color:${tone(r)}">${pct(r)}</strong><div class="ptext"><b>${esc(r.level)}</b>${i===high?'Highest use':'Forecast use'}</div></div>
+        <div class="pstats"><div class="ptext">Demand<b>${gw(r.demand_mw)}</b></div><div class="ptext">${index?'Indicated limit':'After reserves'}<b>${gw(r.demand_mw+r.spare_mw)}</b></div><div class="ptext">${index?'Margin':'Surplus'}<b>${gw(r.spare_mw)}</b></div></div>`;
+    }
+    buttons.forEach((b,i)=>{ b.onclick=()=>select(i); b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const j=i+(e.key==='ArrowRight'?1:-1);select(j);buttons[j]?.focus();}}; });
+    select(high);
+  }
+  tabs.forEach((b,i)=>b.onclick=()=>display(i));
+  display(!days.length || next?.date.includes('T') ? 1 : 0);
+  if (location.hash === '#electricity') requestAnimationFrame(()=>box.scrollIntoView());
+}
+
 function render(d) {
   document.getElementById("when").textContent = d.generated_at ? fmtDate(d.generated_at) : "No data yet";
   document.getElementById("disclaimer").textContent = d.disclaimer || "";
@@ -624,6 +732,7 @@ function render(d) {
     : "";
 
   const parts = (d.parts || []).slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  renderPower(d);
   renderRing(d, parts);
   renderMap(d);
 
@@ -752,10 +861,10 @@ fetch("latest.json", { cache: "no-store" }).then(r => {
 const RING_COL = { Calm: "#9aaf86", Watch: "#d4a45a", Elevated: "#e08a45", Stress: "#d85a3a", Severe: "#c4322a" };
 const GROUP = {
   "Pump prices": "fuel", "Oil and gas prices": "fuel",
-  "Emergency oil stocks": "stock", "Fuel in the depot": "stock", "Gas in store": "stock", "Gas day balance": "stock", "Power spare": "stock",
+  "Emergency oil stocks": "stock", "Fuel in the depot": "stock", "Gas in store": "stock", "Gas day balance": "stock", "Power spare": "power",
   "This harvest": "food", "Usual cereal supply": "food", "Usual fresh food": "food", "Shelf": "food", "Import weather": "food", "Wheat price": "food"
 };
-const GROUP_ORDER = ["fuel", "stock", "food"];
+const GROUP_ORDER = ["fuel", "stock", "power", "food"];
 const SHORT = {
   "Oil and gas prices": "Oil & gas", "Pump prices": "Pumps", "Emergency oil stocks": "Oil reserve", "Fuel in the depot": "Depot",
   "Gas in store": "Gas store", "Gas day balance": "Gas day", "Power spare": "Power", "This harvest": "Harvest",
@@ -815,6 +924,7 @@ function showDetail() {
 }
 
 function ringGroup(k, el) {
+  if (k === 'power') { location.hash = 'electricity'; document.getElementById('electricity').scrollIntoView(); return; }
   const inGroup = ringParts.filter(p => GROUP[p.name] === k);
   if (!inGroup.length) return;
   document.getElementById("ring-wrap").classList.add("dim");
@@ -860,7 +970,7 @@ function renderRing(d, sorted) {
   ringCenter(ringParts[ringWorst]);
   ringDetail(ringParts[ringWorst]);
 
-  const dials = [["Food", d.food || {}, "food"], ["Prices", d.fuel || {}, "fuel"], ["Stocks", d.spare || {}, "stock"]];
+  const dials = [["Food", d.food || {}, "food"], ["Prices", d.fuel || {}, "fuel"], ["Stocks", d.spare || {}, "stock"], ["Power", d.electricity || {}, "power"]];
   document.getElementById("dials").innerHTML = dials.map(([k, o, grp]) => {
     const score = finite(o.score);
     const b = bandOf(score);

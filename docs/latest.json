@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-11-01T07:14:40.403923+00:00",
-  "as_of": "2026-11-01",
+  "generated_at": "2026-12-14T08:12:46.217165+00:00",
+  "as_of": "2026-12-14",
   "disclaimer": "A watch index for UK type shortages and fuel stress. Individual scores come first. The overall is a blend and does not cancel a bad harvest. It does not see supermarket shelves, and it is not a prediction that a shop will be empty.",
   "food": {
-    "score": 48,
+    "score": 47,
     "band": "Elevated",
-    "why": "this harvest is the loud food score: wheat yields 11% below the five-year average after a dry spring and summer. Agadir is drier than its usual autumn. wheat futures are down 11% in 30 days. the overall does not cancel that. Shelves can still be stocked while the crop was short.",
+    "why": "this harvest is the loud food score: wheat yields 11% below the five-year average after a dry spring and summer. Almer\u00eda, Westland is drier than its usual autumn. wheat futures are down 6% in 30 days. the overall does not cancel that. Shelves can still be stocked while the crop was short.",
     "parts": [
       {
         "name": "import-belt weather",
-        "score": 47,
+        "score": 53,
         "weight": 0.2
       },
       {
         "name": "wheat price",
-        "score": 48,
+        "score": 25,
         "weight": 0.15
       },
       {
         "name": "UK field weather",
-        "score": 60,
+        "score": 70,
         "weight": 0.1
       },
       {
@@ -45,59 +45,29 @@
     ]
   },
   "fuel": {
-    "score": 92,
-    "band": "Severe",
-    "why": "diesel is 199p and petrol 174p, week of 2026-10-26. diesel is at the 99th percentile of pump prices since 2018. Brent is $113, +10% in 30 days. Dutch gas is 104, +44% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
+    "score": 60,
+    "band": "Elevated",
+    "why": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $84, -13% in 30 days. Dutch gas is 75, -14% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
   },
   "spare": {
-    "score": 56,
-    "band": "Elevated",
-    "why": "white diesel in the depot covers about 21 days of the latest month's deliveries. the tightest power day still has 0.8 GW spare. these scores are not the pump price, and a calm spare reading does not make diesel cheap."
+    "score": 42,
+    "band": "Watch",
+    "why": "white diesel in the depot covers about 19 days of the latest month's deliveries. these scores are not the pump price, and a calm spare reading does not make diesel cheap."
   },
   "pumps": {
     "latest": {
-      "date": "2026-10-26",
-      "petrol": 174.07,
-      "diesel": 199.22
+      "date": "2026-12-07",
+      "petrol": 153.62,
+      "diesel": 187.44
     },
-    "petrol_percentile": 97.0,
-    "diesel_percentile": 99.3,
-    "petrol_4w_pct": 0.4,
-    "diesel_4w_pct": 0.8,
-    "petrol_score": 87,
-    "diesel_score": 92,
+    "petrol_percentile": 83.3,
+    "diesel_percentile": 93.6,
+    "petrol_4w_pct": -10.0,
+    "diesel_4w_pct": -5.4,
+    "petrol_score": 57,
+    "diesel_score": 79,
     "source": "https://assets.publishing.service.gov.uk/media/6adf6252d798ae11e9bc5d07/CSV__2018_-__.csv",
     "series": [
-      {
-        "date": "2024-11-04",
-        "petrol": 134.41,
-        "diesel": 139.84
-      },
-      {
-        "date": "2024-11-11",
-        "petrol": 134.59,
-        "diesel": 140.13
-      },
-      {
-        "date": "2024-11-18",
-        "petrol": 134.85,
-        "diesel": 140.49
-      },
-      {
-        "date": "2024-11-25",
-        "petrol": 135.37,
-        "diesel": 141.4
-      },
-      {
-        "date": "2024-12-02",
-        "petrol": 135.93,
-        "diesel": 142.04
-      },
-      {
-        "date": "2024-12-09",
-        "petrol": 136.23,
-        "diesel": 142.49
-      },
       {
         "date": "2024-12-16",
         "petrol": 136.39,
@@ -587,6 +557,36 @@
         "date": "2026-10-26",
         "petrol": 174.07,
         "diesel": 199.22
+      },
+      {
+        "date": "2026-11-02",
+        "petrol": 172.78,
+        "diesel": 198.58
+      },
+      {
+        "date": "2026-11-09",
+        "petrol": 170.71,
+        "diesel": 198.19
+      },
+      {
+        "date": "2026-11-16",
+        "petrol": 167.07,
+        "diesel": 196.77
+      },
+      {
+        "date": "2026-11-23",
+        "petrol": 161.96,
+        "diesel": 193.29
+      },
+      {
+        "date": "2026-11-30",
+        "petrol": 157.47,
+        "diesel": 190.02
+      },
+      {
+        "date": "2026-12-07",
+        "petrol": 153.62,
+        "diesel": 187.44
       }
     ]
   },
@@ -595,134 +595,14 @@
       "name": "Brent Crude Oil Last Day Financ",
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 113.43,
-      "as_of": "2026-10-30",
-      "change_30d_pct": 9.6,
-      "percentile_2y": 98.2,
-      "curve_pct": -3.4,
-      "curve_label": "front 3.4% dearer",
-      "curve_as_of": "2026-10-30",
+      "price": 83.54,
+      "as_of": "2026-12-14",
+      "change_30d_pct": -12.8,
+      "percentile_2y": 65.3,
+      "curve_pct": -1.3,
+      "curve_label": "front 1.3% dearer",
+      "curve_as_of": "2026-12-14",
       "series": [
-        {
-          "date": "2026-05-12",
-          "close": 107.77
-        },
-        {
-          "date": "2026-05-13",
-          "close": 105.63
-        },
-        {
-          "date": "2026-05-14",
-          "close": 105.72
-        },
-        {
-          "date": "2026-05-15",
-          "close": 109.26
-        },
-        {
-          "date": "2026-05-18",
-          "close": 112.1
-        },
-        {
-          "date": "2026-05-19",
-          "close": 111.28
-        },
-        {
-          "date": "2026-05-20",
-          "close": 105.02
-        },
-        {
-          "date": "2026-05-21",
-          "close": 102.58
-        },
-        {
-          "date": "2026-05-22",
-          "close": 103.54
-        },
-        {
-          "date": "2026-05-26",
-          "close": 99.58
-        },
-        {
-          "date": "2026-05-27",
-          "close": 94.29
-        },
-        {
-          "date": "2026-05-28",
-          "close": 93.71
-        },
-        {
-          "date": "2026-05-29",
-          "close": 92.05
-        },
-        {
-          "date": "2026-06-01",
-          "close": 94.98
-        },
-        {
-          "date": "2026-06-02",
-          "close": 96.0
-        },
-        {
-          "date": "2026-06-03",
-          "close": 97.81
-        },
-        {
-          "date": "2026-06-04",
-          "close": 95.03
-        },
-        {
-          "date": "2026-06-05",
-          "close": 93.09
-        },
-        {
-          "date": "2026-06-08",
-          "close": 94.25
-        },
-        {
-          "date": "2026-06-09",
-          "close": 91.45
-        },
-        {
-          "date": "2026-06-10",
-          "close": 93.1
-        },
-        {
-          "date": "2026-06-11",
-          "close": 90.38
-        },
-        {
-          "date": "2026-06-12",
-          "close": 87.33
-        },
-        {
-          "date": "2026-06-15",
-          "close": 83.17
-        },
-        {
-          "date": "2026-06-16",
-          "close": 78.96
-        },
-        {
-          "date": "2026-06-17",
-          "close": 79.55
-        },
-        {
-          "date": "2026-06-18",
-          "close": 79.85
-        },
-        {
-          "date": "2026-06-22",
-          "close": 77.9
-        },
-        {
-          "date": "2026-06-23",
-          "close": 77.08
-        },
-        {
-          "date": "2026-06-24",
-          "close": 73.74
-        },
         {
           "date": "2026-06-25",
           "close": 75.26
@@ -1081,7 +961,127 @@
         },
         {
           "date": "2026-10-30",
-          "close": 113.43
+          "close": 117.64
+        },
+        {
+          "date": "2026-11-02",
+          "close": 104.77
+        },
+        {
+          "date": "2026-11-03",
+          "close": 103.6
+        },
+        {
+          "date": "2026-11-04",
+          "close": 94.62
+        },
+        {
+          "date": "2026-11-05",
+          "close": 98.29
+        },
+        {
+          "date": "2026-11-06",
+          "close": 98.32
+        },
+        {
+          "date": "2026-11-09",
+          "close": 92.57
+        },
+        {
+          "date": "2026-11-10",
+          "close": 91.49
+        },
+        {
+          "date": "2026-11-11",
+          "close": 92.76
+        },
+        {
+          "date": "2026-11-12",
+          "close": 95.82
+        },
+        {
+          "date": "2026-11-13",
+          "close": 95.84
+        },
+        {
+          "date": "2026-11-16",
+          "close": 92.44
+        },
+        {
+          "date": "2026-11-17",
+          "close": 93.14
+        },
+        {
+          "date": "2026-11-18",
+          "close": 91.95
+        },
+        {
+          "date": "2026-11-19",
+          "close": 91.98
+        },
+        {
+          "date": "2026-11-20",
+          "close": 92.57
+        },
+        {
+          "date": "2026-11-23",
+          "close": 89.37
+        },
+        {
+          "date": "2026-11-24",
+          "close": 91.4
+        },
+        {
+          "date": "2026-11-25",
+          "close": 94.61
+        },
+        {
+          "date": "2026-11-27",
+          "close": 95.44
+        },
+        {
+          "date": "2026-11-30",
+          "close": 95.66
+        },
+        {
+          "date": "2026-12-01",
+          "close": 94.79
+        },
+        {
+          "date": "2026-12-02",
+          "close": 95.33
+        },
+        {
+          "date": "2026-12-03",
+          "close": 92.94
+        },
+        {
+          "date": "2026-12-04",
+          "close": 91.63
+        },
+        {
+          "date": "2026-12-07",
+          "close": 89.89
+        },
+        {
+          "date": "2026-12-08",
+          "close": 90.75
+        },
+        {
+          "date": "2026-12-09",
+          "close": 89.7
+        },
+        {
+          "date": "2026-12-10",
+          "close": 90.18
+        },
+        {
+          "date": "2026-12-11",
+          "close": 84.77
+        },
+        {
+          "date": "2026-12-14",
+          "close": 83.54
         }
       ]
     },
@@ -1089,130 +1089,14 @@
       "name": "Dutch TTF Natural Gas Calendar ",
       "symbol": "TTF=F",
       "currency": "EUR",
-      "price": 103.94,
-      "as_of": "2026-10-30",
-      "change_30d_pct": 43.6,
-      "percentile_2y": 100.0,
+      "price": 74.67,
+      "as_of": "2026-12-11",
+      "change_30d_pct": -13.8,
+      "percentile_2y": 88.6,
       "curve_pct": null,
       "curve_label": "",
       "curve_as_of": null,
       "series": [
-        {
-          "date": "2026-05-12",
-          "close": 46.68
-        },
-        {
-          "date": "2026-05-13",
-          "close": 46.92
-        },
-        {
-          "date": "2026-05-14",
-          "close": 47.65
-        },
-        {
-          "date": "2026-05-15",
-          "close": 50.17
-        },
-        {
-          "date": "2026-05-18",
-          "close": 50.25
-        },
-        {
-          "date": "2026-05-19",
-          "close": 51.82
-        },
-        {
-          "date": "2026-05-20",
-          "close": 49.42
-        },
-        {
-          "date": "2026-05-21",
-          "close": 49.41
-        },
-        {
-          "date": "2026-05-22",
-          "close": 48.68
-        },
-        {
-          "date": "2026-05-26",
-          "close": 47.47
-        },
-        {
-          "date": "2026-05-27",
-          "close": 46.41
-        },
-        {
-          "date": "2026-05-28",
-          "close": 46.92
-        },
-        {
-          "date": "2026-05-29",
-          "close": 46.0
-        },
-        {
-          "date": "2026-06-01",
-          "close": 49.09
-        },
-        {
-          "date": "2026-06-02",
-          "close": 47.61
-        },
-        {
-          "date": "2026-06-03",
-          "close": 48.86
-        },
-        {
-          "date": "2026-06-04",
-          "close": 48.75
-        },
-        {
-          "date": "2026-06-05",
-          "close": 48.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 49.83
-        },
-        {
-          "date": "2026-06-09",
-          "close": 48.74
-        },
-        {
-          "date": "2026-06-10",
-          "close": 49.99
-        },
-        {
-          "date": "2026-06-11",
-          "close": 49.69
-        },
-        {
-          "date": "2026-06-12",
-          "close": 46.77
-        },
-        {
-          "date": "2026-06-15",
-          "close": 42.51
-        },
-        {
-          "date": "2026-06-16",
-          "close": 41.77
-        },
-        {
-          "date": "2026-06-17",
-          "close": 41.92
-        },
-        {
-          "date": "2026-06-18",
-          "close": 40.52
-        },
-        {
-          "date": "2026-06-22",
-          "close": 41.89
-        },
-        {
-          "date": "2026-06-23",
-          "close": 42.01
-        },
         {
           "date": "2026-06-24",
           "close": 40.88
@@ -1576,141 +1460,137 @@
         {
           "date": "2026-10-30",
           "close": 103.94
+        },
+        {
+          "date": "2026-11-02",
+          "close": 94.86
+        },
+        {
+          "date": "2026-11-03",
+          "close": 91.6
+        },
+        {
+          "date": "2026-11-04",
+          "close": 88.08
+        },
+        {
+          "date": "2026-11-05",
+          "close": 90.68
+        },
+        {
+          "date": "2026-11-06",
+          "close": 85.59
+        },
+        {
+          "date": "2026-11-09",
+          "close": 82.5
+        },
+        {
+          "date": "2026-11-10",
+          "close": 84.73
+        },
+        {
+          "date": "2026-11-11",
+          "close": 86.65
+        },
+        {
+          "date": "2026-11-12",
+          "close": 92.26
+        },
+        {
+          "date": "2026-11-13",
+          "close": 90.95
+        },
+        {
+          "date": "2026-11-16",
+          "close": 84.75
+        },
+        {
+          "date": "2026-11-17",
+          "close": 85.4
+        },
+        {
+          "date": "2026-11-18",
+          "close": 80.85
+        },
+        {
+          "date": "2026-11-19",
+          "close": 84.46
+        },
+        {
+          "date": "2026-11-20",
+          "close": 88.45
+        },
+        {
+          "date": "2026-11-23",
+          "close": 89.74
+        },
+        {
+          "date": "2026-11-24",
+          "close": 91.67
+        },
+        {
+          "date": "2026-11-25",
+          "close": 87.3
+        },
+        {
+          "date": "2026-11-27",
+          "close": 83.2
+        },
+        {
+          "date": "2026-11-30",
+          "close": 85.83
+        },
+        {
+          "date": "2026-12-01",
+          "close": 83.74
+        },
+        {
+          "date": "2026-12-02",
+          "close": 87.53
+        },
+        {
+          "date": "2026-12-03",
+          "close": 81.45
+        },
+        {
+          "date": "2026-12-04",
+          "close": 80.2
+        },
+        {
+          "date": "2026-12-07",
+          "close": 74.51
+        },
+        {
+          "date": "2026-12-08",
+          "close": 79.44
+        },
+        {
+          "date": "2026-12-09",
+          "close": 75.95
+        },
+        {
+          "date": "2026-12-10",
+          "close": 78.14
+        },
+        {
+          "date": "2026-12-11",
+          "close": 74.67
         }
       ]
     },
     "wheat": {
-      "name": "Chicago SRW Wheat Futures,Dec-2",
+      "name": "Chicago SRW Wheat Futures,Mar-2",
       "symbol": "ZW=F",
       "currency": "USX",
-      "price": 603.5,
-      "as_of": "2026-10-30",
-      "change_30d_pct": -10.7,
-      "percentile_2y": 76.2,
-      "curve_pct": 2.2,
-      "curve_label": "front 2.2% cheaper",
-      "curve_as_of": "2026-10-30",
+      "price": 557.75,
+      "as_of": "2026-12-14",
+      "change_30d_pct": -6.0,
+      "percentile_2y": 54.7,
+      "curve_pct": 1.5,
+      "curve_label": "front 1.5% cheaper",
+      "curve_as_of": "2026-12-14",
       "series": [
-        {
-          "date": "2026-05-12",
-          "close": 665.0
-        },
-        {
-          "date": "2026-05-13",
-          "close": 665.0
-        },
-        {
-          "date": "2026-05-14",
-          "close": 647.0
-        },
-        {
-          "date": "2026-05-15",
-          "close": 635.75
-        },
-        {
-          "date": "2026-05-18",
-          "close": 664.5
-        },
-        {
-          "date": "2026-05-19",
-          "close": 667.25
-        },
-        {
-          "date": "2026-05-20",
-          "close": 660.5
-        },
-        {
-          "date": "2026-05-21",
-          "close": 647.5
-        },
-        {
-          "date": "2026-05-22",
-          "close": 646.25
-        },
-        {
-          "date": "2026-05-26",
-          "close": 635.5
-        },
-        {
-          "date": "2026-05-27",
-          "close": 622.5
-        },
-        {
-          "date": "2026-05-28",
-          "close": 624.0
-        },
-        {
-          "date": "2026-05-29",
-          "close": 610.5
-        },
-        {
-          "date": "2026-06-01",
-          "close": 608.75
-        },
-        {
-          "date": "2026-06-02",
-          "close": 603.0
-        },
-        {
-          "date": "2026-06-03",
-          "close": 587.25
-        },
-        {
-          "date": "2026-06-04",
-          "close": 581.75
-        },
-        {
-          "date": "2026-06-05",
-          "close": 580.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 583.25
-        },
-        {
-          "date": "2026-06-09",
-          "close": 585.25
-        },
-        {
-          "date": "2026-06-10",
-          "close": 587.5
-        },
-        {
-          "date": "2026-06-11",
-          "close": 586.75
-        },
-        {
-          "date": "2026-06-12",
-          "close": 584.5
-        },
-        {
-          "date": "2026-06-15",
-          "close": 589.75
-        },
-        {
-          "date": "2026-06-16",
-          "close": 596.0
-        },
-        {
-          "date": "2026-06-17",
-          "close": 612.75
-        },
-        {
-          "date": "2026-06-18",
-          "close": 605.75
-        },
-        {
-          "date": "2026-06-22",
-          "close": 597.5
-        },
-        {
-          "date": "2026-06-23",
-          "close": 586.75
-        },
-        {
-          "date": "2026-06-24",
-          "close": 585.75
-        },
         {
           "date": "2026-06-25",
           "close": 591.0
@@ -2070,6 +1950,126 @@
         {
           "date": "2026-10-30",
           "close": 603.5
+        },
+        {
+          "date": "2026-11-02",
+          "close": 606.5
+        },
+        {
+          "date": "2026-11-03",
+          "close": 599.75
+        },
+        {
+          "date": "2026-11-04",
+          "close": 598.5
+        },
+        {
+          "date": "2026-11-05",
+          "close": 599.25
+        },
+        {
+          "date": "2026-11-06",
+          "close": 591.25
+        },
+        {
+          "date": "2026-11-09",
+          "close": 588.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 592.75
+        },
+        {
+          "date": "2026-11-11",
+          "close": 599.5
+        },
+        {
+          "date": "2026-11-12",
+          "close": 584.25
+        },
+        {
+          "date": "2026-11-13",
+          "close": 593.25
+        },
+        {
+          "date": "2026-11-16",
+          "close": 587.0
+        },
+        {
+          "date": "2026-11-17",
+          "close": 595.25
+        },
+        {
+          "date": "2026-11-18",
+          "close": 570.0
+        },
+        {
+          "date": "2026-11-19",
+          "close": 578.25
+        },
+        {
+          "date": "2026-11-20",
+          "close": 574.25
+        },
+        {
+          "date": "2026-11-23",
+          "close": 577.0
+        },
+        {
+          "date": "2026-11-24",
+          "close": 569.75
+        },
+        {
+          "date": "2026-11-25",
+          "close": 565.5
+        },
+        {
+          "date": "2026-11-27",
+          "close": 566.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 560.5
+        },
+        {
+          "date": "2026-12-01",
+          "close": 564.5
+        },
+        {
+          "date": "2026-12-02",
+          "close": 564.5
+        },
+        {
+          "date": "2026-12-03",
+          "close": 561.5
+        },
+        {
+          "date": "2026-12-04",
+          "close": 557.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 552.75
+        },
+        {
+          "date": "2026-12-08",
+          "close": 553.25
+        },
+        {
+          "date": "2026-12-09",
+          "close": 539.5
+        },
+        {
+          "date": "2026-12-10",
+          "close": 541.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 534.75
+        },
+        {
+          "date": "2026-12-14",
+          "close": 557.75
         }
       ]
     }
@@ -2079,53 +2079,53 @@
       "id": "almeria",
       "name": "Almer\u00eda",
       "role": "Spanish salad and tomatoes",
-      "window": "2026-09-16 to 2026-10-30",
-      "rain_mm": 56.4,
-      "normal_rain_mm": 23.0,
-      "rain_vs_normal_pct": 146.0,
-      "dryness_percentile": 20.0,
-      "temp_c": 22.3,
-      "temp_percentile": 70.0,
-      "stress": 20
+      "window": "2026-10-29 to 2026-12-12",
+      "rain_mm": 26.8,
+      "normal_rain_mm": 38.2,
+      "rain_vs_normal_pct": -30.0,
+      "dryness_percentile": 70.0,
+      "temp_c": 15.7,
+      "temp_percentile": 50.0,
+      "stress": 70
     },
     {
       "id": "agadir",
       "name": "Agadir",
       "role": "Moroccan tomatoes",
-      "window": "2026-09-16 to 2026-10-30",
-      "rain_mm": 9.4,
-      "normal_rain_mm": 16.4,
-      "rain_vs_normal_pct": -43.0,
-      "dryness_percentile": 60.0,
-      "temp_c": 23.1,
-      "temp_percentile": 80.0,
-      "stress": 60
+      "window": "2026-10-29 to 2026-12-12",
+      "rain_mm": 101.3,
+      "normal_rain_mm": 31.2,
+      "rain_vs_normal_pct": 225.0,
+      "dryness_percentile": 10.0,
+      "temp_c": 19.0,
+      "temp_percentile": 70.0,
+      "stress": 10
     },
     {
       "id": "westland",
       "name": "Westland",
       "role": "Dutch glasshouses",
-      "window": "2026-09-16 to 2026-10-30",
-      "rain_mm": 152.8,
-      "normal_rain_mm": 148.6,
-      "rain_vs_normal_pct": 3.0,
-      "dryness_percentile": 50.0,
-      "temp_c": 14.0,
-      "temp_percentile": 90.0,
-      "stress": 60
+      "window": "2026-10-29 to 2026-12-12",
+      "rain_mm": 97.0,
+      "normal_rain_mm": 128.8,
+      "rain_vs_normal_pct": -25.0,
+      "dryness_percentile": 80.0,
+      "temp_c": 5.5,
+      "temp_percentile": 0.0,
+      "stress": 80
     },
     {
       "id": "anglia",
       "name": "East Anglia",
       "role": "UK wheat and field veg",
-      "window": "2026-09-16 to 2026-10-30",
-      "rain_mm": 83.9,
-      "normal_rain_mm": 94.1,
-      "rain_vs_normal_pct": -11.0,
-      "dryness_percentile": 50.0,
-      "temp_c": 13.7,
-      "temp_percentile": 90.0,
-      "stress": 60
+      "window": "2026-10-29 to 2026-12-12",
+      "rain_mm": 80.6,
+      "normal_rain_mm": 96.4,
+      "rain_vs_normal_pct": -16.0,
+      "dryness_percentile": 70.0,
+      "temp_c": 7.0,
+      "temp_percentile": 40.0,
+      "stress": 70
     }
   ],
   "parts": [
@@ -2155,65 +2155,65 @@
     },
     {
       "name": "Import weather",
-      "score": 47,
+      "score": 53,
       "band": "Elevated",
       "detail": "Last 45 days of rain in Almer\u00eda, Agadir and Westland versus the same dates in the previous ten years."
     },
     {
       "name": "Wheat price",
-      "score": 48,
-      "band": "Elevated",
-      "detail": "Chicago wheat futures versus their own two-year range. A falling price can sit next to a short crop. Wheat: front 2.2% cheaper, settle 2026-10-30. Nearby tightness is not folded into the price score."
+      "score": 25,
+      "band": "Watch",
+      "detail": "Chicago wheat futures versus their own two-year range. A falling price can sit next to a short crop. Wheat: front 1.5% cheaper, settle 2026-12-14. Nearby tightness is not folded into the price score."
     },
     {
       "name": "Pump prices",
-      "score": 90,
-      "band": "Severe",
-      "detail": "diesel is 199p and petrol 174p, week of 2026-10-26. diesel is at the 99th percentile of pump prices since 2018. Brent is $113, +10% in 30 days. Dutch gas is 104, +44% in 30 days."
+      "score": 68,
+      "band": "Stress",
+      "detail": "diesel is 187p and petrol 154p, week of 2026-12-07. diesel is at the 94th percentile of pump prices since 2018. Brent is $84, -13% in 30 days. Dutch gas is 75, -14% in 30 days."
     },
     {
       "name": "Oil and gas prices",
-      "score": 95,
-      "band": "Severe",
-      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 3.4% dearer, settle 2026-10-30. Nearby tightness is not folded into the price score."
+      "score": 52,
+      "band": "Elevated",
+      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 1.3% dearer, settle 2026-12-14. Nearby tightness is not folded into the price score."
     },
     {
       "name": "Emergency oil stocks",
-      "score": 46,
-      "band": "Elevated",
-      "detail": "DESNZ stocks at end of August 2026 [provisional]: 9.0 million tonnes in total, 8.2 million tonnes physically in the UK. That is -17% on the same month a year earlier. Against the last ten years of months, this total sits around the 3th percentile. The last quarterly note said end-June stocks still more than met the IEA 90-day net-import rule. That rule is not the same as fuel in the depot. July deliveries imply about 21 days of white diesel, 26 days of petrol and 23 days of jet fuel."
+      "score": 38,
+      "band": "Watch",
+      "detail": "DESNZ stocks at end of September 2026 [provisional]: 9.5 million tonnes in total, 8.5 million tonnes physically in the UK. That is -13% on the same month a year earlier. Against the last ten years of months, this total sits around the 17th percentile. The last quarterly note said end-June stocks still more than met the IEA 90-day net-import rule. That rule is not the same as fuel in the depot. July deliveries imply about 19 days of white diesel, 26 days of petrol and 24 days of jet fuel."
     },
     {
       "name": "Fuel in the depot",
-      "score": 53,
+      "score": 57,
       "band": "Elevated",
       "detail": "Days of petrol, diesel and jet implied by the latest month of deliveries. This is working stock, not the IEA reserve."
     },
     {
       "name": "Gas in store",
-      "score": 33,
+      "score": 38,
       "band": "Watch",
-      "detail": "National Gas, 31/10/2026: medium-range storage 11,996 (63%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 7,365 GWh at 31/10/2026 15:00. Today's gas demand forecast is 197.5 million cubic metres, against a margins-notice trigger of 484.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
+      "detail": "National Gas, 13/12/2026: medium-range storage 10,998 (58%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,362 GWh at 13/12/2026 15:00. Today's gas demand forecast is 242.7 million cubic metres, against a margins-notice trigger of 475.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
     },
     {
       "name": "Gas day balance",
-      "score": 15,
+      "score": 18,
       "band": "Calm",
       "detail": "Today's demand versus the level that would trigger a National Gas margins notice."
     },
     {
       "name": "Power spare",
-      "score": 96,
-      "band": "Severe",
-      "detail": "Tightest day in the next fortnight is 2026-11-12: forecast national demand 39.3 GW, spare generation 0.8 GW, so the peak uses 98% of what NESO is counting as available. Live demand at 2026-11-01T07:05:00Z was 25.7 GW. Night demand is not the tight moment."
+      "score": 15,
+      "band": "Calm",
+      "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21."
     },
     {
       "name": "World grain stocks",
       "score": null,
       "band": null,
-      "detail": "USDA WASDE October 2026. Wheat stocks are 276 million tonnes, 33.3% of use, -0.1 pts on the month. Wheat is the bread crop. Corn stocks are 280 million tonnes, 21.2% of use, +0.6 pts on the month. Soybeans stocks are 124 million tonnes, 28.1% of use, +0.1 pts on the month. Corn and soy are feed, not bread. This tile is not in the food score. A comfortable world stock does not cancel a short UK harvest.",
-      "reading": "33.3%",
-      "change_pts": -0.1
+      "detail": "USDA WASDE December 2026. Wheat stocks are 283 million tonnes, 34.1% of use, +0.2 pts on the month. Wheat is the bread crop. Corn stocks are 281 million tonnes, 21.5% of use, +0.1 pts on the month. Soybeans stocks are 124 million tonnes, 28.0% of use, +0.1 pts on the month. Corn and soy are feed, not bread. This tile is not in the food score. A comfortable world stock does not cancel a short UK harvest.",
+      "reading": "34.1%",
+      "change_pts": 0.2
     }
   ],
   "harvest": {
@@ -2240,195 +2240,578 @@
     "notes": []
   },
   "grain": {
-    "report": "October 2026",
+    "report": "December 2026",
     "wheat": {
       "name": "Wheat",
       "role": "bread",
-      "stocks_mt": 276.04,
-      "use_mt": 827.9,
-      "stocks_use_pct": 33.3,
-      "prior_stocks_use_pct": 33.4,
-      "change_pts": -0.1
+      "stocks_mt": 282.94,
+      "use_mt": 829.07,
+      "stocks_use_pct": 34.1,
+      "prior_stocks_use_pct": 33.9,
+      "change_pts": 0.2
     },
     "corn": {
       "name": "Corn",
       "role": "feed",
-      "stocks_mt": 280.44,
-      "use_mt": 1320.47,
-      "stocks_use_pct": 21.2,
-      "prior_stocks_use_pct": 20.6,
-      "change_pts": 0.6
+      "stocks_mt": 281.36,
+      "use_mt": 1309.98,
+      "stocks_use_pct": 21.5,
+      "prior_stocks_use_pct": 21.4,
+      "change_pts": 0.1
     },
     "soy": {
       "name": "Soybeans",
       "role": "feed",
-      "stocks_mt": 124.28,
-      "use_mt": 442.18,
-      "stocks_use_pct": 28.1,
-      "prior_stocks_use_pct": 28.0,
+      "stocks_mt": 124.06,
+      "use_mt": 442.69,
+      "stocks_use_pct": 28.0,
+      "prior_stocks_use_pct": 27.9,
       "change_pts": 0.1
     },
-    "source": "https://www.usda.gov/oce/commodity/wasde/wasde1026.xml",
-    "detail": "USDA WASDE October 2026. Wheat stocks are 276 million tonnes, 33.3% of use, -0.1 pts on the month. Wheat is the bread crop. Corn stocks are 280 million tonnes, 21.2% of use, +0.6 pts on the month. Soybeans stocks are 124 million tonnes, 28.1% of use, +0.1 pts on the month. Corn and soy are feed, not bread. This tile is not in the food score. A comfortable world stock does not cancel a short UK harvest.",
-    "reading": "33.3%"
+    "source": "https://www.usda.gov/oce/commodity/wasde/wasde1226.xml",
+    "detail": "USDA WASDE December 2026. Wheat stocks are 283 million tonnes, 34.1% of use, +0.2 pts on the month. Wheat is the bread crop. Corn stocks are 281 million tonnes, 21.5% of use, +0.1 pts on the month. Soybeans stocks are 124 million tonnes, 28.0% of use, +0.1 pts on the month. Corn and soy are feed, not bread. This tile is not in the food score. A comfortable world stock does not cancel a short UK harvest.",
+    "reading": "34.1%"
   },
   "spare_detail": {
     "oil": {
-      "period": "August 2026 [provisional]",
-      "total_kt": 9038.83,
-      "uk_kt": 8151.29,
-      "yoy_pct": -16.8,
-      "percentile_10y": 3.4,
-      "petrol_days": 25.6,
-      "diesel_days": 21.0,
-      "jet_days": 22.7,
-      "emergency_score": 46,
-      "product_score": 53,
-      "stocks_url": "https://assets.publishing.service.gov.uk/media/6ae0caa3779378370fd80a66/ET_3.11_OCT_26.xlsx",
-      "deliveries_url": "https://assets.publishing.service.gov.uk/media/6ae0cabc779378370fd80a67/ET_3.13_OCT_26.xlsx",
-      "detail": "DESNZ stocks at end of August 2026 [provisional]: 9.0 million tonnes in total, 8.2 million tonnes physically in the UK. That is -17% on the same month a year earlier. Against the last ten years of months, this total sits around the 3th percentile. The last quarterly note said end-June stocks still more than met the IEA 90-day net-import rule. That rule is not the same as fuel in the depot. July deliveries imply about 21 days of white diesel, 26 days of petrol and 23 days of jet fuel."
+      "period": "September 2026 [provisional]",
+      "total_kt": 9542.9,
+      "uk_kt": 8540.19,
+      "yoy_pct": -13.4,
+      "percentile_10y": 16.8,
+      "petrol_days": 25.8,
+      "diesel_days": 19.1,
+      "jet_days": 23.7,
+      "emergency_score": 38,
+      "product_score": 57,
+      "stocks_url": "https://assets.publishing.service.gov.uk/media/6b06ae16091d49d03c56bf93/ET_3.11_NOV_26.xlsx",
+      "deliveries_url": "https://assets.publishing.service.gov.uk/media/6b06ae31c29db7468056bf83/ET_3.13_NOV_26.xlsx",
+      "detail": "DESNZ stocks at end of September 2026 [provisional]: 9.5 million tonnes in total, 8.5 million tonnes physically in the UK. That is -13% on the same month a year earlier. Against the last ten years of months, this total sits around the 17th percentile. The last quarterly note said end-June stocks still more than met the IEA 90-day net-import rule. That rule is not the same as fuel in the depot. July deliveries imply about 19 days of white diesel, 26 days of petrol and 24 days of jet fuel."
     },
     "gas": {
       "ranges": {
         "Short": {
-          "date": "31/10/2026",
+          "date": "13/12/2026",
           "gwh_text": "0 (0%)",
           "gwh": 0.0,
           "fill_pct": 0.0,
           "max_flow": 0.0
         },
         "Medium": {
-          "date": "31/10/2026",
-          "gwh_text": "11,996 (63%)",
-          "gwh": 11996.0,
-          "fill_pct": 63.0,
-          "max_flow": 1119.0
+          "date": "13/12/2026",
+          "gwh_text": "10,998 (58%)",
+          "gwh": 10998.0,
+          "fill_pct": 58.0,
+          "max_flow": 1039.0
         },
         "Long": {
-          "date": "31/10/2026",
+          "date": "13/12/2026",
           "gwh_text": "0 (0%)",
           "gwh": 0.0,
           "fill_pct": 0.0,
           "max_flow": 88.0
         }
       },
-      "lng_gwh": 7365.0,
-      "lng_as_of": "31/10/2026 15:00",
-      "demand_mcm": 197.5,
-      "trigger_mcm": 484.0,
+      "lng_gwh": 11362.0,
+      "lng_as_of": "13/12/2026 15:00",
+      "demand_mcm": 242.7,
+      "trigger_mcm": 475.0,
       "flows": [
         {
           "flow": "Today's Forecast Flows into the NTS",
-          "value": "204 mscm",
-          "dateTime": "01/11/2026 07:10"
+          "value": "239 mscm",
+          "dateTime": "14/12/2026 07:10"
         },
         {
           "flow": "Today's Physical Flows into the NTS",
-          "value": "204 mscm",
-          "dateTime": "01/11/2026 07:00"
+          "value": "240 mscm",
+          "dateTime": "14/12/2026 08:00"
         }
       ],
-      "storage_score": 33,
-      "day_score": 15,
-      "detail": "National Gas, 31/10/2026: medium-range storage 11,996 (63%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 7,365 GWh at 31/10/2026 15:00. Today's gas demand forecast is 197.5 million cubic metres, against a margins-notice trigger of 484.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
+      "storage_score": 38,
+      "day_score": 18,
+      "detail": "National Gas, 13/12/2026: medium-range storage 10,998 (58%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,362 GWh at 13/12/2026 15:00. Today's gas demand forecast is 242.7 million cubic metres, against a margins-notice trigger of 475.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
     },
     "power": {
-      "latest_demand_mw": 25728,
-      "latest_time": "2026-11-01T07:05:00Z",
-      "tight": {
-        "date": "2026-11-12",
-        "demand_mw": 39290,
-        "spare_mw": 849,
-        "use_pct": 97.9
-      },
+      "score": 15,
+      "band": "Calm",
       "days": [
         {
-          "date": "2026-11-03",
-          "demand_mw": 38780,
-          "spare_mw": 9005,
-          "use_pct": 81.2
+          "date": "2026-12-16",
+          "demand_mw": 41390,
+          "spare_mw": 12911,
+          "use_pct": 76.2,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-04",
-          "demand_mw": 38820,
-          "spare_mw": 9512,
-          "use_pct": 80.3
+          "date": "2026-12-17",
+          "demand_mw": 41610,
+          "spare_mw": 17115,
+          "use_pct": 70.9,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-05",
-          "demand_mw": 38960,
-          "spare_mw": 1539,
-          "use_pct": 96.2
+          "date": "2026-12-18",
+          "demand_mw": 41790,
+          "spare_mw": 16885,
+          "use_pct": 71.2,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-06",
-          "demand_mw": 38180,
-          "spare_mw": 1892,
-          "use_pct": 95.3
+          "date": "2026-12-19",
+          "demand_mw": 39360,
+          "spare_mw": 16950,
+          "use_pct": 69.9,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-07",
-          "demand_mw": 35880,
-          "spare_mw": 3998,
-          "use_pct": 90.0
+          "date": "2026-12-20",
+          "demand_mw": 40750,
+          "spare_mw": 15998,
+          "use_pct": 71.8,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-08",
-          "demand_mw": 37370,
-          "spare_mw": 3614,
-          "use_pct": 91.2
+          "date": "2026-12-21",
+          "demand_mw": 43460,
+          "spare_mw": 10678,
+          "use_pct": 80.3,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-09",
-          "demand_mw": 39800,
-          "spare_mw": 1238,
-          "use_pct": 97.0
+          "date": "2026-12-22",
+          "demand_mw": 40480,
+          "spare_mw": 14950,
+          "use_pct": 73.0,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-10",
-          "demand_mw": 39700,
-          "spare_mw": 1334,
-          "use_pct": 96.7
+          "date": "2026-12-23",
+          "demand_mw": 39750,
+          "spare_mw": 16277,
+          "use_pct": 70.9,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-11",
-          "demand_mw": 39390,
-          "spare_mw": 1638,
-          "use_pct": 96.0
+          "date": "2026-12-24",
+          "demand_mw": 35480,
+          "spare_mw": 20087,
+          "use_pct": 63.9,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-12",
-          "demand_mw": 39290,
-          "spare_mw": 849,
-          "use_pct": 97.9
+          "date": "2026-12-25",
+          "demand_mw": 28950,
+          "spare_mw": 25473,
+          "use_pct": 53.2,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-13",
-          "demand_mw": 38070,
-          "spare_mw": 2491,
-          "use_pct": 93.9
+          "date": "2026-12-26",
+          "demand_mw": 29720,
+          "spare_mw": 25722,
+          "use_pct": 53.6,
+          "level": "Below watch",
+          "score": 15
         },
         {
-          "date": "2026-11-14",
-          "demand_mw": 35720,
-          "spare_mw": 4403,
-          "use_pct": 89.0
+          "date": "2026-12-27",
+          "demand_mw": 33450,
+          "spare_mw": 22616,
+          "use_pct": 59.7,
+          "level": "Below watch",
+          "score": 15
         }
       ],
-      "score": 96,
-      "detail": "Tightest day in the next fortnight is 2026-11-12: forecast national demand 39.3 GW, spare generation 0.8 GW, so the peak uses 98% of what NESO is counting as available. Live demand at 2026-11-01T07:05:00Z was 25.7 GW. Night demand is not the tight moment."
+      "slots": [
+        {
+          "date": "2026-12-14T08:00:00Z",
+          "demand_mw": 34556,
+          "spare_mw": 28778,
+          "use_pct": 54.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T08:30:00Z",
+          "demand_mw": 34873,
+          "spare_mw": 28464,
+          "use_pct": 55.1,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T09:00:00Z",
+          "demand_mw": 35700,
+          "spare_mw": 28213,
+          "use_pct": 55.9,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T09:30:00Z",
+          "demand_mw": 35390,
+          "spare_mw": 28458,
+          "use_pct": 55.4,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T10:00:00Z",
+          "demand_mw": 35169,
+          "spare_mw": 28629,
+          "use_pct": 55.1,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T10:30:00Z",
+          "demand_mw": 34805,
+          "spare_mw": 28900,
+          "use_pct": 54.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T11:00:00Z",
+          "demand_mw": 34632,
+          "spare_mw": 27690,
+          "use_pct": 55.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T11:30:00Z",
+          "demand_mw": 34217,
+          "spare_mw": 27972,
+          "use_pct": 55.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T12:00:00Z",
+          "demand_mw": 34500,
+          "spare_mw": 27463,
+          "use_pct": 55.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T12:30:00Z",
+          "demand_mw": 34481,
+          "spare_mw": 27837,
+          "use_pct": 55.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T13:00:00Z",
+          "demand_mw": 34400,
+          "spare_mw": 27822,
+          "use_pct": 55.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T13:30:00Z",
+          "demand_mw": 34544,
+          "spare_mw": 27532,
+          "use_pct": 55.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T14:00:00Z",
+          "demand_mw": 34719,
+          "spare_mw": 27287,
+          "use_pct": 56.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T14:30:00Z",
+          "demand_mw": 35134,
+          "spare_mw": 26744,
+          "use_pct": 56.8,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T15:00:00Z",
+          "demand_mw": 35722,
+          "spare_mw": 26987,
+          "use_pct": 57.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T15:30:00Z",
+          "demand_mw": 37082,
+          "spare_mw": 25326,
+          "use_pct": 59.4,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T16:00:00Z",
+          "demand_mw": 38235,
+          "spare_mw": 24665,
+          "use_pct": 60.8,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T16:30:00Z",
+          "demand_mw": 39136,
+          "spare_mw": 23656,
+          "use_pct": 62.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T17:00:00Z",
+          "demand_mw": 39755,
+          "spare_mw": 24156,
+          "use_pct": 62.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T17:30:00Z",
+          "demand_mw": 40000,
+          "spare_mw": 23923,
+          "use_pct": 62.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T18:00:00Z",
+          "demand_mw": 39311,
+          "spare_mw": 25142,
+          "use_pct": 61.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T18:30:00Z",
+          "demand_mw": 38641,
+          "spare_mw": 25824,
+          "use_pct": 59.9,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T19:00:00Z",
+          "demand_mw": 37794,
+          "spare_mw": 27696,
+          "use_pct": 57.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T19:30:00Z",
+          "demand_mw": 36772,
+          "spare_mw": 28723,
+          "use_pct": 56.1,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T20:00:00Z",
+          "demand_mw": 35422,
+          "spare_mw": 29878,
+          "use_pct": 54.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T20:30:00Z",
+          "demand_mw": 34000,
+          "spare_mw": 31146,
+          "use_pct": 52.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T21:00:00Z",
+          "demand_mw": 32088,
+          "spare_mw": 34025,
+          "use_pct": 48.5,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T21:30:00Z",
+          "demand_mw": 30702,
+          "spare_mw": 35580,
+          "use_pct": 46.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T22:00:00Z",
+          "demand_mw": 28946,
+          "spare_mw": 38402,
+          "use_pct": 43.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T22:30:00Z",
+          "demand_mw": 27460,
+          "spare_mw": 39980,
+          "use_pct": 40.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T23:00:00Z",
+          "demand_mw": 26090,
+          "spare_mw": 44848,
+          "use_pct": 36.8,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-14T23:30:00Z",
+          "demand_mw": 25190,
+          "spare_mw": 45741,
+          "use_pct": 35.5,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T00:00:00Z",
+          "demand_mw": 26030,
+          "spare_mw": 44036,
+          "use_pct": 37.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T00:30:00Z",
+          "demand_mw": 26700,
+          "spare_mw": 43342,
+          "use_pct": 38.1,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T01:00:00Z",
+          "demand_mw": 25733,
+          "spare_mw": 44311,
+          "use_pct": 36.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T01:30:00Z",
+          "demand_mw": 25106,
+          "spare_mw": 44935,
+          "use_pct": 35.8,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T02:00:00Z",
+          "demand_mw": 24519,
+          "spare_mw": 45462,
+          "use_pct": 35.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T02:30:00Z",
+          "demand_mw": 24232,
+          "spare_mw": 45732,
+          "use_pct": 34.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T03:00:00Z",
+          "demand_mw": 23815,
+          "spare_mw": 46140,
+          "use_pct": 34.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T03:30:00Z",
+          "demand_mw": 23191,
+          "spare_mw": 46763,
+          "use_pct": 33.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T04:00:00Z",
+          "demand_mw": 22630,
+          "spare_mw": 47324,
+          "use_pct": 32.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T04:30:00Z",
+          "demand_mw": 22780,
+          "spare_mw": 47182,
+          "use_pct": 32.6,
+          "level": "Below watch",
+          "score": 15
+        }
+      ],
+      "peak": {
+        "date": "2026-12-21",
+        "demand_mw": 43460,
+        "spare_mw": 10678,
+        "use_pct": 80.3,
+        "level": "Below watch",
+        "score": 15
+      },
+      "highest": {
+        "date": "2026-12-21",
+        "demand_mw": 43460,
+        "spare_mw": 10678,
+        "use_pct": 80.3,
+        "level": "Below watch",
+        "score": 15
+      },
+      "tight": {
+        "date": "2026-12-21",
+        "demand_mw": 43460,
+        "spare_mw": 10678,
+        "use_pct": 80.3,
+        "level": "Below watch",
+        "score": 15
+      },
+      "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21.",
+      "updated_at": "2026-12-14T08:12:52.622125+00:00",
+      "latest_demand_mw": 39840,
+      "latest_time": "2026-12-14T08:05:00Z",
+      "issues": []
     },
-    "score": 56,
-    "band": "Elevated",
+    "score": 42,
+    "band": "Watch",
     "notes": [],
-    "why": "Stocks and spare capacity, kept apart from the pump price. A high price does not mean the tanks are empty, and a full tank does not make diesel cheap."
+    "why": "Oil and gas stocks, kept apart from electricity and the pump price. A high price does not mean the tanks are empty, and a full tank does not make diesel cheap."
   },
   "categories": [
     {
       "id": "salad",
       "name": "Salad and tomatoes",
       "stance": "The live one",
-      "score": 47,
+      "score": 53,
       "note": "Spain, Morocco and Dutch glasshouses. Short shelf life, Dover, almost no stock."
     },
     {
@@ -2450,7 +2833,7 @@
       "name": "Eggs",
       "stance": "On the shelf",
       "score": 0,
-      "note": "Morrisons 30/30 in stock, cheapest \u00a31.80. Ocado 45/45 in stock, cheapest \u00a31.40. Trolley shows egg prices at Tesco, Morrisons, Sainsburys."
+      "note": "Morrisons 30/30 in stock, cheapest \u00a31.85. Ocado 44/44 in stock, cheapest \u00a31.40. Trolley shows egg prices at Tesco, Morrisons, Sainsburys."
     },
     {
       "id": "meat",
@@ -2471,37 +2854,37 @@
         "available_ratio": 1.0,
         "cheapest": {
           "name": "Morrisons Medium Free Range Eggs   6 Pack",
-          "price": 1.8,
+          "price": 1.85,
           "size": "6 per pack"
         },
         "cheapest_6": {
           "name": "Morrisons Medium Free Range Eggs   6 Pack",
-          "price": 1.8
+          "price": 1.85
         },
         "cheapest_12": {
           "name": "Morrisons Medium Free Range Eggs 12 Pack",
-          "price": 2.85
+          "price": 2.95
         },
         "url": "https://groceries.morrisons.com/search?q=eggs"
       },
       {
         "retailer": "Ocado",
-        "listed": 45,
-        "available": 45,
+        "listed": 44,
+        "available": 44,
         "unavailable": 0,
         "available_ratio": 1.0,
         "cheapest": {
-          "name": "M&S Free Range Mixed Size Eggs",
+          "name": "M&S 6 British Free Range Mixed Size Eggs",
           "price": 1.4,
           "size": "6 per pack"
         },
         "cheapest_6": {
-          "name": "M&S Free Range Mixed Size Eggs",
+          "name": "M&S 6 British Free Range Mixed Size Eggs",
           "price": 1.4
         },
         "cheapest_12": {
-          "name": "M&S Free Range Medium Eggs",
-          "price": 2.8
+          "name": "Ocado Medium Free Range Eggs",
+          "price": 2.95
         },
         "url": "https://www.ocado.com/search?q=eggs"
       }
@@ -2555,7 +2938,7 @@
           },
           {
             "name": "Morrisons",
-            "price": 1.9
+            "price": 1.95
           },
           {
             "name": "Sainsburys",
@@ -2567,7 +2950,7 @@
           },
           {
             "name": "Waitrose",
-            "price": 2.25
+            "price": 2.0
           }
         ],
         "item": "Milk"
@@ -2635,6 +3018,11 @@
     "Emergency oil stocks are DESNZ Energy Trends table 3.11. The score stays in Watch while the last quarterly note says the IEA 90-day test is met, even if the tonne total is low for the decade.",
     "Fuel in the depot is table 3.11 stocks divided by table 3.13 deliveries in the same month. It is not the emergency reserve.",
     "Gas in store and the gas-day balance come from National Gas. Medium-range fill is the storage score. Long-range is shown and not treated as a buffer when it is published at zero.",
-    "Power spare is the smallest NESO surplus over the next fortnight, set against that day's demand forecast from Elexon. It is spare generation, not a map of weak points."
-  ]
+    "GB electricity is separate from stocks. Daily peak demand / (demand + surplus after reserves); half-hours use indicated margin instead of surplus. These are watch indicators, not local network loads or blackout probabilities."
+  ],
+  "electricity": {
+    "score": 15,
+    "band": "Calm",
+    "updated_at": "2026-12-14T08:12:52.622125+00:00"
+  }
 }
