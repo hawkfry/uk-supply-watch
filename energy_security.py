@@ -312,6 +312,24 @@ def power_summary(days, slots, today):
                 highest=highest, tight=tight, detail=detail)
 
 
+def fetch_slots(read, start):
+    # Releases arrive a few minutes apart. Never combine two different vintages.
+    indicated = read('forecast/indicated/day-ahead?format=json')
+    demand = read('forecast/demand/day-ahead?format=json')
+    slots = half_hours(demand, indicated, start)
+    if slots or not indicated:
+        return slots
+    stamp = max(r['publishTime'] for r in indicated if r.get('boundary') == 'N')
+    issued = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    if issued < datetime.fromisoformat(start.replace('Z', '+00:00')) - timedelta(hours=2):
+        return []
+    low = (issued - timedelta(minutes=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    high = (issued + timedelta(minutes=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    ndf = read(f'datasets/NDF?publishDateTimeFrom={low}&publishDateTimeTo={high}&format=json')
+    return half_hours([dict(r, nationalDemand=r.get('demand')) for r in ndf
+                       if r.get('publishTime') == stamp], indicated, start)
+
+
 def power() -> dict:
     now = datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo('Europe/London')).date()
@@ -331,8 +349,9 @@ def power() -> dict:
         issues.append('Daily forecasts unavailable')
     try:
         start = (now - timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
-        slots = half_hours(rows('forecast/demand/day-ahead?format=json'),
-                           rows('forecast/indicated/day-ahead?format=json'), start)
+        slots = fetch_slots(rows, start)
+        if not slots:
+            issues.append('No matching half-hour releases')
     except (FetchError, ValueError, KeyError, TypeError, OSError, RuntimeError):
         issues.append('Half-hour forecasts unavailable')
     try:

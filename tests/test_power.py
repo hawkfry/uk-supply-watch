@@ -62,6 +62,19 @@ class PowerTests(unittest.TestCase):
             self.assertFalse(p['slots'])
             self.assertIsNone(p['latest_demand_mw'])
 
+    def test_asynchronous_updates_use_matching_national_forecast_release(self):
+        t = '2026-12-14T17:30:00Z'
+        n = dict(startTime=t, boundary='N', publishTime='2026-12-14T07:46:00Z')
+        def read(path):
+            if path.startswith('forecast/indicated/'):
+                return [dict(n, indicatedMargin=23923)]
+            if path.startswith('forecast/demand/'):
+                return [dict(n, nationalDemand=42000, publishTime='2026-12-14T08:16:00Z')]
+            self.assertTrue(path.startswith('datasets/NDF?'))
+            return [dict(n, demand=40000), dict(n, demand=1, boundary='B1')]
+        slots = es.fetch_slots(read,'2026-12-14T08:00:00Z')
+        self.assertEqual([(r['demand_mw'],r['spare_mw']) for r in slots],[(40000,23923)])
+
     def test_power_not_in_stock_score(self):
         with patch.object(es,'oil_stocks',return_value={'product_score':20}), patch.object(es,'gas',return_value={}), patch.object(es,'power',return_value={'score':94}):
             self.assertEqual(es.read()['score'],20)
