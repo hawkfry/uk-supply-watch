@@ -79,6 +79,13 @@ class HistoryTests(unittest.TestCase):
             self.assertIsNone(board['power_history']['notices'])
             self.assertEqual(p['score'],15)
 
+    def test_daily_alerts_only_use_today_snapshot(self):
+        history = dict(checked=h.iso(NOW),notices=[],forward_margin={'2026-12-14T09:30:00Z':2100})
+        board = dict(power_history=history,spare_detail={'power':{'slots':[], 'days':[]}})
+        self.assertEqual(len(h.snapshot_alerts({},NOW,board)),1)
+        self.assertEqual(h.snapshot_alerts({},NOW+h.DAY,board),[])
+        self.assertEqual(h.snapshot_alerts({},NOW,{}),[])
+
     def test_matching_vintage(self):
         row = dict(startTime='2026-12-13T09:00:00Z',publishTime='2026-12-12T11:48:00Z',boundary='N')
         d = [dict(row,nationalDemand=42000)]

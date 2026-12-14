@@ -224,6 +224,12 @@ def history(now=None, days=(), prior=None):
     record(archive,today.isoformat(),days)
     out['archive'] = archive
     out['past_peak'] = old_peak(archive, actual, today.isoformat())
+    try:
+        rows = get(f'forecast/system/loss-of-load?from={iso(now-HALF)}&to={iso(now+DAY)}&format=json')
+        out['forward_margin'] = {r['startTime']:r['deratedMargin'] for r in sorted(rows,key=lambda r:r['publishTime'])
+                                 if number(r.get('deratedMargin')) and r['publishTime'] <= iso(now) < r['startTime']}
+    except FAIL:
+        out['forward_margin'] = None
     out['checked'] = iso(now)
     return out
 
@@ -277,26 +283,22 @@ def alerts(state, now, warnings, power, drm):
     return lines
 
 
+def snapshot_alerts(state, now, board):
+    history = board.get('power_history') or {}
+    if not history.get('checked'):
+        return []
+    checked = stamp(history['checked'])
+    if checked > now or checked.astimezone(UK).date() != now.astimezone(UK).date():
+        return []
+    power = (board.get('spare_detail') or {}).get('power') or {}
+    return alerts(state,now,history.get('notices'),power,history.get('forward_margin') or {})
+
+
 def check_alerts(state_path):
-    from energy_security import power
-    now = datetime.now(UTC)
+    # Reuse the morning publication. Never query the feeds a second time.
+    board = json.loads((Path(__file__).resolve().parent / 'docs' / 'latest.json').read_text())
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    # Fail each source independently. Missing data cannot clear a previous alert.
-    def safe(fn, fallback):
-        try:
-            return fn()
-        except FAIL:
-            return fallback
-    def next_margin():
-        rows = get(f'forecast/system/loss-of-load?from={iso(now-HALF)}&to={iso(now+DAY)}&format=json')
-        return {r['startTime']:r['deratedMargin'] for r in sorted(rows,key=lambda r:r['publishTime'])
-                if number(r.get('deratedMargin')) and r['publishTime'] <= iso(now) < r['startTime']}
-    with ThreadPoolExecutor(3) as pool:
-        a = pool.submit(safe,lambda:get_notices(now),None)
-        b = pool.submit(safe,power,{})
-        c = pool.submit(safe,next_margin,{})
-        notices_now, p, margins = a.result(), b.result(), c.result()
-    changes = alerts(state,now,notices_now,p,margins)
+    changes = snapshot_alerts(state,datetime.now(UTC),board)
     state_path.parent.mkdir(parents=True,exist_ok=True)
     tmp = state_path.with_suffix('.tmp')
     tmp.write_text(json.dumps(state));tmp.replace(state_path)
@@ -306,5 +308,3 @@ def check_alerts(state_path):
         print('https://hawkfry.github.io/uk-supply-watch/#electricity')
         if any('NESO' in line for line in changes):
             print('https://bmrs.elexon.co.uk/events')
-    if notices_now is None and not p.get('days') and not p.get('slots') and not margins:
-        raise RuntimeError('All power feeds unavailable')

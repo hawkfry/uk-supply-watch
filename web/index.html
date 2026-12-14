@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2WW6oH0URXc0skLKwhhle80xo9YmUp8OUa3zcpHUU1s='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-836I4AOOZ4ynEXphnkQetN7a+9JyUu9/oSOt84rugYc='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
 <title>UK supply watch</title>
 <style>
   :root {
@@ -677,7 +677,7 @@ function renderHistory(box,h) {
   const stamp = t => esc(fmtDate(t))+' UK';
   const gw = n => finite(n)==null?'—':(n/1000).toFixed(2)+' GW';
   const notices = h?.notices || [];
-  const stale = !h?.checked || Date.now()-Date.parse(h.checked)>21600000;
+  const stale = !h?.checked || Date.now()-Date.parse(h.checked)>26*3600000;
   const open = notices.filter(n=>['Scheduled','Active'].includes(n.status) && Date.parse(n.end)>Date.now());
   if (open.length && !stale) {
     const badge = box.querySelector('.prisk');
@@ -685,7 +685,7 @@ function renderHistory(box,h) {
   }
   const unclear = notices.some(n=>n.status==='Check notice');
   let summary = !h?.notices || stale ? 'Notice status unavailable or stale' : open.length ?
-    `Margin notice · ${stamp(open[0].start)} – ${stamp(open[0].end)}` : unclear ? 'Check the latest notice' : 'No open margin notice found';
+    `Margin notice · ${stamp(open[0].start)} – ${stamp(open[0].end)}` : unclear ? 'Check the latest notice' : 'No open notice at update';
   box.querySelector('#pnotice').innerHTML=`<div class="noticeBox ${open.length||unclear?'open':''}"><b>NESO · ${summary}</b>
     <details class="pfoot"><summary>Recent notices &amp; cancellations</summary>${notices.map(n=>`<p>${esc(n.status)} · ${n.start?stamp(n.start)+' – '+stamp(n.end):stamp(n.issued)}</p>`).join('')}
     Latest update per window from the past week. Checked ${h?.checked?stamp(h.checked):'—'}. <a href="https://bmrs.elexon.co.uk/events">Official messages ↗</a></details></div>`;
@@ -733,7 +733,7 @@ function renderPower(d) {
   const box = document.getElementById('electricity');
   const p = d.spare_detail?.power || {};
   const age = Date.now() - Date.parse(p.updated_at);
-  const stale = !Number.isFinite(age) || age > 6 * 3600000;
+  const stale = !Number.isFinite(age) || age > 26 * 3600000;
   const valid = r => finite(r?.use_pct) != null && finite(r.demand_mw) > 0 && finite(r.spare_mw) != null && Number.isFinite(Date.parse(r.date));
   const day = t => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',weekday:'short',timeZone:'Europe/London'}).format(new Date(t));
   const clock = t => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(new Date(t));
@@ -750,7 +750,7 @@ function renderPower(d) {
   const next = warnings[0];
   box.innerHTML = `<div class="phead"><div><div class="pkicker">Great Britain · Electricity</div><h2>Forecast pressure</h2></div>
     <div class="prisk" style="color:${p.score>=65?'#ff8973':colourOf(p.score)}">Risk ${esc(showNum(p.score))}/100<br>${esc(p.band)}</div></div>
-    <div class="pfoot">Updated ${esc(updated)} UK${stale?' · <strong>Stale — check the dates</strong>':''}</div>
+    <div class="pfoot">Daily snapshot · ${esc(updated)} UK${stale?' · <strong>Stale — check the dates</strong>':''}</div>
     <div id="pnotice"></div><a class="ptext" href="#history">Measured peaks &amp; accuracy ↓</a>
     ${next ? `<div class="ptag"><strong>${esc(next.level)} · ${esc(timed(next))}</strong> · ${pct(next)} · ${gw(next.spare_mw)} ${next.date.includes('T')?'indicated margin':'surplus'}</div>`:''}
     ${!days.length || !slots.length ? `<div class="ptag">${!days.length?'Daily peaks unavailable. ':''}${!slots.length?'Half-hour view unavailable.':''}</div>`:''}
