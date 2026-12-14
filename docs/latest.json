@@ -2780,7 +2780,7 @@
         "score": 15
       },
       "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21.",
-      "updated_at": "2026-12-14T09:07:28.150366+00:00",
+      "updated_at": "2026-12-14T09:09:19.212131+00:00",
       "latest_demand_mw": 39997,
       "latest_time": "2026-12-14T09:00:00Z",
       "issues": []
@@ -3007,7 +3007,7 @@
   "electricity": {
     "score": 15,
     "band": "Calm",
-    "updated_at": "2026-12-14T09:07:28.150366+00:00"
+    "updated_at": "2026-12-14T09:09:19.212131+00:00"
   },
   "power_history": {
     "end": "2026-12-14T09:00:00Z",
@@ -3810,6 +3810,6 @@
       "date": "2026-11-12",
       "outturn": 41080
     },
-    "checked": "2026-12-14T09:07:28Z"
+    "checked": "2026-12-14T09:09:19Z"
   }
 }
