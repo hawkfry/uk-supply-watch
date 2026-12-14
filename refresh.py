@@ -292,12 +292,22 @@ def apply_power(payload, power):
     part.update({k: power.get(k) for k in ('score', 'band', 'detail')})
 
 
+def add_history(board):
+    from electricity_history import history
+    previous = board.get('power_history')
+    if previous is None:
+        previous = json.loads((ROOT / 'docs' / 'latest.json').read_text()).get('power_history', {})
+    board['power_history'] = history(days=board['spare_detail']['power'].get('days', []),
+                                     prior=previous.get('archive', {}))
+
+
 def refresh_electricity():
     from energy_security import power
     board = json.loads((ROOT / 'docs' / 'latest.json').read_text())
     if 'electricity' not in board:
         raise RuntimeError('Run a full publish before electricity-only refreshes')
     apply_power(board, power())
+    add_history(board)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(board, indent=2))
 
@@ -657,6 +667,7 @@ def main() -> None:
         ],
     }
     apply_power(payload, (spare or {}).get("power"))
+    add_history(payload)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2))
     print(f"wrote {OUT}")

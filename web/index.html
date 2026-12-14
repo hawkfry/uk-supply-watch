@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FSfe92W2Tgb9yljQ72Hlx0PpxVnlCzH6RIsDPZYZXQw='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2WW6oH0URXc0skLKwhhle80xo9YmUp8OUa3zcpHUU1s='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
 <title>UK supply watch</title>
 <style>
   :root {
@@ -414,6 +414,24 @@
   #electricity .pstep:disabled {opacity:.35}
   .pselect {display:flex;align-items:center;justify-content:space-between;text-align:center;gap:6px}
   @media(max-width:400px){.pstats b{font-size:15px}.pstats .ptext{font-size:12px}.prisk{font-size:12px}.pbar span{font-size:10px}}
+  #history {margin-top:24px;padding-top:20px;border-top:1px solid #4c4234;scroll-margin-top:15px}
+  #electricity a {color:#dfbc80;text-underline-offset:3px}
+  .noticeBox {margin:12px 0;padding:10px 12px;border-left:3px solid #8a9980;background:#141210;font-size:13px}
+  .noticeBox.open {border-color:#ff8462;color:#ffd1af}
+  .noticeBox details {margin:0}
+  .hplot {display:flex;position:relative;height:122px;border-bottom:1px solid #6d6358;margin-top:8px}
+  #electricity .hplot button {position:relative;flex:1;min-width:0;height:100%}
+  .hplot i {position:absolute;bottom:0;left:10%;right:10%;background:#799ca3;border-radius:3px 3px 0 0}
+  .hplot i::before {content:"";position:absolute;background:#f1c27f;left:-5%;right:-5%;height:3px;bottom:var(--f);display:var(--shown)}
+  .hplot button[aria-pressed=true] i {background:#b8ebef;outline:1px solid white;outline-offset:1px}
+  .hrow {display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+  .hrow strong {font-family:var(--serif);font-size:34px;color:#b8ebef;font-weight:500}
+  #history h3 {font-size:17px;margin:15px 0 3px}
+  .hlabels {display:flex;justify-content:space-between;font-size:12px;margin:6px 0;color:#c9bfb0}
+  .hdata {padding-top:4px;font-size:14px;line-height:1.55;color:#ded5c8}
+  .hsaved {border:1px solid #534735;border-radius:8px;padding:12px;margin-top:16px;color:#ded5c8;font-size:14px}
+  .hsaved b {display:block;color:#efc286;margin-bottom:4px}
+  .hplot button:disabled {background:repeating-linear-gradient(45deg,#443e33 0 1px,transparent 1px 4px)!important}
 </style>
 </head>
 <body>
@@ -653,6 +671,64 @@ function trendFor(name, d) {
   return { move: move("flat", ""), series: [] };
 }
 
+function renderHistory(box,h) {
+  const node = document.createElement('section');
+  node.id='history'; box.appendChild(node);
+  const stamp = t => esc(fmtDate(t))+' UK';
+  const gw = n => finite(n)==null?'—':(n/1000).toFixed(2)+' GW';
+  const notices = h?.notices || [];
+  const stale = !h?.checked || Date.now()-Date.parse(h.checked)>21600000;
+  const open = notices.filter(n=>['Scheduled','Active'].includes(n.status) && Date.parse(n.end)>Date.now());
+  if (open.length && !stale) {
+    const badge = box.querySelector('.prisk');
+    badge.textContent='NESO notice';badge.style.color='#ff8973';
+  }
+  const unclear = notices.some(n=>n.status==='Check notice');
+  let summary = !h?.notices || stale ? 'Notice status unavailable or stale' : open.length ?
+    `Margin notice · ${stamp(open[0].start)} – ${stamp(open[0].end)}` : unclear ? 'Check the latest notice' : 'No open margin notice found';
+  box.querySelector('#pnotice').innerHTML=`<div class="noticeBox ${open.length||unclear?'open':''}"><b>NESO · ${summary}</b>
+    <details class="pfoot"><summary>Recent notices &amp; cancellations</summary>${notices.map(n=>`<p>${esc(n.status)} · ${n.start?stamp(n.start)+' – '+stamp(n.end):stamp(n.issued)}</p>`).join('')}
+    Latest update per window from the past week. Checked ${h?.checked?stamp(h.checked):'—'}. <a href="https://bmrs.elexon.co.uk/events">Official messages ↗</a></details></div>`;
+  if(!h?.windows?.length) {node.textContent='Measured history unavailable.';return;}
+  const old = h.past_peak;
+  node.innerHTML=`<div class="pkicker">Recorded demand · Great Britain</div><h2>Measured peaks</h2>
+    <div class="pfoot">Half-hour averages to ${stamp(h.end)}${stale?' · Stale snapshot':''}</div>
+    <div class="ptabs">${h.windows.map(r=>`<button type="button">${esc(r.label)}</button>`).join('')}</div>
+    <div id="hout"></div>
+    ${old?`<div class="hsaved"><b>Highest past daily forecast saved · ${esc(old.pct)}%</b>Issued ${esc(old.issued)} for ${esc(old.date)}. Forecast demand ${gw(old.forecast)}, surplus ${gw(old.spare)} after reserves. Measured peak: ${gw(old.outturn)}. The percentage was a forecast, not a meter reading.</div>`:''}
+    <details class="pfoot"><summary>How the comparison works</summary>Blue shows measured national demand. Gold marks the national forecast for that same half-hour, as available by noon UK time the previous day. The indicated supply estimate is that forecast plus its matching indicated margin. It is not a measurement of available generation. Error is the mean absolute difference across matched half-hours. We omit missing comparisons. The de-rated margin is NESO’s separate one-hour-ahead forecast, adjusted for expected availability. Saved daily forecasts cover only our own snapshots.<br><a href="https://bmrs.elexon.co.uk/demand-outturn">Elexon outturn</a> · <a href="https://bmrs.elexon.co.uk/indicated-forecasts">Indicated margin</a></details>`;
+  const tabs = [...node.querySelectorAll('.ptabs button')], out=node.querySelector('#hout');
+  function show(j) {
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+    const w=h.windows[j], rows=h.series[w.label], peak=w.peak;
+    if(!peak){out.textContent='No readings in this window.';return;}
+    const top = Math.ceil(Math.max(...rows.flatMap(r=>[finite(r?.mw)||0,finite(r?.forecast)||0]))/5000)*5000;
+    const bars=rows.map((r,i)=>!r?'<button disabled aria-label="Missing"></button>':`<button type="button" aria-label="${stamp(r.time)} · ${gw(r.mw)}"><i style="height:${100*r.mw/top}%;--f:${100*(finite(r.forecast)||0)/r.mw}%;--shown:${r.forecast?'block':'none'}"></i></button>`).join('');
+    out.innerHTML=`<div class="hrow"><strong>${gw(peak.mw)}</strong><b>${stamp(peak.time)}</b></div>
+      <div class="ptext">Highest measured half-hour · ${esc(w.count)}/${esc(w.expected)} readings</div>
+      <div class="hplot">${bars}</div>
+      <div class="hlabels"><span style="color:#b8ebef">■ Measured</span><span style="color:#f1c27f">━ Forecast at same time</span></div>
+      <div class="hlabels"><span>${({ '24h':'Half-hours','7d':'Daily peaks','30d':'Daily peaks','12m':'Monthly peaks' })[w.label]} · oldest first</span><span>0 – ${gw(top)}</span></div>
+      <div class="pselect"><button type="button" class="pstep" aria-label="Earlier reading">‹</button><div class="hdata" aria-live="polite" id="hreading"></div><button type="button" class="pstep" aria-label="Later reading">›</button></div>
+      <h3>How close was the forecast?</h3>
+      <div class="hdata">${w.matched?`Average miss: <b>${gw(w.mae)}</b> across ${esc(w.matched)} matched half-hours.`:'No matched forecasts.'}
+      ${peak.indicated?`At peak: ${gw(peak.mw)} measured against ${gw(peak.indicated)} indicated supply (${esc(peak.pct)}%).`:''}</div>
+      ${w.high?`<div class="hdata">Highest share of indicated supply among matched readings: <b>${esc(w.high.pct)}%</b> · ${stamp(w.high.time)}. This compares measured demand with a forecast, not a physical grid limit.</div>`:''}
+      ${w.thin?`<div class="hdata">Lowest de-rated margin forecast: <b>${gw(w.thin.mw)}</b> · ${stamp(w.thin.time)} (${esc(w.margins)} readings).</div>`:''}`;
+    const btns=[...out.querySelectorAll('.hplot button')], [prev,next]=out.querySelectorAll('.pstep');
+    function pick(i) {
+      if(!rows[i])return;
+      const r=rows[i];btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      const seek=step=>{let n=i+step;while(n>=0&&n<rows.length&&!rows[n])n+=step;return n;};
+      prev.disabled=seek(-1)<0;next.disabled=seek(1)>=rows.length;
+      prev.onclick=()=>pick(seek(-1));next.onclick=()=>pick(seek(1));
+      out.querySelector('#hreading').innerHTML=`${stamp(r.time)}<br><span style="color:#b8ebef">Actual ${gw(r.mw)}</span><br><span style="color:#f1c27f">Forecast ${gw(r.forecast)}</span>`;
+    }
+    btns.forEach((b,i)=>b.onclick=()=>pick(i));pick(rows.findIndex(r=>r?.time===peak.time));
+  }
+  tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+}
+
 function renderPower(d) {
   const box = document.getElementById('electricity');
   const p = d.spare_detail?.power || {};
@@ -672,9 +748,10 @@ function renderPower(d) {
   const timed = r => r.date.includes('T') ? fmtDate(r.date) : day(r.date);
   const warnings = [...slots,...days].filter(r=>r.level && r.level!=='Below watch');
   const next = warnings[0];
-  box.innerHTML = `<div class="phead"><div><div class="pkicker">Great Britain · Electricity</div><h2>Peak pressure</h2></div>
+  box.innerHTML = `<div class="phead"><div><div class="pkicker">Great Britain · Electricity</div><h2>Forecast pressure</h2></div>
     <div class="prisk" style="color:${p.score>=65?'#ff8973':colourOf(p.score)}">Risk ${esc(showNum(p.score))}/100<br>${esc(p.band)}</div></div>
     <div class="pfoot">Updated ${esc(updated)} UK${stale?' · <strong>Stale — check the dates</strong>':''}</div>
+    <div id="pnotice"></div><a class="ptext" href="#history">Measured peaks &amp; accuracy ↓</a>
     ${next ? `<div class="ptag"><strong>${esc(next.level)} · ${esc(timed(next))}</strong> · ${pct(next)} · ${gw(next.spare_mw)} ${next.date.includes('T')?'indicated margin':'surplus'}</div>`:''}
     ${!days.length || !slots.length ? `<div class="ptag">${!days.length?'Daily peaks unavailable. ':''}${!slots.length?'Half-hour view unavailable.':''}</div>`:''}
     <div class="ptabs"><button type="button">Daily peaks</button><button type="button">Half-hourly</button></div>
@@ -686,6 +763,7 @@ function renderPower(d) {
     The risk score uses the most stressed forecast, with greater weight on small margins. The thresholds are ours, not official warnings. Only periods with both feeds are shown. Times are UK local.<br>
     <a href="https://bmrs.elexon.co.uk/demand-forecast">Demand</a> · <a href="https://bmrs.elexon.co.uk/surplus-forecast-and-margin">Surplus</a> · <a href="https://bmrs.elexon.co.uk/indicated-forecasts">Indicated margin</a></details>`;
   const tabs = [...box.querySelectorAll('.ptabs button')];
+  renderHistory(box, d.power_history);
   const chart = box.querySelector('#pchart');
   function display(index) {
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
@@ -720,7 +798,7 @@ function renderPower(d) {
   }
   tabs.forEach((b,i)=>b.onclick=()=>display(i));
   display(!days.length || next?.date.includes('T') ? 1 : 0);
-  if (location.hash === '#electricity') requestAnimationFrame(()=>box.scrollIntoView());
+  if (['#electricity','#history'].includes(location.hash)) requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView());
 }
 
 function render(d) {

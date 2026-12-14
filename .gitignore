@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 data/*.xlsx
 data/latest.json
+data/power-cache.json*
 data/phone-url.txt
 data/preview.png
 web/index.v1.html
