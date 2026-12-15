@@ -2205,7 +2205,7 @@
       "name": "Power spare",
       "score": 15,
       "band": "Calm",
-      "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21."
+      "detail": "Highest daily use: 77.2% on 2026-12-21. Smallest surplus after reserves: 12.55 GW on 2026-12-21."
     },
     {
       "name": "World grain stocks",
@@ -2337,452 +2337,476 @@
       "band": "Calm",
       "days": [
         {
-          "date": "2026-12-16",
-          "demand_mw": 41390,
-          "spare_mw": 12900,
-          "use_pct": 76.2,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
           "date": "2026-12-17",
-          "demand_mw": 41610,
-          "spare_mw": 17097,
-          "use_pct": 70.9,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-18",
-          "demand_mw": 41790,
-          "spare_mw": 16860,
-          "use_pct": 71.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-19",
-          "demand_mw": 39360,
-          "spare_mw": 16939,
-          "use_pct": 69.9,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-20",
-          "demand_mw": 40750,
-          "spare_mw": 15988,
-          "use_pct": 71.8,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-21",
-          "demand_mw": 43460,
-          "spare_mw": 10677,
-          "use_pct": 80.3,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-22",
-          "demand_mw": 40480,
-          "spare_mw": 14934,
+          "demand_mw": 39400,
+          "spare_mw": 14478,
           "use_pct": 73.1,
           "level": "Below watch",
           "score": 15
         },
         {
+          "date": "2026-12-18",
+          "demand_mw": 39890,
+          "spare_mw": 13844,
+          "use_pct": 74.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-19",
+          "demand_mw": 38330,
+          "spare_mw": 15887,
+          "use_pct": 70.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-20",
+          "demand_mw": 39290,
+          "spare_mw": 15813,
+          "use_pct": 71.3,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-21",
+          "demand_mw": 42530,
+          "spare_mw": 12555,
+          "use_pct": 77.2,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-22",
+          "demand_mw": 40310,
+          "spare_mw": 14462,
+          "use_pct": 73.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
           "date": "2026-12-23",
-          "demand_mw": 39750,
-          "spare_mw": 16261,
-          "use_pct": 71.0,
+          "demand_mw": 39960,
+          "spare_mw": 14483,
+          "use_pct": 73.4,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-24",
-          "demand_mw": 35480,
-          "spare_mw": 20074,
-          "use_pct": 63.9,
+          "demand_mw": 35410,
+          "spare_mw": 19044,
+          "use_pct": 65.0,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-25",
-          "demand_mw": 28950,
-          "spare_mw": 25455,
-          "use_pct": 53.2,
+          "demand_mw": 28700,
+          "spare_mw": 24348,
+          "use_pct": 54.1,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-26",
-          "demand_mw": 29720,
-          "spare_mw": 25722,
-          "use_pct": 53.6,
+          "demand_mw": 29890,
+          "spare_mw": 25273,
+          "use_pct": 54.2,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-27",
-          "demand_mw": 33450,
-          "spare_mw": 22616,
-          "use_pct": 59.7,
+          "demand_mw": 33620,
+          "spare_mw": 21613,
+          "use_pct": 60.9,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-28",
+          "demand_mw": 36260,
+          "spare_mw": 19477,
+          "use_pct": 65.1,
           "level": "Below watch",
           "score": 15
         }
       ],
       "slots": [
         {
-          "date": "2026-12-14T09:00:00Z",
-          "demand_mw": 35700,
-          "spare_mw": 28136,
-          "use_pct": 55.9,
+          "date": "2026-12-15T07:30:00Z",
+          "demand_mw": 32600,
+          "spare_mw": 32730,
+          "use_pct": 49.9,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T09:30:00Z",
-          "demand_mw": 35390,
-          "spare_mw": 28453,
-          "use_pct": 55.4,
+          "date": "2026-12-15T08:00:00Z",
+          "demand_mw": 33677,
+          "spare_mw": 34371,
+          "use_pct": 49.5,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T10:00:00Z",
-          "demand_mw": 35169,
-          "spare_mw": 28673,
-          "use_pct": 55.1,
+          "date": "2026-12-15T08:30:00Z",
+          "demand_mw": 33913,
+          "spare_mw": 34170,
+          "use_pct": 49.8,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T10:30:00Z",
-          "demand_mw": 34805,
-          "spare_mw": 28845,
-          "use_pct": 54.7,
+          "date": "2026-12-15T09:00:00Z",
+          "demand_mw": 34326,
+          "spare_mw": 33789,
+          "use_pct": 50.4,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T11:00:00Z",
-          "demand_mw": 34632,
-          "spare_mw": 27649,
-          "use_pct": 55.6,
+          "date": "2026-12-15T09:30:00Z",
+          "demand_mw": 34310,
+          "spare_mw": 33971,
+          "use_pct": 50.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T11:30:00Z",
-          "demand_mw": 34217,
-          "spare_mw": 27933,
-          "use_pct": 55.1,
+          "date": "2026-12-15T10:00:00Z",
+          "demand_mw": 34222,
+          "spare_mw": 34380,
+          "use_pct": 49.9,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T12:00:00Z",
-          "demand_mw": 34500,
-          "spare_mw": 27361,
-          "use_pct": 55.8,
+          "date": "2026-12-15T10:30:00Z",
+          "demand_mw": 34269,
+          "spare_mw": 34431,
+          "use_pct": 49.9,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T12:30:00Z",
-          "demand_mw": 34481,
-          "spare_mw": 27789,
-          "use_pct": 55.4,
+          "date": "2026-12-15T11:00:00Z",
+          "demand_mw": 34580,
+          "spare_mw": 34127,
+          "use_pct": 50.3,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T13:00:00Z",
-          "demand_mw": 34400,
-          "spare_mw": 27776,
-          "use_pct": 55.3,
+          "date": "2026-12-15T11:30:00Z",
+          "demand_mw": 34700,
+          "spare_mw": 33826,
+          "use_pct": 50.6,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T13:30:00Z",
-          "demand_mw": 34544,
-          "spare_mw": 27485,
-          "use_pct": 55.7,
+          "date": "2026-12-15T12:00:00Z",
+          "demand_mw": 34600,
+          "spare_mw": 34262,
+          "use_pct": 50.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T14:00:00Z",
-          "demand_mw": 34719,
-          "spare_mw": 27242,
-          "use_pct": 56.0,
+          "date": "2026-12-15T12:30:00Z",
+          "demand_mw": 34582,
+          "spare_mw": 34276,
+          "use_pct": 50.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T14:30:00Z",
-          "demand_mw": 35134,
-          "spare_mw": 26705,
-          "use_pct": 56.8,
+          "date": "2026-12-15T13:00:00Z",
+          "demand_mw": 34720,
+          "spare_mw": 34125,
+          "use_pct": 50.4,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T15:00:00Z",
-          "demand_mw": 35722,
-          "spare_mw": 26953,
-          "use_pct": 57.0,
+          "date": "2026-12-15T13:30:00Z",
+          "demand_mw": 34605,
+          "spare_mw": 34189,
+          "use_pct": 50.3,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T15:30:00Z",
-          "demand_mw": 37082,
-          "spare_mw": 25291,
-          "use_pct": 59.5,
+          "date": "2026-12-15T14:00:00Z",
+          "demand_mw": 34641,
+          "spare_mw": 33603,
+          "use_pct": 50.8,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T16:00:00Z",
-          "demand_mw": 38235,
-          "spare_mw": 24643,
-          "use_pct": 60.8,
+          "date": "2026-12-15T14:30:00Z",
+          "demand_mw": 34600,
+          "spare_mw": 33794,
+          "use_pct": 50.6,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T16:30:00Z",
-          "demand_mw": 39136,
-          "spare_mw": 23638,
-          "use_pct": 62.3,
+          "date": "2026-12-15T15:00:00Z",
+          "demand_mw": 35079,
+          "spare_mw": 32981,
+          "use_pct": 51.5,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T17:00:00Z",
-          "demand_mw": 39755,
-          "spare_mw": 24127,
-          "use_pct": 62.2,
+          "date": "2026-12-15T15:30:00Z",
+          "demand_mw": 36167,
+          "spare_mw": 31953,
+          "use_pct": 53.1,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T17:30:00Z",
-          "demand_mw": 40000,
-          "spare_mw": 23904,
-          "use_pct": 62.6,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T18:00:00Z",
-          "demand_mw": 39311,
-          "spare_mw": 25122,
-          "use_pct": 61.0,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T18:30:00Z",
-          "demand_mw": 38641,
-          "spare_mw": 25815,
-          "use_pct": 59.9,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T19:00:00Z",
-          "demand_mw": 37794,
-          "spare_mw": 27691,
-          "use_pct": 57.7,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T19:30:00Z",
-          "demand_mw": 36772,
-          "spare_mw": 28718,
-          "use_pct": 56.1,
-          "level": "Below watch",
-          "score": 15
-        },
-        {
-          "date": "2026-12-14T20:00:00Z",
-          "demand_mw": 35422,
-          "spare_mw": 29874,
+          "date": "2026-12-15T16:00:00Z",
+          "demand_mw": 36694,
+          "spare_mw": 31055,
           "use_pct": 54.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T20:30:00Z",
-          "demand_mw": 34000,
-          "spare_mw": 31142,
-          "use_pct": 52.2,
+          "date": "2026-12-15T16:30:00Z",
+          "demand_mw": 37947,
+          "spare_mw": 29857,
+          "use_pct": 56.0,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T21:00:00Z",
-          "demand_mw": 32088,
-          "spare_mw": 34022,
-          "use_pct": 48.5,
+          "date": "2026-12-15T17:00:00Z",
+          "demand_mw": 38475,
+          "spare_mw": 30483,
+          "use_pct": 55.8,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T21:30:00Z",
-          "demand_mw": 30702,
-          "spare_mw": 35576,
-          "use_pct": 46.3,
+          "date": "2026-12-15T17:30:00Z",
+          "demand_mw": 38500,
+          "spare_mw": 30445,
+          "use_pct": 55.8,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T22:00:00Z",
-          "demand_mw": 28946,
-          "spare_mw": 38400,
-          "use_pct": 43.0,
+          "date": "2026-12-15T18:00:00Z",
+          "demand_mw": 37977,
+          "spare_mw": 32060,
+          "use_pct": 54.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T22:30:00Z",
-          "demand_mw": 27460,
-          "spare_mw": 39978,
-          "use_pct": 40.7,
+          "date": "2026-12-15T18:30:00Z",
+          "demand_mw": 37186,
+          "spare_mw": 32849,
+          "use_pct": 53.1,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T23:00:00Z",
-          "demand_mw": 26090,
-          "spare_mw": 44766,
-          "use_pct": 36.8,
+          "date": "2026-12-15T19:00:00Z",
+          "demand_mw": 37457,
+          "spare_mw": 34925,
+          "use_pct": 51.7,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-14T23:30:00Z",
-          "demand_mw": 25190,
-          "spare_mw": 45650,
-          "use_pct": 35.6,
+          "date": "2026-12-15T19:30:00Z",
+          "demand_mw": 36112,
+          "spare_mw": 36272,
+          "use_pct": 49.9,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T00:00:00Z",
-          "demand_mw": 26030,
-          "spare_mw": 43969,
-          "use_pct": 37.2,
+          "date": "2026-12-15T20:00:00Z",
+          "demand_mw": 35190,
+          "spare_mw": 37175,
+          "use_pct": 48.6,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T00:30:00Z",
-          "demand_mw": 26700,
-          "spare_mw": 43276,
+          "date": "2026-12-15T20:30:00Z",
+          "demand_mw": 33620,
+          "spare_mw": 38298,
+          "use_pct": 46.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T21:00:00Z",
+          "demand_mw": 31869,
+          "spare_mw": 39540,
+          "use_pct": 44.6,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T21:30:00Z",
+          "demand_mw": 30498,
+          "spare_mw": 40911,
+          "use_pct": 42.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T22:00:00Z",
+          "demand_mw": 29597,
+          "spare_mw": 41641,
+          "use_pct": 41.5,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T22:30:00Z",
+          "demand_mw": 27796,
+          "spare_mw": 43360,
+          "use_pct": 39.1,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T23:00:00Z",
+          "demand_mw": 26100,
+          "spare_mw": 45112,
+          "use_pct": 36.7,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-15T23:30:00Z",
+          "demand_mw": 25470,
+          "spare_mw": 45763,
+          "use_pct": 35.8,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-16T00:00:00Z",
+          "demand_mw": 25690,
+          "spare_mw": 43922,
+          "use_pct": 36.9,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2026-12-16T00:30:00Z",
+          "demand_mw": 26610,
+          "spare_mw": 43034,
           "use_pct": 38.2,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T01:00:00Z",
-          "demand_mw": 25733,
-          "spare_mw": 44243,
-          "use_pct": 36.8,
+          "date": "2026-12-16T01:00:00Z",
+          "demand_mw": 26250,
+          "spare_mw": 43395,
+          "use_pct": 37.7,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T01:30:00Z",
-          "demand_mw": 25106,
-          "spare_mw": 44869,
-          "use_pct": 35.9,
+          "date": "2026-12-16T01:30:00Z",
+          "demand_mw": 25507,
+          "spare_mw": 44172,
+          "use_pct": 36.6,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T02:00:00Z",
-          "demand_mw": 24519,
-          "spare_mw": 45425,
-          "use_pct": 35.1,
+          "date": "2026-12-16T02:00:00Z",
+          "demand_mw": 25107,
+          "spare_mw": 44523,
+          "use_pct": 36.1,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T02:30:00Z",
-          "demand_mw": 24232,
-          "spare_mw": 45691,
-          "use_pct": 34.7,
+          "date": "2026-12-16T02:30:00Z",
+          "demand_mw": 24346,
+          "spare_mw": 45273,
+          "use_pct": 35.0,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T03:00:00Z",
-          "demand_mw": 23815,
-          "spare_mw": 46099,
-          "use_pct": 34.1,
+          "date": "2026-12-16T03:00:00Z",
+          "demand_mw": 23972,
+          "spare_mw": 45639,
+          "use_pct": 34.4,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T03:30:00Z",
-          "demand_mw": 23191,
-          "spare_mw": 46722,
-          "use_pct": 33.2,
+          "date": "2026-12-16T03:30:00Z",
+          "demand_mw": 23642,
+          "spare_mw": 45969,
+          "use_pct": 34.0,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T04:00:00Z",
-          "demand_mw": 22630,
-          "spare_mw": 47262,
-          "use_pct": 32.4,
+          "date": "2026-12-16T04:00:00Z",
+          "demand_mw": 23437,
+          "spare_mw": 46105,
+          "use_pct": 33.7,
           "level": "Below watch",
           "score": 15
         },
         {
-          "date": "2026-12-15T04:30:00Z",
-          "demand_mw": 22780,
-          "spare_mw": 47119,
-          "use_pct": 32.6,
+          "date": "2026-12-16T04:30:00Z",
+          "demand_mw": 23297,
+          "spare_mw": 46238,
+          "use_pct": 33.5,
           "level": "Below watch",
           "score": 15
         }
       ],
       "peak": {
         "date": "2026-12-21",
-        "demand_mw": 43460,
-        "spare_mw": 10677,
-        "use_pct": 80.3,
+        "demand_mw": 42530,
+        "spare_mw": 12555,
+        "use_pct": 77.2,
         "level": "Below watch",
         "score": 15
       },
       "highest": {
         "date": "2026-12-21",
-        "demand_mw": 43460,
-        "spare_mw": 10677,
-        "use_pct": 80.3,
+        "demand_mw": 42530,
+        "spare_mw": 12555,
+        "use_pct": 77.2,
         "level": "Below watch",
         "score": 15
       },
       "tight": {
         "date": "2026-12-21",
-        "demand_mw": 43460,
-        "spare_mw": 10677,
-        "use_pct": 80.3,
+        "demand_mw": 42530,
+        "spare_mw": 12555,
+        "use_pct": 77.2,
         "level": "Below watch",
         "score": 15
       },
-      "detail": "Highest daily use: 80.3% on 2026-12-21. Smallest surplus after reserves: 10.68 GW on 2026-12-21.",
-      "updated_at": "2026-12-14T09:09:19.212131+00:00",
-      "latest_demand_mw": 39997,
-      "latest_time": "2026-12-14T09:00:00Z",
+      "detail": "Highest daily use: 77.2% on 2026-12-21. Smallest surplus after reserves: 12.55 GW on 2026-12-21.",
+      "updated_at": "2026-12-15T07:30:19.495467+00:00",
+      "latest_demand_mw": 35614,
+      "latest_time": "2026-12-15T07:20:00Z",
       "issues": []
     },
     "score": 42,
@@ -3007,66 +3031,66 @@
   "electricity": {
     "score": 15,
     "band": "Calm",
-    "updated_at": "2026-12-14T09:09:19.212131+00:00"
+    "updated_at": "2026-12-15T07:30:19.495467+00:00"
   },
   "power_history": {
-    "end": "2026-12-14T09:00:00Z",
+    "end": "2026-12-15T07:30:00Z",
     "windows": [
       {
         "label": "24h",
-        "count": 48,
+        "count": 47,
         "expected": 48,
         "peak": {
-          "time": "2026-12-13T17:00:00Z",
-          "mw": 39717,
-          "forecast": 38550,
-          "indicated": 67909,
-          "pct": 58.5
+          "time": "2026-12-14T17:00:00Z",
+          "mw": 38572,
+          "forecast": 39062,
+          "indicated": 67841,
+          "pct": 56.9
         },
         "high": {
-          "time": "2026-12-13T17:00:00Z",
-          "mw": 39717,
-          "forecast": 38550,
-          "indicated": 67909,
-          "pct": 58.5
+          "time": "2026-12-14T17:00:00Z",
+          "mw": 38572,
+          "forecast": 39062,
+          "indicated": 67841,
+          "pct": 56.9
         },
-        "matched": 48,
-        "mae": 476,
+        "matched": 47,
+        "mae": 433,
         "thin": {
-          "time": "2026-12-13T18:00:00Z",
-          "mw": 17357
+          "time": "2026-12-14T17:30:00Z",
+          "mw": 17875
         },
         "margins": 48
       },
       {
         "label": "7d",
-        "count": 336,
+        "count": 335,
         "expected": 336,
         "peak": {
-          "time": "2026-12-07T17:00:00Z",
-          "mw": 41919,
-          "forecast": 41403,
-          "indicated": 70863,
-          "pct": 59.2
+          "time": "2026-12-11T17:00:00Z",
+          "mw": 41548,
+          "forecast": 41020,
+          "indicated": 72295,
+          "pct": 57.5
         },
         "high": {
-          "time": "2026-12-07T18:00:00Z",
-          "mw": 41903,
-          "forecast": 41302,
-          "indicated": 70737,
-          "pct": 59.2
+          "time": "2026-12-13T17:00:00Z",
+          "mw": 39717,
+          "forecast": 38550,
+          "indicated": 67909,
+          "pct": 58.5
         },
-        "matched": 336,
-        "mae": 485,
+        "matched": 335,
+        "mae": 496,
         "thin": {
-          "time": "2026-12-07T16:30:00Z",
-          "mw": 9313
+          "time": "2026-12-08T09:00:00Z",
+          "mw": 11311
         },
         "margins": 334
       },
       {
         "label": "30d",
-        "count": 1440,
+        "count": 1439,
         "expected": 1440,
         "peak": {
           "time": "2026-11-25T17:00:00Z",
@@ -3082,8 +3106,8 @@
           "indicated": 68785,
           "pct": 64.6
         },
-        "matched": 1306,
-        "mae": 575,
+        "matched": 1305,
+        "mae": 573,
         "thin": {
           "time": "2026-11-16T17:00:00Z",
           "mw": 5403
@@ -3092,7 +3116,7 @@
       },
       {
         "label": "12m",
-        "count": 17520,
+        "count": 17519,
         "expected": 17520,
         "peak": {
           "time": "2026-01-05T17:00:00Z",
@@ -3108,7 +3132,7 @@
           "indicated": 65384,
           "pct": 69.4
         },
-        "matched": 16124,
+        "matched": 16123,
         "mae": 706,
         "thin": {
           "time": "2026-01-06T08:30:00Z",
@@ -3119,231 +3143,6 @@
     ],
     "series": {
       "24h": [
-        {
-          "time": "2026-12-13T09:00:00Z",
-          "mw": 28817,
-          "forecast": 29756
-        },
-        {
-          "time": "2026-12-13T09:30:00Z",
-          "mw": 29861,
-          "forecast": 30589
-        },
-        {
-          "time": "2026-12-13T10:00:00Z",
-          "mw": 30274,
-          "forecast": 31186
-        },
-        {
-          "time": "2026-12-13T10:30:00Z",
-          "mw": 30509,
-          "forecast": 31181
-        },
-        {
-          "time": "2026-12-13T11:00:00Z",
-          "mw": 31307,
-          "forecast": 31368
-        },
-        {
-          "time": "2026-12-13T11:30:00Z",
-          "mw": 31612,
-          "forecast": 31520
-        },
-        {
-          "time": "2026-12-13T12:00:00Z",
-          "mw": 32395,
-          "forecast": 31814
-        },
-        {
-          "time": "2026-12-13T12:30:00Z",
-          "mw": 32716,
-          "forecast": 32270
-        },
-        {
-          "time": "2026-12-13T13:00:00Z",
-          "mw": 33695,
-          "forecast": 32672
-        },
-        {
-          "time": "2026-12-13T13:30:00Z",
-          "mw": 33630,
-          "forecast": 32560
-        },
-        {
-          "time": "2026-12-13T14:00:00Z",
-          "mw": 34111,
-          "forecast": 32671
-        },
-        {
-          "time": "2026-12-13T14:30:00Z",
-          "mw": 34407,
-          "forecast": 33159
-        },
-        {
-          "time": "2026-12-13T15:00:00Z",
-          "mw": 34662,
-          "forecast": 33648
-        },
-        {
-          "time": "2026-12-13T15:30:00Z",
-          "mw": 35584,
-          "forecast": 34883
-        },
-        {
-          "time": "2026-12-13T16:00:00Z",
-          "mw": 37666,
-          "forecast": 36544
-        },
-        {
-          "time": "2026-12-13T16:30:00Z",
-          "mw": 38896,
-          "forecast": 37669
-        },
-        {
-          "time": "2026-12-13T17:00:00Z",
-          "mw": 39717,
-          "forecast": 38550
-        },
-        {
-          "time": "2026-12-13T17:30:00Z",
-          "mw": 39388,
-          "forecast": 38345
-        },
-        {
-          "time": "2026-12-13T18:00:00Z",
-          "mw": 38377,
-          "forecast": 38219
-        },
-        {
-          "time": "2026-12-13T18:30:00Z",
-          "mw": 37016,
-          "forecast": 37199
-        },
-        {
-          "time": "2026-12-13T19:00:00Z",
-          "mw": 36453,
-          "forecast": 35906
-        },
-        {
-          "time": "2026-12-13T19:30:00Z",
-          "mw": 35244,
-          "forecast": 34738
-        },
-        {
-          "time": "2026-12-13T20:00:00Z",
-          "mw": 33880,
-          "forecast": 33743
-        },
-        {
-          "time": "2026-12-13T20:30:00Z",
-          "mw": 32852,
-          "forecast": 32510
-        },
-        {
-          "time": "2026-12-13T21:00:00Z",
-          "mw": 31566,
-          "forecast": 31288
-        },
-        {
-          "time": "2026-12-13T21:30:00Z",
-          "mw": 30215,
-          "forecast": 29945
-        },
-        {
-          "time": "2026-12-13T22:00:00Z",
-          "mw": 28562,
-          "forecast": 28673
-        },
-        {
-          "time": "2026-12-13T22:30:00Z",
-          "mw": 26952,
-          "forecast": 27257
-        },
-        {
-          "time": "2026-12-13T23:00:00Z",
-          "mw": 25509,
-          "forecast": 25441
-        },
-        {
-          "time": "2026-12-13T23:30:00Z",
-          "mw": 24862,
-          "forecast": 24830
-        },
-        {
-          "time": "2026-12-14T00:00:00Z",
-          "mw": 25289,
-          "forecast": 25480
-        },
-        {
-          "time": "2026-12-14T00:30:00Z",
-          "mw": 25595,
-          "forecast": 25670
-        },
-        {
-          "time": "2026-12-14T01:00:00Z",
-          "mw": 25278,
-          "forecast": 25168
-        },
-        {
-          "time": "2026-12-14T01:30:00Z",
-          "mw": 24654,
-          "forecast": 24494
-        },
-        {
-          "time": "2026-12-14T02:00:00Z",
-          "mw": 24161,
-          "forecast": 23860
-        },
-        {
-          "time": "2026-12-14T02:30:00Z",
-          "mw": 23312,
-          "forecast": 23530
-        },
-        {
-          "time": "2026-12-14T03:00:00Z",
-          "mw": 23161,
-          "forecast": 22860
-        },
-        {
-          "time": "2026-12-14T03:30:00Z",
-          "mw": 22368,
-          "forecast": 22495
-        },
-        {
-          "time": "2026-12-14T04:00:00Z",
-          "mw": 21871,
-          "forecast": 22038
-        },
-        {
-          "time": "2026-12-14T04:30:00Z",
-          "mw": 21721,
-          "forecast": 21720
-        },
-        {
-          "time": "2026-12-14T05:00:00Z",
-          "mw": 22134,
-          "forecast": 22577
-        },
-        {
-          "time": "2026-12-14T05:30:00Z",
-          "mw": 22855,
-          "forecast": 23525
-        },
-        {
-          "time": "2026-12-14T06:00:00Z",
-          "mw": 25219,
-          "forecast": 25569
-        },
-        {
-          "time": "2026-12-14T06:30:00Z",
-          "mw": 28111,
-          "forecast": 27888
-        },
-        {
-          "time": "2026-12-14T07:00:00Z",
-          "mw": 31108,
-          "forecast": 30840
-        },
         {
           "time": "2026-12-14T07:30:00Z",
           "mw": 32686,
@@ -3358,14 +3157,230 @@
           "time": "2026-12-14T08:30:00Z",
           "mw": 34193,
           "forecast": 34457
-        }
+        },
+        {
+          "time": "2026-12-14T09:00:00Z",
+          "mw": 35033,
+          "forecast": 35290
+        },
+        {
+          "time": "2026-12-14T09:30:00Z",
+          "mw": 35194,
+          "forecast": 35066
+        },
+        {
+          "time": "2026-12-14T10:00:00Z",
+          "mw": 35189,
+          "forecast": 34930
+        },
+        {
+          "time": "2026-12-14T10:30:00Z",
+          "mw": 35067,
+          "forecast": 34650
+        },
+        {
+          "time": "2026-12-14T11:00:00Z",
+          "mw": 34801,
+          "forecast": 34560
+        },
+        {
+          "time": "2026-12-14T11:30:00Z",
+          "mw": 34654,
+          "forecast": 34227
+        },
+        {
+          "time": "2026-12-14T12:00:00Z",
+          "mw": 35467,
+          "forecast": 34592
+        },
+        {
+          "time": "2026-12-14T12:30:00Z",
+          "mw": 35209,
+          "forecast": 34630
+        },
+        {
+          "time": "2026-12-14T13:00:00Z",
+          "mw": 35090,
+          "forecast": 34460
+        },
+        {
+          "time": "2026-12-14T13:30:00Z",
+          "mw": 34750,
+          "forecast": 34520
+        },
+        {
+          "time": "2026-12-14T14:00:00Z",
+          "mw": 34713,
+          "forecast": 34610
+        },
+        {
+          "time": "2026-12-14T14:30:00Z",
+          "mw": 34960,
+          "forecast": 34939
+        },
+        {
+          "time": "2026-12-14T15:00:00Z",
+          "mw": 35156,
+          "forecast": 35437
+        },
+        {
+          "time": "2026-12-14T15:30:00Z",
+          "mw": 36273,
+          "forecast": 36697
+        },
+        {
+          "time": "2026-12-14T16:00:00Z",
+          "mw": 37450,
+          "forecast": 37748
+        },
+        {
+          "time": "2026-12-14T16:30:00Z",
+          "mw": 38430,
+          "forecast": 38545
+        },
+        {
+          "time": "2026-12-14T17:00:00Z",
+          "mw": 38572,
+          "forecast": 39062
+        },
+        {
+          "time": "2026-12-14T17:30:00Z",
+          "mw": 38313,
+          "forecast": 39210
+        },
+        {
+          "time": "2026-12-14T18:00:00Z",
+          "mw": 38266,
+          "forecast": 38597
+        },
+        {
+          "time": "2026-12-14T18:30:00Z",
+          "mw": 37794,
+          "forecast": 38001
+        },
+        {
+          "time": "2026-12-14T19:00:00Z",
+          "mw": 36751,
+          "forecast": 37229
+        },
+        {
+          "time": "2026-12-14T19:30:00Z",
+          "mw": 35755,
+          "forecast": 36282
+        },
+        {
+          "time": "2026-12-14T20:00:00Z",
+          "mw": 34508,
+          "forecast": 35009
+        },
+        {
+          "time": "2026-12-14T20:30:00Z",
+          "mw": 33006,
+          "forecast": 33660
+        },
+        {
+          "time": "2026-12-14T21:00:00Z",
+          "mw": 31761,
+          "forecast": 31821
+        },
+        {
+          "time": "2026-12-14T21:30:00Z",
+          "mw": 29725,
+          "forecast": 30499
+        },
+        {
+          "time": "2026-12-14T22:00:00Z",
+          "mw": 28102,
+          "forecast": 28803
+        },
+        {
+          "time": "2026-12-14T22:30:00Z",
+          "mw": 26305,
+          "forecast": 27369
+        },
+        {
+          "time": "2026-12-14T23:00:00Z",
+          "mw": 25157,
+          "forecast": 26047
+        },
+        {
+          "time": "2026-12-14T23:30:00Z",
+          "mw": 24357,
+          "forecast": 25190
+        },
+        {
+          "time": "2026-12-15T00:00:00Z",
+          "mw": 25770,
+          "forecast": 25680
+        },
+        {
+          "time": "2026-12-15T00:30:00Z",
+          "mw": 26659,
+          "forecast": 26060
+        },
+        {
+          "time": "2026-12-15T01:00:00Z",
+          "mw": 25805,
+          "forecast": 25238
+        },
+        {
+          "time": "2026-12-15T01:30:00Z",
+          "mw": 24768,
+          "forecast": 24743
+        },
+        {
+          "time": "2026-12-15T02:00:00Z",
+          "mw": 24720,
+          "forecast": 24284
+        },
+        {
+          "time": "2026-12-15T02:30:00Z",
+          "mw": 24135,
+          "forecast": 24119
+        },
+        {
+          "time": "2026-12-15T03:00:00Z",
+          "mw": 23416,
+          "forecast": 23824
+        },
+        {
+          "time": "2026-12-15T03:30:00Z",
+          "mw": 23230,
+          "forecast": 23317
+        },
+        {
+          "time": "2026-12-15T04:00:00Z",
+          "mw": 22524,
+          "forecast": 22870
+        },
+        {
+          "time": "2026-12-15T04:30:00Z",
+          "mw": 22465,
+          "forecast": 22990
+        },
+        {
+          "time": "2026-12-15T05:00:00Z",
+          "mw": 22475,
+          "forecast": 22927
+        },
+        {
+          "time": "2026-12-15T05:30:00Z",
+          "mw": 23289,
+          "forecast": 23687
+        },
+        {
+          "time": "2026-12-15T06:00:00Z",
+          "mw": 25579,
+          "forecast": 26331
+        },
+        {
+          "time": "2026-12-15T06:30:00Z",
+          "mw": 27783,
+          "forecast": 28931
+        },
+        null
       ],
       "7d": [
-        {
-          "time": "2026-12-07T17:00:00Z",
-          "mw": 41919,
-          "forecast": 41403
-        },
         {
           "time": "2026-12-08T17:00:00Z",
           "mw": 40034,
@@ -3395,14 +3410,14 @@
           "time": "2026-12-13T17:00:00Z",
           "mw": 39717,
           "forecast": 38550
+        },
+        {
+          "time": "2026-12-14T17:00:00Z",
+          "mw": 38572,
+          "forecast": 39062
         }
       ],
       "30d": [
-        {
-          "time": "2026-11-14T17:30:00Z",
-          "mw": 38162,
-          "forecast": 37260
-        },
         {
           "time": "2026-11-15T17:00:00Z",
           "mw": 40856,
@@ -3547,6 +3562,11 @@
           "time": "2026-12-13T17:00:00Z",
           "mw": 39717,
           "forecast": 38550
+        },
+        {
+          "time": "2026-12-14T17:00:00Z",
+          "mw": 38572,
+          "forecast": 39062
         }
       ],
       "12m": [
@@ -3571,9 +3591,9 @@
           "forecast": 38372
         },
         {
-          "time": "2026-04-14T18:00:00Z",
-          "mw": 32512,
-          "forecast": 31960
+          "time": "2026-04-16T18:00:00Z",
+          "mw": 31597,
+          "forecast": 30690
         },
         {
           "time": "2026-05-18T18:00:00Z",
@@ -3624,18 +3644,6 @@
         "status": "Cancelled",
         "start": "2026-12-08T07:00:00Z",
         "end": "2026-12-08T12:00:00Z"
-      },
-      {
-        "issued": "2026-12-07T21:21:00Z",
-        "status": "Expired",
-        "start": "2026-12-08T12:00:00Z",
-        "end": "2026-12-08T21:00:00Z"
-      },
-      {
-        "issued": "2026-12-07T11:27:00Z",
-        "status": "Cancelled",
-        "start": "2026-12-07T07:00:00Z",
-        "end": "2026-12-07T12:00:00Z"
       }
     ],
     "archive": {
@@ -3736,22 +3744,22 @@
         "spare": 12911
       },
       "2026-12-17": {
-        "issued": "2026-12-14",
-        "forecast": 41610,
-        "pct": 70.9,
-        "spare": 17115
+        "issued": "2026-12-15",
+        "forecast": 39400,
+        "pct": 73.1,
+        "spare": 14478
       },
       "2026-12-18": {
-        "issued": "2026-12-14",
-        "forecast": 41790,
-        "pct": 71.3,
-        "spare": 16860
+        "issued": "2026-12-15",
+        "forecast": 39890,
+        "pct": 74.2,
+        "spare": 13844
       },
       "2026-12-19": {
-        "issued": "2026-12-14",
-        "forecast": 39360,
-        "pct": 69.9,
-        "spare": 16950
+        "issued": "2026-12-15",
+        "forecast": 38330,
+        "pct": 70.7,
+        "spare": 15887
       },
       "2026-12-20": {
         "issued": "2026-12-14",
@@ -3766,40 +3774,46 @@
         "spare": 10678
       },
       "2026-12-22": {
-        "issued": "2026-12-14",
-        "forecast": 40480,
-        "pct": 73.1,
-        "spare": 14934
+        "issued": "2026-12-15",
+        "forecast": 40310,
+        "pct": 73.6,
+        "spare": 14462
       },
       "2026-12-23": {
-        "issued": "2026-12-14",
-        "forecast": 39750,
-        "pct": 71.0,
-        "spare": 16261
+        "issued": "2026-12-15",
+        "forecast": 39960,
+        "pct": 73.4,
+        "spare": 14483
       },
       "2026-12-24": {
-        "issued": "2026-12-14",
-        "forecast": 35480,
-        "pct": 63.9,
-        "spare": 20087
+        "issued": "2026-12-15",
+        "forecast": 35410,
+        "pct": 65.0,
+        "spare": 19044
       },
       "2026-12-25": {
-        "issued": "2026-12-14",
-        "forecast": 28950,
-        "pct": 53.2,
-        "spare": 25473
+        "issued": "2026-12-15",
+        "forecast": 28700,
+        "pct": 54.1,
+        "spare": 24348
       },
       "2026-12-26": {
-        "issued": "2026-12-14",
-        "forecast": 29720,
-        "pct": 53.6,
-        "spare": 25722
+        "issued": "2026-12-15",
+        "forecast": 29890,
+        "pct": 54.2,
+        "spare": 25273
       },
       "2026-12-27": {
-        "issued": "2026-12-14",
-        "forecast": 33450,
-        "pct": 59.7,
-        "spare": 22616
+        "issued": "2026-12-15",
+        "forecast": 33620,
+        "pct": 60.9,
+        "spare": 21613
+      },
+      "2026-12-28": {
+        "issued": "2026-12-15",
+        "forecast": 36260,
+        "pct": 65.1,
+        "spare": 19477
       }
     },
     "past_peak": {
@@ -3810,6 +3824,50 @@
       "date": "2026-11-12",
       "outturn": 41080
     },
-    "checked": "2026-12-14T09:09:19Z"
+    "forward_margin": {
+      "2026-12-15T08:00:00Z": 19748.586,
+      "2026-12-15T08:30:00Z": 19593.89,
+      "2026-12-15T09:00:00Z": 20473.148,
+      "2026-12-15T09:30:00Z": 21390.043,
+      "2026-12-15T10:00:00Z": 21966.566,
+      "2026-12-15T10:30:00Z": 21836.213,
+      "2026-12-15T11:00:00Z": 22334.727,
+      "2026-12-15T11:30:00Z": 21664.166,
+      "2026-12-15T12:00:00Z": 22648.896,
+      "2026-12-15T12:30:00Z": 22647.637,
+      "2026-12-15T13:00:00Z": 23414.049,
+      "2026-12-15T13:30:00Z": 23710.764,
+      "2026-12-15T14:00:00Z": 23358.201,
+      "2026-12-15T14:30:00Z": 23579.86,
+      "2026-12-15T15:00:00Z": 22836.691,
+      "2026-12-15T15:30:00Z": 21646.648,
+      "2026-12-15T16:00:00Z": 20915.37,
+      "2026-12-15T16:30:00Z": 19896.89,
+      "2026-12-15T17:00:00Z": 20217.615,
+      "2026-12-15T17:30:00Z": 20433.764,
+      "2026-12-15T18:00:00Z": 21292.541,
+      "2026-12-15T18:30:00Z": 22488.242,
+      "2026-12-15T19:00:00Z": 22487.646,
+      "2026-12-15T19:30:00Z": 24096.793,
+      "2026-12-15T20:00:00Z": 24691.984,
+      "2026-12-15T20:30:00Z": 26069.828,
+      "2026-12-15T21:00:00Z": 26631.736,
+      "2026-12-15T21:30:00Z": 28159.668,
+      "2026-12-15T22:00:00Z": 28533.281,
+      "2026-12-15T22:30:00Z": 29976.363,
+      "2026-12-15T23:00:00Z": 32445.342,
+      "2026-12-15T23:30:00Z": 33340.613,
+      "2026-12-16T00:00:00Z": 31764.648,
+      "2026-12-16T00:30:00Z": 30913.914,
+      "2026-12-16T01:00:00Z": 30790.582,
+      "2026-12-16T01:30:00Z": 31506.729,
+      "2026-12-16T02:00:00Z": 31455.076,
+      "2026-12-16T02:30:00Z": 32144.562,
+      "2026-12-16T03:00:00Z": 32087.738,
+      "2026-12-16T03:30:00Z": 32414.76,
+      "2026-12-16T04:00:00Z": 31652.535,
+      "2026-12-16T04:30:00Z": 31783.316
+    },
+    "checked": "2026-12-15T07:30:20Z"
   }
 }
