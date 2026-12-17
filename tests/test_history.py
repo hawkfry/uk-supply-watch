@@ -1,4 +1,7 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import date, datetime, timezone, timedelta
 from unittest.mock import patch
 import electricity_history as h
@@ -107,6 +110,21 @@ def emn(issued, window, cancelled=False, shortfall=None):
 class PastYearTests(unittest.TestCase):
     TODAY = date(2026, 12, 14)
 
+    def test_two_windows_same_day_keep_distinct_outcomes(self):
+        am = '07:00 to 10:00 on 27/11/2026'
+        pm = '14:00 to 20:00 on 27/11/2026'
+        rows = [emn('2026-11-27T01:23:00Z', am, shortfall=2500),
+                emn('2026-11-27T01:32:00Z', pm, shortfall=2400),
+                emn('2026-11-27T09:43:00Z', am, cancelled=True),
+                emn('2026-11-27T10:12:00Z', pm, shortfall=1780),
+                emn('2026-11-27T13:49:00Z', pm, cancelled=True)]
+        y = h.past_year({}, rows, self.TODAY, h.iso(NOW))
+        day, = [n for w in y['weeks'] for n in w['notices']]
+        self.assertTrue(day['in_force'])
+        self.assertEqual([(w['start'][11:16],w['end'][11:16],w['in_force'],w['shortfall'],w['at_start'])
+                          for w in day.get('windows', [])],
+                         [('07:00','10:00',True,2500,2500), ('14:00','20:00',False,2400,None)])
+
     def test_notice_that_came_into_force_is_not_shown_as_stood_down(self):
         day = 'hrs on Tuesday 08/12/2026'
         rows = [emn('2026-12-07T21:15:00Z', f'07:00 hrs to 12:00 {day}', shortfall=2632),
@@ -114,8 +132,10 @@ class PastYearTests(unittest.TestCase):
                 emn('2026-12-08T09:46:00Z', f'07:00 hrs to 12:00 {day}', cancelled=True)]
         days, unread = h.notice_days(rows)
         self.assertEqual(unread, 0)
-        self.assertEqual(days['2026-12-08'], dict(date='2026-12-08', start='2026-12-08T07:00:00Z',
-                         end='2026-12-08T12:00:00Z', in_force=True, shortfall=2632))
+        day = days['2026-12-08']
+        self.assertTrue(day['in_force'])
+        self.assertEqual(day['windows'], [dict(start='2026-12-08T07:00:00Z', end='2026-12-08T12:00:00Z',
+                         in_force=True, shortfall=2632, at_start=700, cancelled_at='2026-12-08T09:46:00Z')])
 
     def test_notice_cancelled_before_its_window_never_came_into_force(self):
         day = 'hrs on Wednesday 24/06/2026'
@@ -123,7 +143,7 @@ class PastYearTests(unittest.TestCase):
                 emn('2026-06-24T13:20:00Z', f'19:00 hrs to 22:00 {day}', cancelled=True)]
         days, _ = h.notice_days(rows)
         self.assertFalse(days['2026-06-24']['in_force'])
-        self.assertEqual(days['2026-06-24']['start'], '2026-06-24T18:00:00Z')
+        self.assertEqual(days['2026-06-24']['windows'][0]['start'], '2026-06-24T18:00:00Z')
 
     def test_revised_notice_window_replaces_the_earlier_one(self):
         day = 'hrs on Monday 07/12/2026'
@@ -166,6 +186,53 @@ class PastYearTests(unittest.TestCase):
             self.assertEqual(h.day_pressure(date(2026, 7, 9)), {'2026-07-09': [42000, 2400]})
             self.assertEqual(h.day_pressure(date(2026, 7, 11)), {})
         self.assertTrue(all('publishTime=2026-07-07T11:00:00Z' in p for p in asked[:2]))
+
+    def test_notices_after_download_cutoff_are_unconfirmed_not_active(self):
+        window = '18:00 to 20:00 on 12/08/2026'
+        issued = emn('2026-08-12T06:21:00Z', window, shortfall=1200)
+        cancelled = emn('2026-08-12T11:57:00Z', window, cancelled=True)
+        def day(rows, cutoff):
+            year = h.past_year({}, rows, self.TODAY, cutoff)
+            return next(n for w in year['weeks'] for n in w['notices'])
+        partial = day([issued], '2026-08-12T08:00:00Z')
+        self.assertIsNone(partial['in_force'])
+        self.assertIsNone(partial['windows'][0]['at_start'])
+        self.assertIs(day([issued, cancelled], h.iso(NOW))['in_force'], False)
+        self.assertIs(day([issued], '2026-08-12T17:01:00Z')['in_force'], True)
+
+    def test_cold_pressure_outage_yields_to_live_data_and_resumes(self):
+        seen = []
+        newest = self.TODAY - h.DAY
+        def slow(day):
+            seen.append(day)
+            if day == newest:
+                return {day.isoformat(): [40000, 3000]}
+            raise h.FetchError('offline')
+        with TemporaryDirectory() as tmp, patch.object(h, 'CACHE', Path(tmp)/'cache.json'), \
+                patch.object(h, 'get', return_value=[]), patch.object(h, 'day_pressure', side_effect=slow):
+            with patch.object(h, 'get_notices', side_effect=lambda now: seen.append('current') or []):
+                first = h.history(now=NOW)
+            self.assertEqual(seen[0], 'current')
+            self.assertLessEqual(len(seen), 7)
+            self.assertEqual(first['past_year']['days'], 1)
+            self.assertEqual(json.loads(h.CACHE.read_text())['pressure'][newest.isoformat()], [40000, 3000])
+            seen.clear()
+            h.history(now=NOW)
+            self.assertNotIn(newest, seen)
+            self.assertIn(newest - h.DAY, seen)
+            self.assertLessEqual(len(seen), 3)
+
+    def test_slow_successful_backfill_stops_scheduling_and_resumes(self):
+        saved = {}
+        with patch.object(h, 'monotonic', side_effect=[0, 1, 45]), \
+                patch.object(h, 'day_pressure', side_effect=lambda d: {str(d): [42000, 2300]}):
+            h.backfill_pressure(saved, self.TODAY)
+        self.assertEqual(set(saved), {'2026-12-11', '2026-12-12', '2026-12-13'})
+        with patch.object(h, 'monotonic', side_effect=[0, 1, 45]), \
+                patch.object(h, 'dataset', return_value=[]) as fetch:
+            notices = h.collect_notices({}, NOW)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(notices['to'], h.iso(fetch.call_args.args[2]))
 
     def test_notice_download_stops_at_the_first_gap(self):
         seen = []
