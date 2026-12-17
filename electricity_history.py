@@ -91,34 +91,79 @@ def windows(actual, forecast, drm, end):
     return output
 
 
+def read_notice(r):
+    """Parse one margin notice message, or None when it is another kind of warning."""
+    if r['warningType'].strip().upper() not in ('ELECTRICITY MARGIN NOTICE','EMN'):
+        return None
+    body = ' '.join(r['warningText'].upper().replace('\\N',' ').split())
+    out = dict(issued=r['publishTime'],cancelled=bool(re.search(r'CANCELLATION|CANCELLED|WITHDRAWN',body)),
+               start=None,end=None,shortfall=None)
+    short = re.search(r'SHORTFALL\s+(\d+)\s*MW',body)
+    if short:
+        out['shortfall'] = int(short[1])
+    match = re.search(r'FROM\s+(\d{1,2}):?(\d{2})\s*(?:HRS?)?\s+TO\s+(\d{1,2}):?(\d{2})\s*(?:HRS?)?\s+ON\s+(?:[A-Z]+\s+)?(\d{1,2}/\d{1,2}/\d{4})',body)
+    if match:
+        try:
+            a,b,c,d = map(int,match.groups()[:4])
+            base = datetime.strptime(match[5],'%d/%m/%Y').replace(tzinfo=UK)
+            start = base.replace(hour=a,minute=b)
+            end = base+DAY if (c,d)==(24,0) else base.replace(hour=c,minute=d)
+            if end<=start:
+                end+=DAY
+            out.update(start=start,end=end)
+        except ValueError:
+            pass
+    return out
+
+
 def notices(rows, now):
     periods = {}
     for r in sorted(rows,key=lambda x:x['publishTime']):
-        kind = r['warningType'].strip().upper()
-        if kind not in ('ELECTRICITY MARGIN NOTICE','EMN'):
+        n = read_notice(r)
+        if not n:
             continue
-        issued = r['publishTime']
-        body = ' '.join(r['warningText'].upper().replace('\\N',' ').split())
-        cancelled = bool(re.search(r'CANCELLATION|CANCELLED|WITHDRAWN',body))
-        match = re.search(r'FROM\s+(\d{1,2}):?(\d{2})\s*(?:HRS?)?\s+TO\s+(\d{1,2}):?(\d{2})\s*(?:HRS?)?\s+ON\s+(?:[A-Z]+\s+)?(\d{1,2}/\d{1,2}/\d{4})',body)
-        item = dict(issued=issued,status='Cancelled' if cancelled else 'Check notice')
-        key = issued
-        if match:
-            try:
-                a,b,c,d = map(int,match.groups()[:4])
-                base = datetime.strptime(match[5],'%d/%m/%Y').replace(tzinfo=UK)
-                start = base.replace(hour=a,minute=b)
-                end = base+DAY if (c,d)==(24,0) else base.replace(hour=c,minute=d)
-                if end<=start:
-                    end+=DAY
-                key = iso(start)+'/'+iso(end)
-                item.update(start=iso(start),end=iso(end))
-                if not cancelled:
-                    item['status'] = 'Scheduled' if now<start else 'Active' if now<end else 'Expired'
-            except ValueError:
-                pass
+        item = dict(issued=n['issued'],status='Cancelled' if n['cancelled'] else 'Check notice')
+        key = n['issued']
+        if n['start']:
+            start, end = n['start'], n['end']
+            key = iso(start)+'/'+iso(end)
+            item.update(start=iso(start),end=iso(end))
+            if not n['cancelled']:
+                item['status'] = 'Scheduled' if now<start else 'Active' if now<end else 'Expired'
         periods[key] = item
     return sorted(periods.values(),key=lambda r:r['issued'],reverse=True)
+
+
+def notice_days(rows):
+    """Collapse each day's notices, revisions and cancellations into one record.
+
+    in_force is true once any notice was still standing when its window began.
+    """
+    open_windows, days, unread = {}, {}, 0
+    for r in sorted(rows,key=lambda x:x['publishTime']):
+        n = read_notice(r)
+        if not n:
+            continue
+        if not n['start']:
+            unread += 1
+            continue
+        day = n['start'].astimezone(UK).date().isoformat()
+        live = open_windows.setdefault(day,[])
+        for w in [w for w in live if w[0]<n['end'] and n['start']<w[1]]:
+            live.remove(w)
+            if w[0] <= stamp(n['issued']):
+                days[day]['in_force'] = True
+        if n['cancelled']:
+            continue
+        live.append((n['start'],n['end']))
+        lo, hi = iso(n['start']), iso(n['end'])
+        item = days.setdefault(day,dict(date=day,start=lo,end=hi,in_force=False,shortfall=None))
+        item.update(start=min(item['start'],lo),end=max(item['end'],hi),
+                    shortfall=max(item['shortfall'] or 0,n['shortfall'] or 0) or None)
+    for day, live in open_windows.items():
+        if live:
+            days[day]['in_force'] = True
+    return days, unread
 
 
 def get_notices(now):
@@ -156,6 +201,72 @@ def rollup(actual, forecast, drm, now):
     return dict(end=iso(end),windows=data,series=series)
 
 
+def day_pressure(target):
+    """Daily demand and surplus forecast as it stood at noon UK two days before.
+
+    Two days is the shortest notice the daily surplus feed gives for a date.
+    """
+    deadline = datetime.combine(target-2*DAY, datetime.min.time(), UK).replace(hour=12)
+    def value(name, key):
+        rows = get(f'forecast/{name}/daily/history?publishTime={iso(deadline)}&format=json')
+        return next((r[key] for r in rows if r['forecastDate']==target.isoformat() and number(r.get(key))
+                     and deadline-2*DAY <= stamp(r['publishTime']) <= deadline),None)
+    pair = [value('demand','nationalDemand'),value('surplus','surplus')]
+    return {} if None in pair else {target.isoformat():pair}
+
+
+def collect_notices(saved, now):
+    """Extend the saved year of margin notices. Stops at a failed request so no gap is hidden."""
+    floor = now-368*DAY
+    rows = {(r['publishTime'],r['warningText']):r for r in saved.get('rows',[]) if r['publishTime']>=iso(floor)}
+    reached = max(floor,stamp(saved['to'])) if saved.get('to') else floor
+    first = max(floor,reached-DAY)
+    while first<now:
+        last = min(first+6*DAY,now)
+        try:
+            batch = dataset('SYSWARN',first,last)
+        except FAIL:
+            break
+        for r in batch:
+            if read_notice(r):
+                rows[r['publishTime'],r['warningText']] = {k:r[k] for k in ('publishTime','warningType','warningText')}
+        first = last
+        reached = max(reached,last)
+    return dict(to=iso(reached),rows=sorted(rows.values(),key=lambda r:r['publishTime']))
+
+
+def past_year(pressure, notice_rows, today, notices_to):
+    """The last 365 completed days on the daily forecast measure, by Monday week."""
+    from energy_security import power_row
+    first, last = today-365*DAY, today-DAY
+    found, unread = notice_days(notice_rows)
+    weeks, rows = [], []
+    def ratio(r):
+        return r['demand_mw']/(r['demand_mw']+r['spare_mw'])
+    for i in range(365):
+        d = first+i*DAY
+        monday = (d-d.weekday()*DAY).isoformat()
+        if not weeks or weeks[-1]['start']!=monday:
+            weeks.append(dict(start=monday,days=0,expected=0,worst=None,notices=[]))
+        week = weeks[-1]
+        week['expected'] += 1
+        if d.isoformat() in found:
+            week['notices'].append(found[d.isoformat()])
+        row = power_row(d.isoformat(),*pressure.get(d.isoformat(),(None,None)))
+        if not row:
+            continue
+        row.pop('score')
+        rows.append(row)
+        week['days'] += 1
+        if not week['worst'] or ratio(row)>ratio(week['worst']):
+            week['worst'] = row
+    levels = ('No surplus','Tight','Watch','Below watch')
+    return dict(start=first.isoformat(),end=last.isoformat(),days=len(rows),expected=365,weeks=weeks,
+                counts={k:sum(r['level']==k for r in rows) for k in levels},
+                tight=sorted((r for r in rows if r['level'] in levels[:2]),key=ratio,reverse=True),
+                notices_complete=stamp(notices_to).astimezone(UK).date()>=today,unread=unread)
+
+
 def record(archive, issued, rows):
     for r in rows:
         k = r['date']
@@ -182,6 +293,7 @@ def history(now=None, days=(), prior=None):
         cache = {}
     actual, drm, fc = ({k:v for k,v in cache.get(name,{}).items() if k>=cutoff}
                        for name in ('actual','drm','forecast'))
+    pressure = {k:v for k,v in cache.get('pressure',{}).items() if k>=cutoff[:10]}
     def pull(job):
         name,lo,hi = job
         try:
@@ -191,13 +303,15 @@ def history(now=None, days=(), prior=None):
                              if number(r.get('demand')) and r['demand']>0 and stamp(r['startTime'])+HALF<=now}
             if name=='drm':
                 return name,derated(lo,hi)
+            if name=='pressure':
+                return name,day_pressure(lo)
             return name, forecasts(lo)
         except FAIL:
             return name,{}
     def load(jobs):
         with ThreadPoolExecutor(max_workers=3) as pool:
             for name,rows in pool.map(pull,jobs):
-                {'actual':actual,'drm':drm,'forecast':fc}[name].update(rows)
+                {'actual':actual,'drm':drm,'forecast':fc,'pressure':pressure}[name].update(rows)
     jobs=[]
     for name,step,records in [('actual',26,actual),('drm',6,drm)]:
         first = max(now-368*DAY,stamp(max(records))-DAY) if records else now-368*DAY
@@ -211,11 +325,15 @@ def history(now=None, days=(), prior=None):
             dates.add(stamp(row['peak']['time']).astimezone(UK).date())
     have = {stamp(t).astimezone(UK).date() for t in fc}
     load([('forecast',d,None) for d in sorted(dates-have)])
+    year = [today-i*DAY for i in range(1,366)]
+    load([('pressure',d,None) for d in year if d.isoformat() not in pressure])
+    warned = collect_notices(cache.get('emn',{}),now)
     CACHE.parent.mkdir(exist_ok=True)
     tmp = CACHE.with_suffix('.json.tmp')
-    tmp.write_text(json.dumps(dict(actual=actual,drm=drm,forecast=fc)))
+    tmp.write_text(json.dumps(dict(actual=actual,drm=drm,forecast=fc,pressure=pressure,emn=warned)))
     tmp.replace(CACHE)
     out = rollup(actual,fc,drm,now)
+    out['past_year'] = past_year(pressure,warned['rows'],today,warned['to'])
     try:
         out['notices'] = get_notices(now)
     except FAIL:

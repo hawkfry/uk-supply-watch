@@ -1,5 +1,6 @@
 import unittest
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
+from unittest.mock import patch
 import electricity_history as h
 
 NOW = datetime(2026,12,14,9,tzinfo=timezone.utc)
@@ -92,3 +93,93 @@ class HistoryTests(unittest.TestCase):
         m = [dict(row,indicatedMargin=2000)]
         self.assertEqual(h.pair(d,m,'2026-12-13')[row['startTime']],[42000,2000])
         self.assertFalse(h.pair(d,[dict(m[0],publishTime='2026-12-12T12:15:00Z')],'2026-12-13'))
+
+
+def emn(issued, window, cancelled=False, shortfall=None):
+    text = f'ELECTRICITY MARGIN NOTICE \\N from {window}'
+    if shortfall:
+        text += f' \\N System margin shortfall {shortfall} MW'
+    if cancelled:
+        text += ' has been cancelled'
+    return dict(publishTime=issued, warningType='ELECTRICITY MARGIN NOTICE', warningText=text)
+
+
+class PastYearTests(unittest.TestCase):
+    TODAY = date(2026, 12, 14)
+
+    def test_notice_that_came_into_force_is_not_shown_as_stood_down(self):
+        day = 'hrs on Tuesday 08/12/2026'
+        rows = [emn('2026-12-07T21:15:00Z', f'07:00 hrs to 12:00 {day}', shortfall=2632),
+                emn('2026-12-08T06:12:00Z', f'07:00 hrs to 12:00 {day}', shortfall=700),
+                emn('2026-12-08T09:46:00Z', f'07:00 hrs to 12:00 {day}', cancelled=True)]
+        days, unread = h.notice_days(rows)
+        self.assertEqual(unread, 0)
+        self.assertEqual(days['2026-12-08'], dict(date='2026-12-08', start='2026-12-08T07:00:00Z',
+                         end='2026-12-08T12:00:00Z', in_force=True, shortfall=2632))
+
+    def test_notice_cancelled_before_its_window_never_came_into_force(self):
+        day = 'hrs on Wednesday 24/06/2026'
+        rows = [emn('2026-06-24T07:10:00Z', f'19:00 hrs to 22:00 {day}', shortfall=1450),
+                emn('2026-06-24T13:20:00Z', f'19:00 hrs to 22:00 {day}', cancelled=True)]
+        days, _ = h.notice_days(rows)
+        self.assertFalse(days['2026-06-24']['in_force'])
+        self.assertEqual(days['2026-06-24']['start'], '2026-06-24T18:00:00Z')
+
+    def test_revised_notice_window_replaces_the_earlier_one(self):
+        day = 'hrs on Monday 07/12/2026'
+        rows = [emn('2026-12-07T06:00:00Z', f'13:00 hrs to 20:00 {day}'),
+                emn('2026-12-07T10:00:00Z', f'16:00 hrs to 20:00 {day}'),
+                emn('2026-12-07T15:00:00Z', f'16:00 hrs to 20:00 {day}', cancelled=True)]
+        self.assertFalse(h.notice_days(rows)[0]['2026-12-07']['in_force'])
+        self.assertEqual(h.notice_days([emn('2026-12-07T06:00:00Z', 'unknown')]), ({}, 1))
+
+    def test_year_groups_weeks_by_tightest_day_and_leaves_gaps_empty(self):
+        pressure = {'2026-12-08': [45000, 9000], '2026-12-09': [40000, 1000],
+                    '2026-12-13': [47000, 12000], '2026-09-09': [31270, -124],
+                    '2026-12-14': [40000, -9000], '2025-12-13': [40000, -9000]}
+        y = h.past_year(pressure, [], self.TODAY, h.iso(NOW))
+        self.assertEqual((y['start'], y['end']), ('2025-12-14', '2026-12-13'))
+        self.assertEqual((y['days'], y['expected']), (4, 365))
+        self.assertEqual(sum(w['expected'] for w in y['weeks']), 365)
+        last = y['weeks'][-1]
+        self.assertEqual((last['start'], last['days'], last['expected']), ('2026-12-07', 3, 7))
+        self.assertEqual(last['worst']['date'], '2026-12-09')
+        self.assertIsNone(y['weeks'][0]['worst'])
+        self.assertEqual(y['counts'], {'No surplus': 1, 'Tight': 1, 'Watch': 0, 'Below watch': 2})
+        self.assertEqual([r['date'] for r in y['tight']], ['2026-09-09', '2026-12-09'])
+
+    def test_year_puts_notices_in_their_week_and_flags_missing_feed(self):
+        rows = [emn('2026-12-07T21:15:00Z', '07:00 hrs to 12:00 hrs on Tuesday 08/12/2026')]
+        y = h.past_year({}, rows, self.TODAY, h.iso(NOW))
+        self.assertEqual([n['date'] for n in y['weeks'][-1]['notices']], ['2026-12-08'])
+        self.assertTrue(y['notices_complete'])
+        self.assertFalse(h.past_year({}, rows, self.TODAY, h.iso(NOW - 3 * h.DAY))['notices_complete'])
+
+    def test_daily_pressure_uses_releases_out_two_days_before(self):
+        asked = []
+        def fake(path):
+            asked.append(path)
+            key, value = ('surplus', 2400) if 'surplus' in path else ('nationalDemand', 42000)
+            return [{'forecastDate': '2026-07-09', 'publishTime': '2026-07-07T10:00:00Z', key: value},
+                    {'forecastDate': '2026-07-10', 'publishTime': '2026-07-07T10:00:00Z', key: 1}]
+        with patch.object(h, 'get', side_effect=fake):
+            self.assertEqual(h.day_pressure(date(2026, 7, 9)), {'2026-07-09': [42000, 2400]})
+            self.assertEqual(h.day_pressure(date(2026, 7, 11)), {})
+        self.assertTrue(all('publishTime=2026-07-07T11:00:00Z' in p for p in asked[:2]))
+
+    def test_notice_download_stops_at_the_first_gap(self):
+        seen = []
+        def fake(name, lo, hi):
+            seen.append(lo)
+            if len(seen) == 3:
+                raise h.FetchError('offline')
+            return [emn(h.iso(lo), 'unknown'), dict(publishTime='x', warningType='OTHER', warningText='')]
+        with patch.object(h, 'dataset', side_effect=fake):
+            saved = h.collect_notices({}, NOW)
+        self.assertEqual(len(saved['rows']), 2)
+        self.assertEqual(saved['to'], h.iso(seen[2]))
+        with patch.object(h, 'dataset', return_value=[]) as call:
+            again = h.collect_notices(saved, NOW)
+        self.assertEqual(again['to'], h.iso(NOW))
+        self.assertEqual(len(again['rows']), 2)
+        self.assertEqual(call.call_args_list[0].args[1], seen[2] - h.DAY)

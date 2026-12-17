@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-836I4AOOZ4ynEXphnkQetN7a+9JyUu9/oSOt84rugYc='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HzOrRbwYYJVcZh5iEV9EJU6o5Nxjk5z9hFboK6DfRTk='; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
 <title>UK supply watch</title>
 <style>
   :root {
@@ -431,6 +431,18 @@
   .hdata {padding-top:4px;font-size:14px;line-height:1.55;color:#ded5c8}
   .hsaved {border:1px solid #534735;border-radius:8px;padding:12px;margin-top:16px;color:#ded5c8;font-size:14px}
   .hsaved b {display:block;color:#efc286;margin-bottom:4px}
+  .pbar:disabled {cursor:default;background:repeating-linear-gradient(45deg,#443e33 0 1px,transparent 1px 4px)!important}
+  #electricity > .ptabs button {flex:1 0 auto;white-space:nowrap}
+  .pyear .pbar i {left:8%;right:8%;border-radius:2px 2px 0 0}
+  .pyear .pbar.full i {opacity:1;background:#ff5a3c}
+  .pyear .pbar em,.pkey em {width:7px;height:7px;border:1px solid #b8ebef;border-radius:50%}
+  .pyear .pbar em {position:absolute;top:-12px;left:50%;transform:translateX(-50%)}
+  .pbar em.on,.pkey em.on {background:#b8ebef}
+  .pkey {display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#c9bfb0;margin-bottom:12px}
+  .pkey em {display:inline-block;margin-right:5px}
+  #electricity .pday {display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;border-top:1px solid #413a31;font-size:14px;text-align:left}
+  .pday b {font-variant-numeric:tabular-nums;white-space:nowrap}
+  #pchart h3 {font-size:17px;margin:18px 0 6px}
   .hplot button:disabled {background:repeating-linear-gradient(45deg,#443e33 0 1px,transparent 1px 4px)!important}
 </style>
 </head>
@@ -754,7 +766,7 @@ function renderPower(d) {
     <div id="pnotice"></div><a class="ptext" href="#history">Measured peaks &amp; accuracy ↓</a>
     ${next ? `<div class="ptag"><strong>${esc(next.level)} · ${esc(timed(next))}</strong> · ${pct(next)} · ${gw(next.spare_mw)} ${next.date.includes('T')?'indicated margin':'surplus'}</div>`:''}
     ${!days.length || !slots.length ? `<div class="ptag">${!days.length?'Daily peaks unavailable. ':''}${!slots.length?'Half-hour view unavailable.':''}</div>`:''}
-    <div class="ptabs"><button type="button">Daily peaks</button><button type="button">Half-hourly</button></div>
+    <div class="ptabs"><button type="button">Daily peaks</button><button type="button">Half-hourly</button><button type="button">Past 12 months</button></div>
     <div id="pchart"></div>
     ${p.latest_time && finite(p.latest_demand_mw)!=null?`<div class="pfoot">Measured system demand: ${gw(p.latest_demand_mw)} · ${esc(fmtDate(p.latest_time))} UK</div>`:''}
     <div class="pfoot">Watch at 90% · Tight at 95% or under 3 GW · 100% means no margin on this measure.</div>
@@ -765,8 +777,60 @@ function renderPower(d) {
   const tabs = [...box.querySelectorAll('.ptabs button')];
   renderHistory(box, d.power_history);
   const chart = box.querySelector('#pchart');
+  function displayYear() {
+    const y = d.power_history?.past_year;
+    const weeks = y?.weeks || [];
+    if (!weeks.some(w=>w.worst)) { chart.innerHTML='<p>No saved forecasts for the past 12 months yet.</p>'; return; }
+    const long = t => new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'}).format(new Date(t)).replace(',','');
+    const month = t => new Intl.DateTimeFormat('en-GB',{month:'short',timeZone:'UTC'}).format(new Date(t)).slice(0,3);
+    const top = Math.max(100, Math.ceil(Math.max(...weeks.map(w=>finite(w.worst?.use_pct)||0))/10)*10);
+    const h = n => 170 * n / top;
+    const lines = [100,90,50,0].map(n=>`<div class="plimit" style="bottom:${26+h(n)}px;color:${n===100?'#ff8973':n===90?'#ebc079':'#a3998b'}"><span>${n}%</span></div>`).join('');
+    const noticeText = n => `NESO notice${finite(n.shortfall)?` · ${gw(n.shortfall)} short of its safety margin`:''} · ${clock(n.start)} – ${clock(n.end)} UK · ${n.in_force?'came into force':'cancelled before it began'}`;
+    const bars = weeks.map((w,i)=>{
+      const r = w.worst, first = i>0 && month(w.start)!==month(weeks[i-1].start);
+      const mark = w.notices.length ? `<em class="${w.notices.some(n=>n.in_force)?'on':''}"></em>` : '';
+      const name = `Week of ${long(w.start)}` + (r?`, highest ${pct(r)} on ${long(r.date)}`:', no forecast') + (w.notices.length?`, ${w.notices.length} NESO notice day${w.notices.length>1?'s':''}`:'');
+      return `<button type="button" class="pbar${r?.level==='No surplus'?' full':''}" aria-label="${esc(name)}" title="${esc(name)}"${r?'':' disabled'}>${mark}${r?`<i style="height:${h(r.use_pct)}px;--bar:${tone(r)}"></i>`:''}<span>${first?esc(month(w.start)):''}</span></button>`;
+    }).join('');
+    const c = y.counts, tight = y.tight || [], full = c['No surplus'];
+    const noticeDays = weeks.flatMap(w=>w.notices);
+    const row = r => `<button type="button" class="pday" data-day="${esc(r.date)}"><span>${esc(long(r.date))}<br><span class="ptext">${gw(r.spare_mw)} surplus</span></span><b style="color:${tone(r)}">${pct(r)}</b></button>`;
+    chart.innerHTML=`<div class="ptext">${esc(long(y.start))} – ${esc(long(y.end))}</div>
+      <div class="pframe pyear">${lines}<div class="pplot">${bars}</div></div>
+      <div class="pkey"><span style="color:#ff5a3c">■ No surplus</span><span style="color:#ff8973">■ Tight</span><span style="color:#f3bc61">■ Watch</span><span><em class="on"></em>NESO notice came into force</span><span><em></em>Cancelled before it began</span></div>
+      <div class="pselect"><button type="button" class="pstep" aria-label="Previous week">‹</button><div class="ptext" id="pperiod"></div><button type="button" class="pstep" aria-label="Next week">›</button></div>
+      <div id="pvalues" aria-live="polite"></div>
+      <div class="ptag">Forecast at or over 100% · <b>${esc(full)} day${full===1?'':'s'}</b><br>Tight · <b>${esc(c.Tight)} day${c.Tight===1?'':'s'}</b><br>Watch · <b>${esc(c.Watch)} day${c.Watch===1?'':'s'}</b><br>Days with a NESO notice · <b>${noticeDays.length}</b>, of which <b>${noticeDays.filter(n=>n.in_force).length}</b> came into force</div>
+      <div class="ptext">Each bar is the tightest day that week · surplus after reserves. Tap a bar for details.</div>
+      ${tight.length?`<h3>Tightest days</h3>${tight.slice(0,5).map(row).join('')}`:''}
+      ${tight.length>5?`<details class="pfoot"><summary>${tight.length-5} more tight days</summary>${tight.slice(5).map(row).join('')}</details>`:''}
+      <div class="pfoot">Uses the daily forecast published two days before each date, ${esc(y.days)} of ${esc(y.expected)} days. At or over 100% means reserves were forecast to be squeezed. It does not mean the power ran out.${y.notices_complete?'':' Notice history is incomplete.'}${y.unread?` ${esc(y.unread)} notices could not be read.`:''}</div>`;
+    const buttons = [...chart.querySelectorAll('.pbar')];
+    const [prev, after] = chart.querySelectorAll('.pstep');
+    const seek = (i,step) => { let n=i+step; while (weeks[n] && !weeks[n].worst) n+=step; return n; };
+    function select(i, picked) {
+      const w = weeks[i]; if (!w?.worst) return;
+      const r = picked || w.worst;
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      prev.disabled=!weeks[seek(i,-1)]; after.disabled=!weeks[seek(i,1)];
+      prev.onclick=()=>select(seek(i,-1)); after.onclick=()=>select(seek(i,1));
+      chart.querySelector('#pperiod').innerHTML=`${esc(long(r.date))}<br>Week of ${esc(day(w.start))}`;
+      chart.querySelector('#pvalues').innerHTML=`<div class="pread"><strong style="color:${tone(r)}">${pct(r)}</strong><div class="ptext"><b>${esc(r.level)}</b>${r.date===w.worst.date?'Tightest day that week':'Forecast use'}</div></div>
+        <div class="pstats"><div class="ptext">Demand<b>${gw(r.demand_mw)}</b></div><div class="ptext">After reserves<b>${gw(r.demand_mw+r.spare_mw)}</b></div><div class="ptext">Surplus<b>${gw(r.spare_mw)}</b></div></div>
+        ${w.notices.map(n=>`<div class="ptag"><strong>${esc(day(n.date))}</strong> · ${esc(noticeText(n))}</div>`).join('')}`;
+    }
+    buttons.forEach((b,i)=>{ b.onclick=()=>select(i); b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const j=seek(i,e.key==='ArrowRight'?1:-1);select(j);buttons[j]?.focus();}}; });
+    const weekOf = t => weeks.findLastIndex(w=>w.start<=t);
+    chart.querySelectorAll('.pday').forEach(b=>b.onclick=()=>{
+      select(weekOf(b.dataset.day), tight.find(r=>r.date===b.dataset.day));
+      chart.scrollIntoView({block:'start'});
+    });
+    select(maxAt(weeks,w=>w.worst?w.worst.demand_mw/(w.worst.demand_mw+w.worst.spare_mw):-1));
+  }
   function display(index) {
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+    if (index === 2) return displayYear();
     const rows = index ? slots : days;
     const label = index ? 'Indicated margin' : 'After reserves';
     if (!rows.length) { chart.innerHTML = '<p>No current '+(index?'half-hour':'daily')+' forecast. No margin assumed.</p>'; return; }
