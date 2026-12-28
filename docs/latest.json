@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-21T07:30:25.713423+00:00",
-  "as_of": "2026-12-21",
+  "generated_at": "2026-12-28T07:30:41.720130+00:00",
+  "as_of": "2026-12-28",
   "disclaimer": "A watch index for UK type shortages and fuel stress. Individual scores come first. The overall is a blend and does not cancel a bad harvest. It does not see supermarket shelves, and it is not a prediction that a shop will be empty.",
   "food": {
     "score": 46,
     "band": "Elevated",
-    "why": "this harvest is the loud food score: wheat yields 11% below the five-year average after a dry spring and summer. Almer\u00eda is drier than its usual autumn. wheat futures are down 3% in 30 days. the overall does not cancel that. Shelves can still be stocked while the crop was short.",
+    "why": "this harvest is the loud food score: wheat yields 11% below the five-year average after a dry spring and summer. Almer\u00eda, Agadir is drier than its usual autumn. wheat futures are down 5% in 30 days. the overall does not cancel that. Shelves can still be stocked while the crop was short.",
     "parts": [
       {
         "name": "import-belt weather",
-        "score": 53,
+        "score": 77,
         "weight": 0.2
       },
       {
         "name": "wheat price",
-        "score": 25,
+        "score": 16,
         "weight": 0.15
       },
       {
         "name": "UK field weather",
-        "score": 60,
+        "score": 30,
         "weight": 0.1
       },
       {
@@ -45,34 +45,29 @@
     ]
   },
   "fuel": {
-    "score": 58,
+    "score": 52,
     "band": "Elevated",
-    "why": "diesel is 185p and petrol 151p, week of 2026-12-14. diesel is at the 92th percentile of pump prices since 2018. Brent is $88, -5% in 30 days. Dutch gas is 72, -11% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
+    "why": "diesel is 182p and petrol 148p, week of 2026-12-21. diesel is at the 89th percentile of pump prices since 2018. Brent is $88, -8% in 30 days. Dutch gas is 64, -30% in 30 days. Stocks and spare capacity are scored separately and do not cancel this."
   },
   "spare": {
-    "score": 38,
+    "score": 34,
     "band": "Watch",
     "why": "white diesel in the depot covers about 22 days of the latest month's deliveries. these scores are not the pump price, and a calm spare reading does not make diesel cheap."
   },
   "pumps": {
     "latest": {
-      "date": "2026-12-14",
-      "petrol": 150.6,
-      "diesel": 184.74
+      "date": "2026-12-21",
+      "petrol": 148.3,
+      "diesel": 181.7
     },
-    "petrol_percentile": 80.8,
-    "diesel_percentile": 91.7,
-    "petrol_4w_pct": -9.9,
-    "diesel_4w_pct": -6.1,
-    "petrol_score": 52,
-    "diesel_score": 75,
+    "petrol_percentile": 77.4,
+    "diesel_percentile": 88.7,
+    "petrol_4w_pct": -8.4,
+    "diesel_4w_pct": -6.0,
+    "petrol_score": 48,
+    "diesel_score": 69,
     "source": "https://assets.publishing.service.gov.uk/media/6adf6252d798ae11e9bc5d07/CSV__2018_-__.csv",
     "series": [
-      {
-        "date": "2024-12-23",
-        "petrol": 136.39,
-        "diesel": 142.85
-      },
       {
         "date": "2024-12-30",
         "petrol": 136.49,
@@ -587,6 +582,11 @@
         "date": "2026-12-14",
         "petrol": 150.6,
         "diesel": 184.74
+      },
+      {
+        "date": "2026-12-21",
+        "petrol": 148.3,
+        "diesel": 181.7
       }
     ]
   },
@@ -595,30 +595,14 @@
       "name": "Brent Crude Oil Last Day Financ",
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 87.58,
-      "as_of": "2026-12-21",
-      "change_30d_pct": -5.4,
+      "price": 88.29,
+      "as_of": "2026-12-28",
+      "change_30d_pct": -7.5,
       "percentile_2y": 66.9,
-      "curve_pct": -2.2,
-      "curve_label": "front 2.2% dearer",
-      "curve_as_of": "2026-12-21",
+      "curve_pct": -2.4,
+      "curve_label": "front 2.4% dearer",
+      "curve_as_of": "2026-12-28",
       "series": [
-        {
-          "date": "2026-07-02",
-          "close": 71.8
-        },
-        {
-          "date": "2026-07-06",
-          "close": 71.99
-        },
-        {
-          "date": "2026-07-07",
-          "close": 74.16
-        },
-        {
-          "date": "2026-07-08",
-          "close": 78.02
-        },
         {
           "date": "2026-07-09",
           "close": 76.3
@@ -1081,7 +1065,23 @@
         },
         {
           "date": "2026-12-21",
-          "close": 87.58
+          "close": 90.61
+        },
+        {
+          "date": "2026-12-22",
+          "close": 93.9
+        },
+        {
+          "date": "2026-12-23",
+          "close": 90.65
+        },
+        {
+          "date": "2026-12-24",
+          "close": 90.8
+        },
+        {
+          "date": "2026-12-28",
+          "close": 88.29
         }
       ]
     },
@@ -1089,30 +1089,14 @@
       "name": "Dutch TTF Natural Gas Calendar ",
       "symbol": "TTF=F",
       "currency": "EUR",
-      "price": 71.69,
-      "as_of": "2026-12-18",
-      "change_30d_pct": -11.3,
-      "percentile_2y": 85.8,
+      "price": 63.84,
+      "as_of": "2026-12-24",
+      "change_30d_pct": -30.4,
+      "percentile_2y": 82.4,
       "curve_pct": null,
       "curve_label": "",
       "curve_as_of": null,
       "series": [
-        {
-          "date": "2026-07-01",
-          "close": 42.78
-        },
-        {
-          "date": "2026-07-02",
-          "close": 44.01
-        },
-        {
-          "date": "2026-07-06",
-          "close": 44.13
-        },
-        {
-          "date": "2026-07-07",
-          "close": 46.58
-        },
         {
           "date": "2026-07-08",
           "close": 49.02
@@ -1576,6 +1560,22 @@
         {
           "date": "2026-12-18",
           "close": 71.69
+        },
+        {
+          "date": "2026-12-21",
+          "close": 68.42
+        },
+        {
+          "date": "2026-12-22",
+          "close": 70.09
+        },
+        {
+          "date": "2026-12-23",
+          "close": 66.51
+        },
+        {
+          "date": "2026-12-24",
+          "close": 63.84
         }
       ]
     },
@@ -1583,30 +1583,14 @@
       "name": "Chicago SRW Wheat Futures,Mar-2",
       "symbol": "ZW=F",
       "currency": "USX",
-      "price": 559.0,
-      "as_of": "2026-12-21",
-      "change_30d_pct": -2.7,
-      "percentile_2y": 54.9,
-      "curve_pct": 1.3,
-      "curve_label": "front 1.3% cheaper",
-      "curve_as_of": "2026-12-21",
+      "price": 539.5,
+      "as_of": "2026-12-28",
+      "change_30d_pct": -4.8,
+      "percentile_2y": 39.9,
+      "curve_pct": 1.6,
+      "curve_label": "front 1.6% cheaper",
+      "curve_as_of": "2026-12-28",
       "series": [
-        {
-          "date": "2026-07-02",
-          "close": 590.5
-        },
-        {
-          "date": "2026-07-06",
-          "close": 606.0
-        },
-        {
-          "date": "2026-07-07",
-          "close": 609.25
-        },
-        {
-          "date": "2026-07-08",
-          "close": 599.5
-        },
         {
           "date": "2026-07-09",
           "close": 611.25
@@ -2069,7 +2053,23 @@
         },
         {
           "date": "2026-12-21",
-          "close": 559.0
+          "close": 557.5
+        },
+        {
+          "date": "2026-12-22",
+          "close": 547.5
+        },
+        {
+          "date": "2026-12-23",
+          "close": 553.25
+        },
+        {
+          "date": "2026-12-24",
+          "close": 550.25
+        },
+        {
+          "date": "2026-12-28",
+          "close": 539.5
         }
       ]
     }
@@ -2079,53 +2079,53 @@
       "id": "almeria",
       "name": "Almer\u00eda",
       "role": "Spanish salad and tomatoes",
-      "window": "2026-11-05 to 2026-12-19",
-      "rain_mm": 22.2,
-      "normal_rain_mm": 39.5,
-      "rain_vs_normal_pct": -44.0,
-      "dryness_percentile": 80.0,
-      "temp_c": 14.9,
-      "temp_percentile": 60.0,
-      "stress": 80
+      "window": "2026-11-12 to 2026-12-26",
+      "rain_mm": 5.4,
+      "normal_rain_mm": 38.8,
+      "rain_vs_normal_pct": -86.0,
+      "dryness_percentile": 90.0,
+      "temp_c": 14.1,
+      "temp_percentile": 50.0,
+      "stress": 90
     },
     {
       "id": "agadir",
       "name": "Agadir",
       "role": "Moroccan tomatoes",
-      "window": "2026-11-05 to 2026-12-19",
-      "rain_mm": 100.5,
-      "normal_rain_mm": 42.2,
-      "rain_vs_normal_pct": 138.0,
-      "dryness_percentile": 20.0,
-      "temp_c": 18.1,
-      "temp_percentile": 70.0,
-      "stress": 20
+      "window": "2026-11-12 to 2026-12-26",
+      "rain_mm": 14.7,
+      "normal_rain_mm": 42.3,
+      "rain_vs_normal_pct": -65.0,
+      "dryness_percentile": 80.0,
+      "temp_c": 17.1,
+      "temp_percentile": 60.0,
+      "stress": 80
     },
     {
       "id": "westland",
       "name": "Westland",
       "role": "Dutch glasshouses",
-      "window": "2026-11-05 to 2026-12-19",
-      "rain_mm": 111.9,
-      "normal_rain_mm": 117.1,
-      "rain_vs_normal_pct": -4.0,
+      "window": "2026-11-12 to 2026-12-26",
+      "rain_mm": 115.6,
+      "normal_rain_mm": 126.5,
+      "rain_vs_normal_pct": -9.0,
       "dryness_percentile": 60.0,
-      "temp_c": 5.6,
-      "temp_percentile": 10.0,
+      "temp_c": 6.2,
+      "temp_percentile": 30.0,
       "stress": 60
     },
     {
       "id": "anglia",
       "name": "East Anglia",
       "role": "UK wheat and field veg",
-      "window": "2026-11-05 to 2026-12-19",
-      "rain_mm": 96.3,
-      "normal_rain_mm": 96.7,
-      "rain_vs_normal_pct": -0.0,
-      "dryness_percentile": 60.0,
-      "temp_c": 7.0,
-      "temp_percentile": 50.0,
-      "stress": 60
+      "window": "2026-11-12 to 2026-12-26",
+      "rain_mm": 113.0,
+      "normal_rain_mm": 101.7,
+      "rain_vs_normal_pct": 11.0,
+      "dryness_percentile": 30.0,
+      "temp_c": 7.1,
+      "temp_percentile": 80.0,
+      "stress": 30
     }
   ],
   "parts": [
@@ -2155,27 +2155,27 @@
     },
     {
       "name": "Import weather",
-      "score": 53,
-      "band": "Elevated",
+      "score": 77,
+      "band": "Stress",
       "detail": "Last 45 days of rain in Almer\u00eda, Agadir and Westland versus the same dates in the previous ten years."
     },
     {
       "name": "Wheat price",
-      "score": 25,
-      "band": "Watch",
-      "detail": "Chicago wheat futures versus their own two-year range. A falling price can sit next to a short crop. Wheat: front 1.3% cheaper, settle 2026-12-21. Nearby tightness is not folded into the price score."
+      "score": 16,
+      "band": "Calm",
+      "detail": "Chicago wheat futures versus their own two-year range. A falling price can sit next to a short crop. Wheat: front 1.6% cheaper, settle 2026-12-28. Nearby tightness is not folded into the price score."
     },
     {
       "name": "Pump prices",
-      "score": 64,
+      "score": 58,
       "band": "Elevated",
-      "detail": "diesel is 185p and petrol 151p, week of 2026-12-14. diesel is at the 92th percentile of pump prices since 2018. Brent is $88, -5% in 30 days. Dutch gas is 72, -11% in 30 days."
+      "detail": "diesel is 182p and petrol 148p, week of 2026-12-21. diesel is at the 89th percentile of pump prices since 2018. Brent is $88, -8% in 30 days. Dutch gas is 64, -30% in 30 days."
     },
     {
       "name": "Oil and gas prices",
-      "score": 52,
+      "score": 46,
       "band": "Elevated",
-      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 2.2% dearer, settle 2026-12-21. Nearby tightness is not folded into the price score."
+      "detail": "Brent and Dutch gas, each versus their own two-year range, then averaged. Price is not stock. Brent: front 2.4% dearer, settle 2026-12-28. Nearby tightness is not folded into the price score."
     },
     {
       "name": "Emergency oil stocks",
@@ -2191,21 +2191,21 @@
     },
     {
       "name": "Gas in store",
-      "score": 31,
-      "band": "Watch",
-      "detail": "National Gas, 20/12/2026: medium-range storage 12,441 (66%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,016 GWh at 20/12/2026 15:00. Today's gas demand forecast is 262.8 million cubic metres, against a margins-notice trigger of 470.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
+      "score": 23,
+      "band": "Calm",
+      "detail": "National Gas, 27/12/2026: medium-range storage 13,896 (74%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,679 GWh at 27/12/2026 15:00. Today's gas demand forecast is 210.9 million cubic metres, against a margins-notice trigger of 470.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
     },
     {
       "name": "Gas day balance",
-      "score": 21,
+      "score": 16,
       "band": "Calm",
       "detail": "Today's demand versus the level that would trigger a National Gas margins notice."
     },
     {
       "name": "Power spare",
-      "score": 21,
-      "band": "Calm",
-      "detail": "Highest daily use: 82.5% on 2027-01-04. Smallest surplus after reserves: 9.25 GW on 2027-01-04."
+      "score": 35,
+      "band": "Watch",
+      "detail": "Highest daily use: 85.3% on 2027-01-04. Smallest surplus after reserves: 7.52 GW on 2027-01-04."
     },
     {
       "name": "World grain stocks",
@@ -2291,144 +2291,144 @@
     "gas": {
       "ranges": {
         "Short": {
-          "date": "20/12/2026",
+          "date": "27/12/2026",
           "gwh_text": "0 (0%)",
           "gwh": 0.0,
           "fill_pct": 0.0,
           "max_flow": 0.0
         },
         "Medium": {
-          "date": "20/12/2026",
-          "gwh_text": "12,441 (66%)",
-          "gwh": 12441.0,
-          "fill_pct": 66.0,
-          "max_flow": 1039.0
+          "date": "27/12/2026",
+          "gwh_text": "13,896 (74%)",
+          "gwh": 13896.0,
+          "fill_pct": 74.0,
+          "max_flow": 1049.0
         },
         "Long": {
-          "date": "20/12/2026",
+          "date": "27/12/2026",
           "gwh_text": "0 (0%)",
           "gwh": 0.0,
           "fill_pct": 0.0,
           "max_flow": 88.0
         }
       },
-      "lng_gwh": 11016.0,
-      "lng_as_of": "20/12/2026 15:00",
-      "demand_mcm": 262.8,
+      "lng_gwh": 11679.0,
+      "lng_as_of": "27/12/2026 15:00",
+      "demand_mcm": 210.9,
       "trigger_mcm": 470.0,
       "flows": [
         {
           "flow": "Today's Forecast Flows into the NTS",
-          "value": "262 mscm",
-          "dateTime": "21/12/2026 07:10"
+          "value": "219 mscm",
+          "dateTime": "28/12/2026 07:10"
         },
         {
           "flow": "Today's Physical Flows into the NTS",
-          "value": "266 mscm",
-          "dateTime": "21/12/2026 07:00"
+          "value": "220 mscm",
+          "dateTime": "28/12/2026 07:00"
         }
       ],
-      "storage_score": 31,
-      "day_score": 21,
-      "detail": "National Gas, 20/12/2026: medium-range storage 12,441 (66%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,016 GWh at 20/12/2026 15:00. Today's gas demand forecast is 262.8 million cubic metres, against a margins-notice trigger of 470.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
+      "storage_score": 23,
+      "day_score": 16,
+      "detail": "National Gas, 27/12/2026: medium-range storage 13,896 (74%). Long-range is published at 0 (0%), so it is not a buffer. LNG tanks held 11,679 GWh at 27/12/2026 15:00. Today's gas demand forecast is 210.9 million cubic metres, against a margins-notice trigger of 470.0. No notice is in force. Storage cannot carry a normal day on its own. Pipelines and cargoes do that."
     },
     "power": {
-      "score": 21,
-      "band": "Calm",
+      "score": 35,
+      "band": "Watch",
       "days": [
-        {
-          "date": "2026-12-29",
-          "demand_mw": 32440,
-          "spare_mw": 21357,
-          "use_pct": 60.3,
-          "level": "Below watch",
-          "score": 15
-        },
         {
           "date": "2026-12-30",
           "demand_mw": 34620,
-          "spare_mw": 20059,
-          "use_pct": 63.3,
+          "spare_mw": 21759,
+          "use_pct": 61.4,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2026-12-31",
           "demand_mw": 34030,
-          "spare_mw": 20561,
-          "use_pct": 62.3,
+          "spare_mw": 20523,
+          "use_pct": 62.4,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-01",
           "demand_mw": 31660,
-          "spare_mw": 20095,
-          "use_pct": 61.2,
+          "spare_mw": 20490,
+          "use_pct": 60.7,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-02",
           "demand_mw": 34410,
-          "spare_mw": 18202,
-          "use_pct": 65.4,
+          "spare_mw": 17810,
+          "use_pct": 65.9,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-03",
           "demand_mw": 35510,
-          "spare_mw": 16555,
-          "use_pct": 68.2,
+          "spare_mw": 14641,
+          "use_pct": 70.8,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-04",
           "demand_mw": 43670,
-          "spare_mw": 9246,
-          "use_pct": 82.5,
+          "spare_mw": 7523,
+          "use_pct": 85.3,
           "level": "Below watch",
-          "score": 21
+          "score": 35
         },
         {
           "date": "2027-01-05",
           "demand_mw": 43260,
-          "spare_mw": 10525,
-          "use_pct": 80.4,
+          "spare_mw": 9499,
+          "use_pct": 82.0,
           "level": "Below watch",
-          "score": 15
+          "score": 19
         },
         {
           "date": "2027-01-06",
           "demand_mw": 43540,
-          "spare_mw": 11083,
-          "use_pct": 79.7,
+          "spare_mw": 11989,
+          "use_pct": 78.4,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-07",
           "demand_mw": 43310,
-          "spare_mw": 10881,
-          "use_pct": 79.9,
+          "spare_mw": 11655,
+          "use_pct": 78.8,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-08",
           "demand_mw": 41960,
-          "spare_mw": 14279,
-          "use_pct": 74.6,
+          "spare_mw": 14186,
+          "use_pct": 74.7,
           "level": "Below watch",
           "score": 15
         },
         {
           "date": "2027-01-09",
           "demand_mw": 39500,
-          "spare_mw": 15843,
-          "use_pct": 71.4,
+          "spare_mw": 15347,
+          "use_pct": 72.0,
+          "level": "Below watch",
+          "score": 15
+        },
+        {
+          "date": "2027-01-10",
+          "demand_mw": 40830,
+          "spare_mw": 14909,
+          "use_pct": 73.3,
           "level": "Below watch",
           "score": 15
         }
@@ -2437,36 +2437,36 @@
       "peak": {
         "date": "2027-01-04",
         "demand_mw": 43670,
-        "spare_mw": 9246,
-        "use_pct": 82.5,
+        "spare_mw": 7523,
+        "use_pct": 85.3,
         "level": "Below watch",
-        "score": 21
+        "score": 35
       },
       "highest": {
         "date": "2027-01-04",
         "demand_mw": 43670,
-        "spare_mw": 9246,
-        "use_pct": 82.5,
+        "spare_mw": 7523,
+        "use_pct": 85.3,
         "level": "Below watch",
-        "score": 21
+        "score": 35
       },
       "tight": {
         "date": "2027-01-04",
         "demand_mw": 43670,
-        "spare_mw": 9246,
-        "use_pct": 82.5,
+        "spare_mw": 7523,
+        "use_pct": 85.3,
         "level": "Below watch",
-        "score": 21
+        "score": 35
       },
-      "detail": "Highest daily use: 82.5% on 2027-01-04. Smallest surplus after reserves: 9.25 GW on 2027-01-04.",
-      "updated_at": "2026-12-27T07:30:55.345992+00:00",
-      "latest_demand_mw": 26373,
-      "latest_time": "2026-12-27T07:25:00Z",
+      "detail": "Highest daily use: 85.3% on 2027-01-04. Smallest surplus after reserves: 7.52 GW on 2027-01-04.",
+      "updated_at": "2026-12-28T07:30:47.916895+00:00",
+      "latest_demand_mw": 29574,
+      "latest_time": "2026-12-28T07:25:00Z",
       "issues": [
         "No matching half-hour releases"
       ]
     },
-    "score": 38,
+    "score": 34,
     "band": "Watch",
     "notes": [],
     "why": "Oil and gas stocks, kept apart from electricity and the pump price. A high price does not mean the tanks are empty, and a full tank does not make diesel cheap."
@@ -2476,7 +2476,7 @@
       "id": "salad",
       "name": "Salad and tomatoes",
       "stance": "The live one",
-      "score": 53,
+      "score": 77,
       "note": "Spain, Morocco and Dutch glasshouses. Short shelf life, Dover, almost no stock."
     },
     {
@@ -2498,7 +2498,7 @@
       "name": "Eggs",
       "stance": "On the shelf",
       "score": 0,
-      "note": "Morrisons 30/30 in stock, cheapest \u00a31.85. Ocado 44/44 in stock, cheapest \u00a31.40. Trolley shows egg prices at Tesco, Morrisons, Sainsburys."
+      "note": "Morrisons 30/30 in stock, cheapest \u00a31.85. Ocado 44/44 in stock, cheapest \u00a31.50. Trolley shows egg prices at Morrisons, Tesco, Sainsburys."
     },
     {
       "id": "meat",
@@ -2540,12 +2540,12 @@
         "available_ratio": 1.0,
         "cheapest": {
           "name": "M&S 6 British Free Range Mixed Size Eggs",
-          "price": 1.4,
+          "price": 1.5,
           "size": "6 per pack"
         },
         "cheapest_6": {
           "name": "M&S 6 British Free Range Mixed Size Eggs",
-          "price": 1.4
+          "price": 1.5
         },
         "cheapest_12": {
           "name": "Ocado Medium Free Range Eggs",
@@ -2560,12 +2560,12 @@
         "url": "https://www.trolley.co.uk/product/st-ewe-rich-yolk-free-range-eggs/GJS701",
         "retailers": [
           {
-            "name": "Tesco",
-            "price": 2.95
+            "name": "Morrisons",
+            "price": 2.9
           },
           {
-            "name": "Morrisons",
-            "price": 3.2
+            "name": "Tesco",
+            "price": 2.95
           },
           {
             "name": "Sainsburys",
@@ -2598,12 +2598,12 @@
         "url": "https://www.trolley.co.uk/product/grahams-gold-jersey-milk/SOY634",
         "retailers": [
           {
-            "name": "Asda",
-            "price": 1.87
+            "name": "Morrisons",
+            "price": 1.6
           },
           {
-            "name": "Morrisons",
-            "price": 1.95
+            "name": "Asda",
+            "price": 1.87
           },
           {
             "name": "Sainsburys",
@@ -2653,12 +2653,12 @@
       "url": "https://www.trolley.co.uk/product/st-ewe-rich-yolk-free-range-eggs/GJS701",
       "retailers": [
         {
-          "name": "Tesco",
-          "price": 2.95
+          "name": "Morrisons",
+          "price": 2.9
         },
         {
-          "name": "Morrisons",
-          "price": 3.2
+          "name": "Tesco",
+          "price": 2.95
         },
         {
           "name": "Sainsburys",
@@ -2686,27 +2686,27 @@
     "GB electricity is separate from stocks. Daily peak demand / (demand + surplus after reserves); half-hours use indicated margin instead of surplus. These are watch indicators, not local network loads or blackout probabilities."
   ],
   "electricity": {
-    "score": 21,
-    "band": "Calm",
-    "updated_at": "2026-12-27T07:30:55.345992+00:00"
+    "score": 35,
+    "band": "Watch",
+    "updated_at": "2026-12-28T07:30:47.916895+00:00"
   },
   "power_history": {
-    "end": "2026-12-27T07:30:00Z",
+    "end": "2026-12-28T07:30:00Z",
     "windows": [
       {
         "label": "24h",
         "count": 48,
         "expected": 48,
         "peak": {
-          "time": "2026-12-26T17:00:00Z",
-          "mw": 29400
+          "time": "2026-12-27T17:00:00Z",
+          "mw": 31542
         },
         "high": null,
         "matched": 0,
         "mae": null,
         "thin": {
-          "time": "2026-12-26T17:00:00Z",
-          "mw": 28990
+          "time": "2026-12-27T17:00:00Z",
+          "mw": 27153
         },
         "margins": 48
       },
@@ -2732,21 +2732,21 @@
         "count": 1440,
         "expected": 1440,
         "peak": {
-          "time": "2026-11-27T17:00:00Z",
-          "mw": 43403,
-          "forecast": 43340,
-          "indicated": 68676,
-          "pct": 63.2
+          "time": "2026-12-07T17:00:00Z",
+          "mw": 41919,
+          "forecast": 41403,
+          "indicated": 70863,
+          "pct": 59.2
         },
         "high": {
-          "time": "2026-11-27T17:00:00Z",
-          "mw": 43403,
-          "forecast": 43340,
-          "indicated": 68676,
-          "pct": 63.2
+          "time": "2026-12-03T16:30:00Z",
+          "mw": 41335,
+          "forecast": 40524,
+          "indicated": 68171,
+          "pct": 60.6
         },
-        "matched": 955,
-        "mae": 523,
+        "matched": 907,
+        "mae": 525,
         "thin": {
           "time": "2026-12-03T18:00:00Z",
           "mw": 7305
@@ -2771,8 +2771,8 @@
           "indicated": 65384,
           "pct": 69.4
         },
-        "matched": 15725,
-        "mae": 712,
+        "matched": 15677,
+        "mae": 707,
         "thin": {
           "time": "2026-01-06T08:30:00Z",
           "mw": 3045
@@ -2783,252 +2783,247 @@
     "series": {
       "24h": [
         {
-          "time": "2026-12-26T07:30:00Z",
-          "mw": 17838,
+          "time": "2026-12-27T07:30:00Z",
+          "mw": 22022,
           "forecast": null
         },
         {
-          "time": "2026-12-26T08:00:00Z",
-          "mw": 19031,
+          "time": "2026-12-27T08:00:00Z",
+          "mw": 23500,
           "forecast": null
         },
         {
-          "time": "2026-12-26T08:30:00Z",
-          "mw": 20331,
+          "time": "2026-12-27T08:30:00Z",
+          "mw": 24621,
           "forecast": null
         },
         {
-          "time": "2026-12-26T09:00:00Z",
-          "mw": 21624,
+          "time": "2026-12-27T09:00:00Z",
+          "mw": 25291,
           "forecast": null
         },
         {
-          "time": "2026-12-26T09:30:00Z",
-          "mw": 22650,
+          "time": "2026-12-27T09:30:00Z",
+          "mw": 25374,
           "forecast": null
         },
         {
-          "time": "2026-12-26T10:00:00Z",
-          "mw": 24013,
+          "time": "2026-12-27T10:00:00Z",
+          "mw": 25559,
           "forecast": null
         },
         {
-          "time": "2026-12-26T10:30:00Z",
-          "mw": 24195,
+          "time": "2026-12-27T10:30:00Z",
+          "mw": 25750,
           "forecast": null
         },
         {
-          "time": "2026-12-26T11:00:00Z",
-          "mw": 24974,
+          "time": "2026-12-27T11:00:00Z",
+          "mw": 25943,
           "forecast": null
         },
         {
-          "time": "2026-12-26T11:30:00Z",
-          "mw": 25585,
+          "time": "2026-12-27T11:30:00Z",
+          "mw": 26607,
           "forecast": null
         },
         {
-          "time": "2026-12-26T12:00:00Z",
-          "mw": 26427,
+          "time": "2026-12-27T12:00:00Z",
+          "mw": 27695,
           "forecast": null
         },
         {
-          "time": "2026-12-26T12:30:00Z",
-          "mw": 26853,
+          "time": "2026-12-27T12:30:00Z",
+          "mw": 28322,
           "forecast": null
         },
         {
-          "time": "2026-12-26T13:00:00Z",
-          "mw": 27099,
+          "time": "2026-12-27T13:00:00Z",
+          "mw": 28630,
           "forecast": null
         },
         {
-          "time": "2026-12-26T13:30:00Z",
-          "mw": 27346,
+          "time": "2026-12-27T13:30:00Z",
+          "mw": 28896,
           "forecast": null
         },
         {
-          "time": "2026-12-26T14:00:00Z",
-          "mw": 26916,
+          "time": "2026-12-27T14:00:00Z",
+          "mw": 28884,
           "forecast": null
         },
         {
-          "time": "2026-12-26T14:30:00Z",
-          "mw": 26842,
+          "time": "2026-12-27T14:30:00Z",
+          "mw": 28749,
           "forecast": null
         },
         {
-          "time": "2026-12-26T15:00:00Z",
-          "mw": 27655,
+          "time": "2026-12-27T15:00:00Z",
+          "mw": 29251,
           "forecast": null
         },
         {
-          "time": "2026-12-26T15:30:00Z",
-          "mw": 27682,
+          "time": "2026-12-27T15:30:00Z",
+          "mw": 29901,
           "forecast": null
         },
         {
-          "time": "2026-12-26T16:00:00Z",
-          "mw": 28204,
+          "time": "2026-12-27T16:00:00Z",
+          "mw": 30780,
           "forecast": null
         },
         {
-          "time": "2026-12-26T16:30:00Z",
-          "mw": 28920,
+          "time": "2026-12-27T16:30:00Z",
+          "mw": 31476,
           "forecast": null
         },
         {
-          "time": "2026-12-26T17:00:00Z",
-          "mw": 29400,
+          "time": "2026-12-27T17:00:00Z",
+          "mw": 31542,
           "forecast": null
         },
         {
-          "time": "2026-12-26T17:30:00Z",
-          "mw": 29108,
+          "time": "2026-12-27T17:30:00Z",
+          "mw": 31226,
           "forecast": null
         },
         {
-          "time": "2026-12-26T18:00:00Z",
-          "mw": 29285,
+          "time": "2026-12-27T18:00:00Z",
+          "mw": 30838,
           "forecast": null
         },
         {
-          "time": "2026-12-26T18:30:00Z",
-          "mw": 27796,
+          "time": "2026-12-27T18:30:00Z",
+          "mw": 30283,
           "forecast": null
         },
         {
-          "time": "2026-12-26T19:00:00Z",
-          "mw": 27645,
+          "time": "2026-12-27T19:00:00Z",
+          "mw": 29519,
           "forecast": null
         },
         {
-          "time": "2026-12-26T19:30:00Z",
-          "mw": 27318,
+          "time": "2026-12-27T19:30:00Z",
+          "mw": 28822,
           "forecast": null
         },
         {
-          "time": "2026-12-26T20:00:00Z",
-          "mw": 26291,
+          "time": "2026-12-27T20:00:00Z",
+          "mw": 27758,
           "forecast": null
         },
         {
-          "time": "2026-12-26T20:30:00Z",
-          "mw": 25724,
+          "time": "2026-12-27T20:30:00Z",
+          "mw": 26907,
           "forecast": null
         },
         {
-          "time": "2026-12-26T21:00:00Z",
-          "mw": 25173,
+          "time": "2026-12-27T21:00:00Z",
+          "mw": 25921,
           "forecast": null
         },
         {
-          "time": "2026-12-26T21:30:00Z",
-          "mw": 24560,
+          "time": "2026-12-27T21:30:00Z",
+          "mw": 24697,
           "forecast": null
         },
         {
-          "time": "2026-12-26T22:00:00Z",
-          "mw": 23708,
+          "time": "2026-12-27T22:00:00Z",
+          "mw": 23660,
           "forecast": null
         },
         {
-          "time": "2026-12-26T22:30:00Z",
-          "mw": 22595,
+          "time": "2026-12-27T22:30:00Z",
+          "mw": 22563,
           "forecast": null
         },
         {
-          "time": "2026-12-26T23:00:00Z",
-          "mw": 22485,
+          "time": "2026-12-27T23:00:00Z",
+          "mw": 21784,
           "forecast": null
         },
         {
-          "time": "2026-12-26T23:30:00Z",
-          "mw": 22073,
+          "time": "2026-12-27T23:30:00Z",
+          "mw": 20843,
           "forecast": null
         },
         {
-          "time": "2026-12-27T00:00:00Z",
-          "mw": 22389,
+          "time": "2026-12-28T00:00:00Z",
+          "mw": 22041,
           "forecast": null
         },
         {
-          "time": "2026-12-27T00:30:00Z",
-          "mw": 22873,
+          "time": "2026-12-28T00:30:00Z",
+          "mw": 22168,
           "forecast": null
         },
         {
-          "time": "2026-12-27T01:00:00Z",
-          "mw": 22150,
+          "time": "2026-12-28T01:00:00Z",
+          "mw": 21677,
           "forecast": null
         },
         {
-          "time": "2026-12-27T01:30:00Z",
-          "mw": 21634,
+          "time": "2026-12-28T01:30:00Z",
+          "mw": 21078,
           "forecast": null
         },
         {
-          "time": "2026-12-27T02:00:00Z",
-          "mw": 21394,
+          "time": "2026-12-28T02:00:00Z",
+          "mw": 20899,
           "forecast": null
         },
         {
-          "time": "2026-12-27T02:30:00Z",
-          "mw": 21123,
+          "time": "2026-12-28T02:30:00Z",
+          "mw": 20519,
           "forecast": null
         },
         {
-          "time": "2026-12-27T03:00:00Z",
-          "mw": 20525,
+          "time": "2026-12-28T03:00:00Z",
+          "mw": 20038,
           "forecast": null
         },
         {
-          "time": "2026-12-27T03:30:00Z",
-          "mw": 19982,
+          "time": "2026-12-28T03:30:00Z",
+          "mw": 19355,
           "forecast": null
         },
         {
-          "time": "2026-12-27T04:00:00Z",
-          "mw": 19378,
+          "time": "2026-12-28T04:00:00Z",
+          "mw": 18767,
           "forecast": null
         },
         {
-          "time": "2026-12-27T04:30:00Z",
-          "mw": 19337,
+          "time": "2026-12-28T04:30:00Z",
+          "mw": 18483,
           "forecast": null
         },
         {
-          "time": "2026-12-27T05:00:00Z",
-          "mw": 19163,
+          "time": "2026-12-28T05:00:00Z",
+          "mw": 18793,
           "forecast": null
         },
         {
-          "time": "2026-12-27T05:30:00Z",
-          "mw": 18631,
+          "time": "2026-12-28T05:30:00Z",
+          "mw": 18704,
           "forecast": null
         },
         {
-          "time": "2026-12-27T06:00:00Z",
-          "mw": 19506,
+          "time": "2026-12-28T06:00:00Z",
+          "mw": 19869,
           "forecast": null
         },
         {
-          "time": "2026-12-27T06:30:00Z",
-          "mw": 20169,
+          "time": "2026-12-28T06:30:00Z",
+          "mw": 20023,
           "forecast": null
         },
         {
-          "time": "2026-12-27T07:00:00Z",
-          "mw": 21244,
+          "time": "2026-12-28T07:00:00Z",
+          "mw": 21686,
           "forecast": null
         }
       ],
       "7d": [
-        {
-          "time": "2026-12-20T17:00:00Z",
-          "mw": 37089,
-          "forecast": null
-        },
         {
           "time": "2026-12-21T17:00:00Z",
           "mw": 40986,
@@ -3058,14 +3053,14 @@
           "time": "2026-12-26T17:00:00Z",
           "mw": 29400,
           "forecast": null
+        },
+        {
+          "time": "2026-12-27T17:00:00Z",
+          "mw": 31542,
+          "forecast": null
         }
       ],
       "30d": [
-        {
-          "time": "2026-11-27T17:00:00Z",
-          "mw": 43403,
-          "forecast": 43340
-        },
         {
           "time": "2026-11-28T17:00:00Z",
           "mw": 38346,
@@ -3210,6 +3205,11 @@
           "time": "2026-12-26T17:00:00Z",
           "mw": 29400,
           "forecast": null
+        },
+        {
+          "time": "2026-12-27T17:00:00Z",
+          "mw": 31542,
+          "forecast": null
         }
       ],
       "12m": [
@@ -3229,9 +3229,9 @@
           "forecast": 38412
         },
         {
-          "time": "2026-03-27T19:00:00Z",
-          "mw": 35347,
-          "forecast": 35203
+          "time": "2026-03-30T18:00:00Z",
+          "mw": 33831,
+          "forecast": 31608
         },
         {
           "time": "2026-05-06T18:00:00Z",
@@ -3269,9 +3269,9 @@
           "forecast": 43520
         },
         {
-          "time": "2026-11-27T17:00:00Z",
-          "mw": 43403,
-          "forecast": 43340
+          "time": "2026-12-07T17:00:00Z",
+          "mw": 41919,
+          "forecast": 41403
         }
       ]
     },
@@ -3476,22 +3476,22 @@
         "spare": 17992
       },
       "2027-01-03": {
-        "issued": "2026-12-27",
+        "issued": "2026-12-28",
         "forecast": 35510,
-        "pct": 68.2,
-        "spare": 16555
+        "pct": 70.8,
+        "spare": 14641
       },
       "2027-01-04": {
-        "issued": "2026-12-27",
+        "issued": "2026-12-28",
         "forecast": 43670,
-        "pct": 82.5,
-        "spare": 9246
+        "pct": 85.3,
+        "spare": 7523
       },
       "2027-01-05": {
-        "issued": "2026-12-27",
+        "issued": "2026-12-28",
         "forecast": 43260,
-        "pct": 80.4,
-        "spare": 10525
+        "pct": 82.0,
+        "spare": 9499
       },
       "2027-01-06": {
         "issued": "2026-12-26",
@@ -3512,10 +3512,16 @@
         "spare": 13378
       },
       "2027-01-09": {
-        "issued": "2026-12-27",
+        "issued": "2026-12-28",
         "forecast": 39500,
-        "pct": 71.4,
-        "spare": 15843
+        "pct": 72.0,
+        "spare": 15347
+      },
+      "2027-01-10": {
+        "issued": "2026-12-28",
+        "forecast": 40830,
+        "pct": 73.3,
+        "spare": 14909
       }
     },
     "past_peak": {
@@ -3527,59 +3533,59 @@
       "outturn": 41080
     },
     "forward_margin": {
-      "2026-12-27T08:00:00Z": 29565.168,
-      "2026-12-27T08:30:00Z": 29838.422,
-      "2026-12-27T09:00:00Z": 29462.502,
-      "2026-12-27T09:30:00Z": 29893.156,
-      "2026-12-27T10:00:00Z": 30401.76,
-      "2026-12-27T10:30:00Z": 30373.062,
-      "2026-12-27T11:00:00Z": 29872.467,
-      "2026-12-27T11:30:00Z": 30145.477,
-      "2026-12-27T12:00:00Z": 31384.83,
-      "2026-12-27T12:30:00Z": 30764.328,
-      "2026-12-27T13:00:00Z": 31230.332,
-      "2026-12-27T13:30:00Z": 31142.553,
-      "2026-12-27T14:00:00Z": 30984.018,
-      "2026-12-27T14:30:00Z": 30889.576,
-      "2026-12-27T15:00:00Z": 30893.385,
-      "2026-12-27T15:30:00Z": 29872.287,
-      "2026-12-27T16:00:00Z": 30089.148,
-      "2026-12-27T16:30:00Z": 30223.75,
-      "2026-12-27T17:00:00Z": 30158.59,
-      "2026-12-27T17:30:00Z": 30255.732,
-      "2026-12-27T18:00:00Z": 30685.686,
-      "2026-12-27T18:30:00Z": 30664.9,
-      "2026-12-27T19:00:00Z": 31046.982,
-      "2026-12-27T19:30:00Z": 31707.13,
-      "2026-12-27T20:00:00Z": 31459.965,
-      "2026-12-27T20:30:00Z": 32562.71,
-      "2026-12-27T21:00:00Z": 32006.502,
-      "2026-12-27T21:30:00Z": 32905.867,
-      "2026-12-27T22:00:00Z": 33646.496,
-      "2026-12-27T22:30:00Z": 35088.742,
-      "2026-12-27T23:00:00Z": 40795.574,
-      "2026-12-27T23:30:00Z": 41394.094,
-      "2026-12-28T00:00:00Z": 40843.574,
-      "2026-12-28T00:30:00Z": 40367.7,
-      "2026-12-28T01:00:00Z": 40525.715,
-      "2026-12-28T01:30:00Z": 41206.207,
-      "2026-12-28T02:00:00Z": 41463.754,
-      "2026-12-28T02:30:00Z": 41528.215,
-      "2026-12-28T03:00:00Z": 41843.484,
-      "2026-12-28T03:30:00Z": 42192.99,
-      "2026-12-28T04:00:00Z": 42959.977,
-      "2026-12-28T04:30:00Z": 43092.477
+      "2026-12-28T08:00:00Z": 32501.873,
+      "2026-12-28T08:30:00Z": 30203.64,
+      "2026-12-28T09:00:00Z": 30065.809,
+      "2026-12-28T09:30:00Z": 30176.72,
+      "2026-12-28T10:00:00Z": 30734.35,
+      "2026-12-28T10:30:00Z": 29855.777,
+      "2026-12-28T11:00:00Z": 29603.771,
+      "2026-12-28T11:30:00Z": 30593.266,
+      "2026-12-28T12:00:00Z": 30493.416,
+      "2026-12-28T12:30:00Z": 29906.994,
+      "2026-12-28T13:00:00Z": 30116.902,
+      "2026-12-28T13:30:00Z": 29788.387,
+      "2026-12-28T14:00:00Z": 30670.256,
+      "2026-12-28T14:30:00Z": 30093.098,
+      "2026-12-28T15:00:00Z": 28983.266,
+      "2026-12-28T15:30:00Z": 28136.08,
+      "2026-12-28T16:00:00Z": 25310.076,
+      "2026-12-28T16:30:00Z": 24864.785,
+      "2026-12-28T17:00:00Z": 24652.57,
+      "2026-12-28T17:30:00Z": 24502.955,
+      "2026-12-28T18:00:00Z": 25509.781,
+      "2026-12-28T18:30:00Z": 26441.344,
+      "2026-12-28T19:00:00Z": 26756.025,
+      "2026-12-28T19:30:00Z": 27386.84,
+      "2026-12-28T20:00:00Z": 27030.703,
+      "2026-12-28T20:30:00Z": 28564.066,
+      "2026-12-28T21:00:00Z": 29068.309,
+      "2026-12-28T21:30:00Z": 29852.14,
+      "2026-12-28T22:00:00Z": 30104.771,
+      "2026-12-28T22:30:00Z": 31356.744,
+      "2026-12-28T23:00:00Z": 36036.23,
+      "2026-12-28T23:30:00Z": 37074.816,
+      "2026-12-29T00:00:00Z": 35435.168,
+      "2026-12-29T00:30:00Z": 34771.367,
+      "2026-12-29T01:00:00Z": 35100.21,
+      "2026-12-29T01:30:00Z": 35676.402,
+      "2026-12-29T02:00:00Z": 35897.324,
+      "2026-12-29T02:30:00Z": 36403.746,
+      "2026-12-29T03:00:00Z": 36082.117,
+      "2026-12-29T03:30:00Z": 36803.72,
+      "2026-12-29T04:00:00Z": 37654.555,
+      "2026-12-29T04:30:00Z": 37661.79
     },
     "past_year": {
-      "start": "2025-12-27",
-      "end": "2026-12-26",
+      "start": "2025-12-28",
+      "end": "2026-12-27",
       "days": 364,
       "expected": 365,
       "weeks": [
         {
           "start": "2025-12-22",
-          "days": 2,
-          "expected": 2,
+          "days": 1,
+          "expected": 1,
           "worst": {
             "date": "2025-12-28",
             "demand_mw": 36430,
@@ -4524,8 +4530,8 @@
         },
         {
           "start": "2026-12-21",
-          "days": 6,
-          "expected": 6,
+          "days": 7,
+          "expected": 7,
           "worst": {
             "date": "2026-12-21",
             "demand_mw": 42530,
@@ -4708,6 +4714,6 @@
       "notices_complete": true,
       "unread": 0
     },
-    "checked": "2026-12-27T07:30:56Z"
+    "checked": "2026-12-28T07:30:52Z"
   }
 }
