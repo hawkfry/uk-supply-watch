@@ -172,7 +172,10 @@ class ZipTests(unittest.TestCase):
     def test_government_workbook_still_opens(self):
         from safe_zip import open_xlsx
 
-        blob = (ROOT / "data" / "et311.xlsx").read_bytes()
+        xlsx = ROOT / "data" / "et311.xlsx"
+        if not xlsx.exists():
+            self.skipTest("optional local data/et311.xlsx fixture not present")
+        blob = xlsx.read_bytes()
         with open_xlsx(blob) as archive:
             self.assertIn("xl/sharedStrings.xml", archive.namelist())
 
